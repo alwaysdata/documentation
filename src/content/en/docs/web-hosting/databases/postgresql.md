@@ -16,24 +16,24 @@ eleventyNavigation:
 
 ## Connection
 
-|||
-|---|---|
-|Server|postgresql-[account].alwaysdata.net|
-|Port|5432 (PostgreSQL port by default)|
-|Web interface|[phpPgAdmin](https://phppgadmin.alwaysdata.com/)|
+| | |
+| --- | --- |
+| **Server** | postgresql-[account].alwaysdata.net |
+| **Port** | 5432 (default PostgreSQL port) |
+| **Web interface** | [phpPgAdmin](https://phppgadmin.alwaysdata.com/) |
 
-The connection data depends on the relevant account. You can find the precise values in the administration interface
-section under **Databases > PostgreSQL**.
+These login details depend on the account. You can find the exact values in the **Databases > PostgreSQL** section of
+the administration interface.
 
-A *pgBouncer* is running on port `5433`. It is possible to use it instead of PostgreSQL directly.
+A *pgBouncer* runs on port `5433`. You can connect to it instead of connecting to PostgreSQL directly.
 
 ### Example with `psql`
 
-In our example, we use the [SSH access](/en/docs/web-hosting/remote-access/ssh) and consider the following information:
+In this example, you use [SSH access](/en/docs/web-hosting/remote-access/ssh/) with the following information:
 
 - Account name: `[account]`
 - Database name: `[account]_base`
-- We will use the default SSH users and databases, i.e. the ones created when the accounts are opened.
+- You use the default SSH and database users, that is, the users created when the accounts were opened.
 
 ```sh
 [account]@ssh:~$ psql -h postgresql-[account].alwaysdata.net -U [account] -W -d [account]_base
@@ -41,66 +41,67 @@ In our example, we use the [SSH access](/en/docs/web-hosting/remote-access/ssh) 
 
 ## Permissions
 
-When you create your PostgreSQL databases and users, you define the desired permissions, then our performs the following
-operations:
+When you create your PostgreSQL databases and users, you define the permissions that you want, and then our system runs
+the following operations:
 
-- REVOKE ALL PRIVILEGES on the database and its layouts,
-- If your user is to have **all privileges** then:
-  - GRANT ALL PRIVILEGES on the database and its layouts,
-  - ALTER DEFAULT PRIVILEGES: GRANT ALL PRIVILEGES on TABLES, SEQUENCES and FUNCTIONS,
-  - GRANT ALL PRIVILEGES on TABLES, SEQUENCES and FUNCTIONS.
-- If your user is to have **read only** privileges:
-  - GRANT CONNECT on the database,
-  - GRANT USAGE on the layouts,
+- REVOKE ALL PRIVILEGES on the database and its schemas
+- If your user must have **full access**:
+  - GRANT ALL PRIVILEGES on the database and its schemas
+  - ALTER DEFAULT PRIVILEGES: GRANT ALL PRIVILEGES on TABLES, SEQUENCES, and FUNCTIONS
+  - GRANT ALL PRIVILEGES on TABLES, SEQUENCES, and FUNCTIONS
+- If your user must have **read-only** access:
+  - GRANT CONNECT on the database
+  - GRANT USAGE on the schemas
   - ALTER DEFAULT PRIVILEGES:
-    - GRANT SELECT on TABLES, SEQUENCES,
-    - GRANT EXECUTE on FUNCTIONS.
-  - GRANT SELECT on TABLES, SEQUENCES,
-  - GRANT EXECUTE on FUNCTIONS.
+    - GRANT SELECT on TABLES and SEQUENCES
+    - GRANT EXECUTE on FUNCTIONS
+  - GRANT SELECT on TABLES and SEQUENCES
+  - GRANT EXECUTE on FUNCTIONS
 
-> [!CAUTION]
-> If you change your user's permissions via a third party application, any validation via the administration interface
-> (or via the API) will reset the permissions in line with the directives above.
+> [!CAUTION] Warning
+> If you change the permissions of your users with a third-party application, then any validation in the administration
+> interface or through the API resets the permissions according to the rules above.
 
 ## Options
 
-On creating a database, you have the following options:
+When you create a database, the following options are available:
 
-- **local**: determines encoding, `LC_COLLATE` and `LC_CTYPE`,
-- **extensions**: you can activate PostgreSQL extensions with just a click (`hstore`, `pgcrypto`, `PostGIS`, etc.). If
-  you need an extension that is not listed, you can contact [support](https://admin.alwaysdata.com/support/add/).
-  - `plperl` is activated on demand via [support](https://admin.alwaysdata.com/support/add/),
-  - `pgrouting` and `postgis_raster` are activated on demand via [support](https://admin.alwaysdata.com/support/add/)
-    for PostgreSQL 13 - or higher - databases.
+- **Locale**: sets the encoding, `LC_COLLATE`, and `LC_CTYPE`.
+- **Extensions**: you can enable PostgreSQL extensions in one click—for example, `hstore`, `pgcrypto`, or `PostGIS`. If
+  you need an extension that isn't listed, contact [support](https://admin.alwaysdata.com/support/add/).
+  - [Support](https://admin.alwaysdata.com/support/add/) enables `plperl` on request.
+  - [Support](https://admin.alwaysdata.com/support/add/) enables `pgrouting` and `postgis_raster` on request for
+    databases on PostgreSQL 13 or later.
 
 ## Restore a database from its daily backup
 
-Several options :
+You have several options:
 
-- use our [backup recovery](/en/docs/web-hosting/backups/restore-a-site) feature,
-- use the following command :
+- Use our [backup restoration](/en/docs/web-hosting/backups/restore-a-site/) feature.
+- Use the following command:
 
     ```sh
     zstdcat /home/[account]/admin/backup/[date]/postgresql/[database].sql.zst | psql -h postgresql-[account].alwaysdata.net -U [user] -W -d [database]
     ```
 
-- get the tarball and use the client of your choice.
+- Download the archive and use the client of your choice.
 
-> [!TIP]
-> The archived contents (e.g. BDD dumps) in your *backup* space are in [Zstandard](https://github.com/facebook/zstd)
-> format, you can use the [official `zstd*` tools](https://github.com/facebook/zstd/releases/latest) or the [adapted
-> plugin for 7zip](https://www.tc4shell.com/en/7zip/modern7z/) to manipulate them.
+> [!TIP] Tip
+> Archived content in your *backup* space, such as database dumps, uses the
+> [Zstandard](https://github.com/facebook/zstd) format. To handle it, use the
+> [official `zstd*` tools](https://github.com/facebook/zstd/releases/latest) or the
+> [7-Zip plugin](https://www.tc4shell.com/en/7zip/modern7z/).
 
 ## Miscellaneous
 
-In Public Cloud, the maximum number of simultaneous connections per user is *50*. On request, it is possible to change
-this for [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices).
+On the Public Cloud, the maximum number of simultaneous connections per user is *50*. On the
+[Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices/), you can ask to change it.
 
-It is possible to see the names of all of the databases and users on the PostgreSQL servers. This is a limitation on
-PostgreSQL usage in a shared environment. Databases contents are **not** reachable.
+All users can see the names of all databases and users on the PostgreSQL servers. This is a limitation of PostgreSQL in
+a shared environment. The content of the databases is **not** accessible.
 
-*Untrusted* PostgreSQL languages, which executes arbitrary code with administrator privileges (running PostgreSQL),
-cannot be used on our servers.
+*Untrusted* PostgreSQL languages can't be used on our servers. These languages can run arbitrary code with the
+permissions of the administrator user that runs PostgreSQL.
 
 ---
 

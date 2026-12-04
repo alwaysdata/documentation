@@ -1,13 +1,13 @@
 ---
 layout: layouts/customize.njk
-title: UI Customization
-description: Documentation's customization tool
+title: Customize the interface
+description: Documentation customization tool
 permalink: /en/custom/
 date: false
 tags: false
 ---
 
-On several pages of the documentation, we write commands, addresses, etc. in a generic way requiring you to replace the
-generic mentions yourself with your own account name.
-To make things easier for you, you can enter your account name in the form below and all these generic entries will be
-replaced by your account name.
+Several pages of the documentation contain generic commands and addresses. You must replace the generic values with
+your own account name.
+To do this automatically, enter your account name in the following form. All of the generic values are then replaced
+with your account name.

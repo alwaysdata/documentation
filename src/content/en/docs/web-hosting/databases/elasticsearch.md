@@ -8,22 +8,22 @@ eleventyNavigation:
 
 ## Supported versions
 
-| |
-| --- |
-| 8.17 |
+||
+|---|
+|8.17|
 
 ## Connection
 
 |||
 |---|---|
-|Server|localhost or 127.0.0.1|
-|Ports|9200 & 9300 (Elasticsearch ports by default)|
+|**Server**|localhost or 127.0.0.1|
+|**Ports**|9200 and 9300 (default Elasticsearch ports)|
 
-Elasticsearch only runs in local mode with isolated permissions (separate user).
+Elasticsearch runs only locally, with isolated permissions (separate user).
 
 > [!NOTE]
-> Elasticsearch is only available on [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices) environments.
-> Users may request to use OpenSearch instead.
+> Elasticsearch is available only in [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices/)
+> environments. Users can ask to use OpenSearch instead.
 
 ---
 

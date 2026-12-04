@@ -1,29 +1,31 @@
 ---
-title: "Sysadmin Resources: Alerts and Limitations"
+title: "System resources: alerts and limits"
 eleventyNavigation:
-  key: Sysadmin Resources
-  parent: Technical Specifications
+  key: System resources
+  parent: Technical specifications
   order: 8
 ---
 
 > [!NOTE]
-> Feature only available on [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices) environments.
+> This feature is available only on [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices) environments.
 
-The **Resources** menu allows to configure sysadmin resources, as the disk space, CPU or memory:
+In the **Resources** menu, you can configure system resources, such as disk space, CPU, or memory:
 
 ![](images/admin-panel_resources.png)
 
-- *Disk space limit*: maximum limit that an account can reach at a given time. If it is reached, downtime can be expected.
+- *Disk space limit*: the maximum limit that an account can reach at any given time. If the account reaches this limit,
+  expect downtime.
 
-- *CPU limit*: maximum limit that an account can reach at a given time. If it is reached, slowdowns or downtime can be expected.
+- *CPU limit*: the maximum limit that an account can reach at any given time. If the account reaches this limit, expect
+  slowdowns or downtime.
 
-- *RAM limit*: maximum limit that an account can reach at a given time. If it is reached a process (not necessarily the
-  most consuming) is automatically killed by the system.
+- *RAM limit*: the maximum limit that an account can reach at any given time. If the account reaches this limit, the
+  system automatically kills a process, which isn't necessarily the one that uses the most memory.
 
-It is possible to manage these three limits on *server* or *account* levels. The account level values **take the lead**
-over the server values.
+You can manage these three limits at the *server* level or at the *account* level. Account values **take precedence**
+over server values.
 
-- *RAM threshold*: threshold at which the script described below is performed.
+- *RAM threshold*: the threshold at which the system runs the script described below.
 
-- *Command to execute when RAM threshold is exceeded*: command/script executed by the system when the threshold is
-  reached. This allows not to kill a process "at random".
+- *Command to run when the RAM threshold is exceeded*: the command or script that the system runs when the account
+  reaches the threshold. This prevents the system from killing a random process.

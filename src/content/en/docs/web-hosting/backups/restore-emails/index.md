@@ -1,31 +1,32 @@
 ---
-title: Restore Emails
+title: Restore emails
 eleventyNavigation:
-  key: Restore Emails
+  key: Restore emails
   parent: Backups
   order: 2
 ---
 
-Backups of your emails are located in the `/home/[account]/admin/backup` directory for your account. You can restore
-them using the **Advanced > Restore backups** menu.
+The backups of your emails are in the `/home/[account]/admin/backup` directory of your account. You can restore them in
+the **Advanced > Restore a backup** menu.
 
 > [!NOTE]
-> The emails present on the backup date will be restored. No email sent or received since will be deleted.
+> The restoration puts back the emails as they were on the backup date. It doesn't delete any email received or sent
+> after that date.
 
-1. Choose the required date,
+1. Select the date that you want.
     ![](images/admin-panel_restoration.png)
 
-2. Then check the one or more mailboxes.
+2. Select the mailboxes.
     ![](images/admin-panel_restoration-emails.png)
 
 > [!NOTE]
-> The restore time depends on the size of the files to restore.
+> The restoration time depends on the size of the files to restore.
 
-## SSH mode
+## Restore with SSH
 
-To restore a backup manually.
+To restore a backup manually, follow these steps:
 
-- Connect to your account [in SSH](/en/docs/web-hosting/remote-access/ssh) ;
+- Connect to your account [with SSH](/en/docs/web-hosting/remote-access/ssh/).
 
 - Restore emails:
 

@@ -1,32 +1,34 @@
 ---
-title: Migrating a Website to alwaysdata
+title: Migrate a site to alwaysdata
 eleventyNavigation:
-  key: Transferring a Website
-  parent: Websites
+  key: Migrate a site
+  parent: Sites
   order: 7
 ---
 
-This article explains how to move a site to alwaysdata.
+This article explains how to migrate a site to alwaysdata.
 
-> [!TIP]
-> To ease your migration, you can also hire a service provider: the company [Déménageur de
-> Site](https://www.demenageur-site.com), for example, is quite familiar with our platform and even offers a voucher
-> code for migration to alwaysdata ([contact our support team](https://admin.alwaysdata.com/support/add)).
+> [!TIP] Tip
+> To make your migration easier, you can also hire a specialized provider. For example, [Déménageur de
+> Site](https://www.demenageur-site.com) knows our platform well and even offers a promo code for a migration to
+> alwaysdata ([contact our support](https://admin.alwaysdata.com/support/add/)).
 
-## Manual Transfer
+## Transfer manually
 
-1. Retrieve the files and the database from the current provider,
-    - Copy the files to your alwaysdata account using [FTP](/en/docs/web-hosting/remote-access/ftp) or [SSH](/en/docs/web-hosting/remote-access/ssh),
-    - create the database in **Databases** and import the database into it using a DBMS client or the `mysql`, `psql`
-      commands (or others) depending on the DBMS used.
+1. Get the files and the database from the current provider.
+    - Copy the files to your alwaysdata account with [FTP](/en/docs/web-hosting/remote-access/ftp/) or
+      [SSH](/en/docs/web-hosting/remote-access/ssh/).
+    - Create the database in **Databases**, and then import the data with a DBMS client or with the commands of your
+      DBMS, such as `mysql` or `psql`.
 
-2. [Setup the site](/en/docs/web-hosting/sites/add-a-site) in **Web > Sites** with a preproduction address - e.g. the
-   account address.
-    - Modify the configuration files so that everything does point to alwaysdata and check the database.
+2. [Set up the site](/en/docs/web-hosting/sites/add-a-site/) in **Web > Sites** with a preproduction address—for
+   example, the address of the account.
+    - Edit the configuration files so that everything points to alwaysdata, and then check the database.
 
-3. Migrate the site addresses by modifying the DNS records for these subdomains and add the addresses in **Web > Sites**.
-    - You may need to modify the configuration files again to avoid redirects to the preproduction address.
-    - You can couple it using a [domain transfer](/en/docs/domains/transfer-a-domain).
+3. Migrate the addresses of the site: edit the DNS records of these subdomains, and then add the addresses in
+   **Web > Sites**.
+    - You might need to edit some configuration files again to avoid redirects to the preproduction address.
+    - You can combine this step with a [domain transfer](/en/docs/domains/transfer-a-domain/).
 
-> [!TIP]
-> For the commands you can follow the [Move a site](/en/docs/web-hosting/sites/move-a-site) documentation instructions.
+> [!TIP] Tip
+> For the commands, see [Move a website](/en/docs/web-hosting/sites/move-a-site/).

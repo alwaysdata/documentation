@@ -1,12 +1,11 @@
 ---
 layout: layouts/indexed.njk
-title: Remote Access
+title: Remote access
 eleventyNavigation:
-  key: Remote Access
-  parent: Web Hosting
+  key: Remote access
+  parent: Web hosting
   order: 4
 ---
 
 > [!NOTE]
-> Find all of the [connection information](/en/docs/technical-specifications/login-details) needed to connect to the
-> various services offered by your account.
+> Find the [login details](/en/docs/technical-specifications/login-details/) of all of the services of your account.

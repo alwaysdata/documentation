@@ -1,14 +1,14 @@
 ---
-title: PostgreSQL 18 Migration
+title: PostgreSQL 18 migration
 eleventyNavigation:
-  key: PostgreSQL 18 Migration
+  key: PostgreSQL 18 migration
   parent: Migrations
-  order: 13
+  order: 5
 ---
 
 This migration upgrades your databases to PostgreSQL version 18.
 
-It introduces minor changes. To review them, go on the release note(s) involved by your current version (noticeable in
-the *Databases > PostgreSQL* section of your account).
+The changes are minor. To review them, see the release notes that apply to your current version, which is shown in
+the *Databases > PostgreSQL* section of your account.
 
-- More information on the [version 18](https://www.postgresql.org/docs/18/release-18.html) and [release notes](https://www.postgresql.org/docs/release/)
+- More information about [version 18](https://www.postgresql.org/docs/18/release-18.html) and [release notes](https://www.postgresql.org/docs/release/)

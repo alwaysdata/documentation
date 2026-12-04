@@ -6,18 +6,18 @@ eleventyNavigation:
   order: 1
 ---
 
-[Mattermost](https://mattermost.com) is an instant messaging software.
+[Mattermost](https://mattermost.com) is instant messaging software.
 
-In our example, we use the [SSH access](/en/docs/web-hosting/remote-access/ssh) and consider the following information:
+In this example, you use [SSH access](/en/docs/web-hosting/remote-access/ssh/) with the following information:
 
 - Account name: `[account]`
 - Mattermost directory: `/home/[account]/mattermost/`
-- PostgreSQL database: `[account]_mattermost` - to be created in the **Databases > PostgreSQL** menu of the
-  administration panel
-- Port: 8300 (ports between 8300 and 8499 can be used)
+- PostgreSQL database: `[account]_mattermost`. Create it in the **Databases > PostgreSQL** menu of the administration
+  panel.
+- Port: 8300. You can use ports from 8300 to 8499.
 
 > [!NOTE]
-> `[version]` must be replaced by the accurate data. Feel free to adjust according to your needs.
+> Replace `[version]` with the correct information. Adjust these values to your needs.
 
 ## Installation
 
@@ -30,9 +30,9 @@ In our example, we use the [SSH access](/en/docs/web-hosting/remote-access/ssh) 
 
 ## Configuration
 
-A database and its user will have to be created in the **Databases** menu. Here we create them to be of the form `account_mattermost`.
+Create a database and its user in the **Databases** menu. In this example, both are named `[account]_mattermost`.
 
-Modify the `/home/[account]/mattermost/config/config.json` file to put:
+Edit the `/home/[account]/mattermost/config/config.json` file to set the following:
 
 ```txt
 "ListenAddress": ":8300",
@@ -43,18 +43,18 @@ Modify the `/home/[account]/mattermost/config/config.json` file to put:
 
 ```txt
 "DriverName": "postgres",
-"DataSource": "postgres://[pgsql_username]:[pgsql_password]@postgresql-[account].alwaysdata.net:5432/[account]_mattermost?sslmode=disable\u0026connect_timeout=10",
+"DataSource": "postgres://[account]_mattermost:[pgsql_password]@postgresql-[account].alwaysdata.net:5432/[account]_mattermost?sslmode=disable&connect_timeout=10",
 ```
 
-## Service launch
+## Start the service
 
-Create a [service](/en/docs/web-hosting/services) with following details:
+Create a [service](/en/docs/web-hosting/services/) with the following details:
 
 - *Command*: `/home/[account]/mattermost/bin/mattermost`
 - *Working directory*: `/home/[account]/mattermost`
 
-## Site creation
+## Create the site
 
-Declare a [site](/en/docs/web-hosting/sites/add-a-site), type **Reverse proxy** with:
+Create a [site](/en/docs/web-hosting/sites/add-a-site/) of the **Reverse proxy** type with the following details:
 
 - *Remote URL*: `http://services-[account].alwaysdata.net:8300`

@@ -1,28 +1,29 @@
 ---
-title: Check If an Email Has Successfully Been Sent
+title: Check whether an email was sent
 eleventyNavigation:
-  key: Check Email Sending
-  parent: Outgoing Emails
+  key: Check email sending
+  parent: Outgoing emails
   order: 3
 ---
 
-You have access to outgoing logs in the menu **Emails > History**.
+The sending logs are available in the **Emails > History** menu.
 
 ![](images/history.png)
 
-- *[Score](/en/docs/emails/outgoing-emails/delivery#scoring-system)*: score given by alwaysdata's antispam that
-  determines if an email is sent or not[^1],
-- *Blocked*: if the email has been blocked by alwaysdata's antispam. Must not be confused with a *bounce*[^2] which
-  includes other reasons.
+- *[Score](/en/docs/emails/outgoing-emails/delivery/#scoring-system)*: the score given by the alwaysdata antispam, which
+  determines whether an email is sent[^1].
+- *Blocked*: whether the alwaysdata antispam blocked the email. Don't confuse this with a *bounce*[^2], which covers
+  other reasons.
 
 ![](images/example.png)
 
-- *Internal score*: score given by alwaysdata's antispam,
-- *Internal report*: details of alwaysdata's antispam score. It takes int account the Rspamd score,
-- *SPAM score*: [Rspamd](https://www.rspamd.com/) score,
-- *SPAM report*: details of Rspamd score.
+- *Internal score*: the score given by the alwaysdata antispam.
+- *Internal report*: the details of the score given by the alwaysdata antispam. This score takes the Rspamd score into
+  account.
+- *SPAM score*: the [Rspamd](https://www.rspamd.com/) score.
+- *SPAM report*: the details of the Rspamd score.
 
-By default only emails sent in the last 7 days are displayed. To find another use the filters.
+By default, only the emails sent during the last 7 days are displayed. To find other emails, use the filters.
 
-[^1]: an email with a score higher than 3 will not be sent on shared servers. On Private Cloud, the default value is 5 (editable).
-[^2]: this can be caused for example by a blockage of our antispam, a refusal by the recipient servers or a non-response from them for several days. The sender shall then receive a *Mail delivery failed* stating the reasons for the bounce.
+[^1]: on shared servers, an email with a score higher than 3 isn't sent. On the Private Cloud, the default value is 5, and you can change it.
+[^2]: for example, a block by our antispam, a rejection by the recipient servers, or no response from them for several days. The sender then receives a *Mail delivery failed* message that gives the reasons for the bounce.

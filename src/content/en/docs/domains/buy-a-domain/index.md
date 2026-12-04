@@ -1,36 +1,32 @@
 ---
-title: Buying a Domain
+title: Buy a domain
 eleventyNavigation:
-  key: Buying a Domain
+  key: Buy a domain
   parent: Domains
   order: 1
 ---
 
-1. From your administration interface, go to **Domains > Add a domain**,
-    ![](images/admin-panel_domain-list.png)
-
-2. Fill-in the domain names that you wish to buy,
-    ![](images/admin-panel_add-domain-1.png)
+1. In the administration interface, go to **Domains > Add a domain name**.
+![](images/admin-panel_domain-list.png)
+2. Enter the domain names that you want to buy.
+   ![](images/admin-panel_add-domain-1.png)
 
    > [!NOTE]
-   Enter the domain only, without the subdomain.
-   > For example: `example.org` and not `www.example.org`.
+   > Enter only the domain, without the subdomain—for example, `example.org`, not `www.example.org`.
 
-3. Choose *save*. **Buy** may not be offered: when the domain already exists, if alwaysdata does not handle the
-   extension, if the domain is already recorded for another alwaysdata account, etc.
-    ![](images/admin-panel_add-domain-2.png)
-
-4. Choose the *existence duration* for the domain. It may be renewed again later on, and
-
-5. Enter the owner's contact information. This information depends on the extension taken.
-    ![](images/admin-panel_add-domain-3.png)
+3. Choose to _register_ it. **Buy** might not be available—for example, if the domain already exists, if alwaysdata
+   doesn't manage the extension, or if the domain is already in another alwaysdata account.
+   ![](images/admin-panel_add-domain-2.png)
+4. Choose the _registration period_ of the domain. You can renew it later.
+5. Enter the details of the owner contact. These details depend on the extension.
+![](images/admin-panel_add-domain-3.png)
 
 > [!NOTE]
-> The domain will be created a few minutes after payment.
+> The domain is created a few minutes after payment.
 
 - [Prices](https://www.alwaysdata.com/en/domains/#main)
 
-## What domain extension should I choose?
+## Which domain extension should I choose?
 
-There are many extensions available. Some are geographic and attached to a country or an institutional area, others are
-generic ones. The extension you choose will depend on your requirement, your budget, as well as the owner's nationality.
+Many extensions exist. Some are geographic and tied to a country or an institutional area, and others are generic. The
+right extension depends on your needs, your budget, and also the nationality of the owner.

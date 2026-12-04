@@ -8,41 +8,42 @@ eleventyNavigation:
 
 [Memcached](https://www.memcached.org/) is an object-oriented cache engine.
 
-> [!TIP]
-> Here is a guide to installing it on the [Public Cloud](/en/docs/admin-billing/billing/public-cloud-prices).
-> For [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices) users *Memcached* can be [installed at server
-> level](/en/docs/web-hosting/databases/memcached).
+> [!TIP] Tip
+> This guide explains how to install Memcached on the
+> [Public Cloud](/en/docs/admin-billing/billing/public-cloud-prices/).
+> For [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices/) users, *Memcached* can be [installed at the
+> server level](/en/docs/web-hosting/databases/memcached/).
 
-In our example, we use the [SSH access](/en/docs/web-hosting/remote-access/ssh) and consider the following information:
+In this example, you use [SSH access](/en/docs/web-hosting/remote-access/ssh/) with the following information:
 
 - Account name: `[account]`
 - Memcached directory: `/home/[account]/memcached/`
-- Port: 8300 (ports between 8300 and 8499 can be used)
+- Port: 8300. You can use ports from 8300 to 8499.
 
 > [!NOTE]
-> Feel free to adjust according to your needs.
+> Adjust these values to your needs.
 
-## Step 1: Installation
+## Step 1: Install Memcached
 
 ```sh
 [account]@ssh:~/memcached$ wget -O- http://memcached.org/latest| tar -xz --strip-components=1
 [account]@ssh:~/memcached$ ./configure && make
 ```
 
-## Step 2: Service launch
+## Step 2: Start the service
 
-Create the following [service](/en/docs/web-hosting/services):
+Create the following [service](/en/docs/web-hosting/services/):
 
-- *Command* : `./memcached -p 8300`
-- *Working directory* : `/home/[account]/memcached`
+- *Command*: `./memcached -p 8300`
+- *Working directory*: `/home/[account]/memcached`
 
-More options via `/home/[account]/memcached/memcached -h`.
+For more options, run `/home/[account]/memcached/memcached -h`.
 
-> [!CAUTION]
-> By default anyone can connect to Memcached; there is no security. An
-> [authentication](https://github.com/memcached/memcached/wiki/SASLHowto) can be set up.
+> [!CAUTION] Warning
+> By default, anyone can connect to Memcached. There is no security. You can set up
+> [authentication](https://github.com/memcached/memcached/wiki/SASLHowto).
 
-The next step is to configure the application to connect to Memcached using `services-[account].alwaysdata.net` and port
-`8300`.
+Then configure the application. To connect to Memcached, the application must use `services-[account].alwaysdata.net`
+and port `8300`.
 
-- [Install the PHP extension](/en/docs/web-hosting/databases/memcached/php)
+- [Install the PHP extension](/en/docs/web-hosting/databases/memcached/php/)

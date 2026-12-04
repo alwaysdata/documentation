@@ -1,50 +1,50 @@
 ---
-title: Configuring Mail.app (Apple/iOS)
+title: Configure Mail (Apple/iOS)
 eleventyNavigation:
-  key: Configuring Mail.app (Apple/iOS)
-  parent: Third-Party Software
+  key: Configure Mail (Apple/iOS)
+  parent: Third-party software
   order: 2
 ---
 
-In our examples we consider the following information:
+Our examples use the following information:
 
 - Account name: `test`
-- Mailbox: `test@alwaysdata.net`
+- Email address: `test@alwaysdata.net`
 
-They must be replaced by your personal login information:
+Replace them with your own login information:
 
 |Server|Service|Information||
 |---|---|---|---|
 |Incoming|IMAP|Hostname|imap-*[account]*.alwaysdata.net|
 |||Port|993|
-|||Username|Your email address - for example *contact\@example.org*|
+|||Username|Your email address—for example, *contact\@example.org*|
 |||Password|The password of your email address|
-|||Authentication method|Normal password|
-||POP3|Host|pop-*[account]*.alwaysdata.net|
+|||Authentication method|Password|
+||POP3|Hostname|pop-*[account]*.alwaysdata.net|
 |||Port|995|
-|||Username|Your email address - for example *contact\@example.org*|
+|||Username|Your email address—for example, *contact\@example.org*|
 |||Password|The password of your email address|
-|||Authentication method|Normal password|
-|Outgoing|SMTP|Host|smtp-*[account]*.alwaysdata.net|
+|||Authentication method|Password|
+|Outgoing|SMTP|Hostname|smtp-*[account]*.alwaysdata.net|
 |||Port|465|
-|||Username|Your email address - for example *contact\@example.org*|
+|||Username|Your email address—for example, *contact\@example.org*|
 |||Password|The password of your email address|
-|||Authentication method|Normal password|
+|||Authentication method|Password|
 
-> [!TIP]
-> *[account]* must be replaced by the name of your account and *contact\@example.org* by your email address. They are
-> defined in the **Emails > Addresses** menu of our administration interface.
+> [!TIP] Tip
+> Replace *contact\@example.org* with your email address. You define it in the **Emails > Addresses** menu of our
+> administration interface.
 
-## MacOS: Mail.app application
+## macOS: Mail app
 
-Go to **File > Add an account > Another Mail account...**
+Go to **File > Add Account > Other Mail Account**.
 
-- Specify the connection information and choose IMAP or POP for *incoming* mail.
-- If you get an SSL error message, go ahead and click on **Connect**, you can still fill-in the new connection
-  information later on.
+- Enter the login information, and then choose IMAP or POP for *incoming* mail.
+- If you receive an SSL error message, click **Connect** anyway. You can then enter the login information again.
 
-Leave password authentication in place.
+Keep password authentication.
 
-## iOS (iPhone, iPad): Mail
+## iOS (iPhone, iPad): Mail app
 
-GoMail on mobile to **Settings > Passwords and accounts > Add an account > Other > Add a mail account**. ![](images/mail_ipad.png)
+Go to **Settings > Passwords & Accounts > Add Account > Other > Add Mail Account**.
+![Mail on mobile](images/mail_ipad.png)

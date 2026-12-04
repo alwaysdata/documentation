@@ -1,18 +1,18 @@
 ---
-title: Configuring SPF/DKIM/DMARC
+title: Set up SPF, DKIM, and DMARC
 eleventyNavigation:
-  key: Configuring SPF/DKIM/DMARC
-  parent: Outgoing Emails
+  key: Set up SPF, DKIM, and DMARC
+  parent: Outgoing emails
   order: 2
 ---
 
-Here are three methods for authenticating your emails and thereby reducing abusive email use (spam, phishing, etc.).
+The following three methods authenticate your emails and reduce email abuse, such as spam and phishing.
 
 ## Sender Policy Framework
 
-[SPF](https://en.wikipedia.org/wiki/Sender_Policy_Framework) makes a `TXT` type DNS request to the sender's domain
-("*MAIL FROM*" in the message headers) to find out the list of servers allowed to send emails and compare it with the IP
-address of the sender's server.
+[SPF](https://en.wikipedia.org/wiki/Sender_Policy_Framework) sends a `TXT` DNS query for the domain of the sender
+\("_MAIL FROM_" in the message headers). The query returns the list of servers that are allowed to send emails, and SPF
+compares this list with the IP address of the sending server.
 
 ![](images/globalcyberalliance-spf.png)
 
@@ -21,121 +21,120 @@ address of the sender's server.
 |Mechanism||
 |---|---|
 |ALL|Default result|
-|A|An IN A (or AAAA) record that can be resolved as the sender's address|
+|A|An _IN A (or AAAA)_ record that can be resolved as the sender address|
 |IP4|IPv4 range|
 |IP6|IPv6 range|
-|MX|A Mail eXchanger record pointing to the sender's address|
-|EXISTS|The domain is resolved at any address|
+|MX|A _Mail eXchanger_ record that points to the sender address|
+|EXISTS|The domain resolves to any address|
 |INCLUDE|An included rule passes the test|
-|PTR|The IP address domain corresponds to the specified domain and the latter points to the IP in return|
+|PTR|The domain of the IP address matches the specified domain, and this domain points back to the IP address|
 
-|Qualifiers||
+|Qualifier||
 |---|---|
-|+|Favorable result|
-|?|Neutral result|
-|~|Slight "SOFTFAIL" failure (email accepted but marked)|
-|-|Total failure (email normally rejected)|
+|+|Pass|
+|?|Neutral|
+|~|"_SOFTFAIL_" (email accepted but marked)|
+|-|Fail (email usually rejected)|
 
-|Modifiers||
+|Modifier||
 |---|---|
-|exp=some.example.org|To get the reason for the failure results|
-|redirect=some.example.org|To link to a rule record in another domain|
+|exp=some.example.org|Gets the reason for failed results|
+|redirect=some.example.org|Links to a rule record of another domain|
 
-> [!CAUTION]
-> This technology may have an impact on email redirects as the sender server is not necessarily the email server
-> belonging to the original email sender.
+> [!CAUTION] Caution
+> SPF can affect email redirections because the sending server isn't necessarily the email server of the original
+> sender.
 
 #### At alwaysdata
 
-A SPF record is created by default and can be found in the **DNS records** tab for the domain:
+The system creates an SPF record by default. You can find it in the **DNS records** tab of the domain:
 
 ![](images/spf-record.png)
 
-- `include:_spf.alwaysdata.com` **explicitly allows our servers** to send emails,
-- `~all` sends a slight "SOFTFAIL" failure result for the other sender servers.
+- `include:_spf.alwaysdata.com` **explicitly allows our servers** to send emails.
+- `~all` returns a "SOFTFAIL" for other sending servers.
 
- If the domain doesn't use alwaysdata's DNS servers, you must then, in the DNS service provider, add
- `include:_spf.alwaysdata.com` to the SPF registration.
+If the domain doesn't use the alwaysdata DNS servers, add `include:_spf.alwaysdata.com` to the SPF record at your DNS
+provider.
 
 ### Links
 
 - [RFC 7208](https://tools.ietf.org/html/rfc7208)
-- [RFC 7372 - point 3.2](https://tools.ietf.org/html/rfc7372)
+- [RFC 7372 - section 3.2](https://tools.ietf.org/html/rfc7372)
 - [RFC 4408](https://tools.ietf.org/html/rfc4408)
 
 ## DomainKeys Identified Mail
 
-[DKIM](https://en.wikipedia.org/wiki/DomainKeys_Identified_Mail) is used to authenticate the domain name by adding a
-signature to all of the outgoing emails. Concretely, this works with two keys:
+[DKIM](https://en.wikipedia.org/wiki/DomainKeys_Identified_Mail) authenticates the domain name by adding a signature to
+all outgoing emails. DKIM uses two keys:
 
-- a private key that is known - and kept secret - from the domain's mail delivery servers;
-- a public key that corresponds to a DNS registration of the `TXT` type.
+- a private key, which the sending email servers of the domain know and keep secret;
+- a public key, which is a `TXT` DNS record.
 
 ![](images/globalcyberalliance-dkim.png)
 
 ### At alwaysdata
 
-A pair of keys is created by default, whose public key (the `TXT` record) will be found in the **DNS Records** tab of
-the domain:
+The system creates a key pair by default. You can find the public key, which is the `TXT` record, in the **DNS
+records** tab of the domain:
 
 ![](images/dkim-record.png)
 
-If the domain doesn't use alwaysdata's DNS servers, this record must be recopied with your DNS service provider.
+If the domain doesn't use the alwaysdata DNS servers, copy this record to your DNS provider.
 
-> It is possible to generate others in **Domains > Details of [example.org] - 🔎 > Configuration**.
+> You can generate other key pairs in **Domains > Details of [example.org] - 🔎 > Configuration**.
 
 ### Links
 
 - [RFC 6376](https://tools.ietf.org/html/rfc6376)
-- [RFC 7372 - point 3.1](https://tools.ietf.org/html/rfc7372)
+- [RFC 7372 - section 3.1](https://tools.ietf.org/html/rfc7372)
 
 ## Domain-based Message Authentication, Reporting and Conformance
 
-[DMARC](https://en.wikipedia.org/wiki/DMARC) is a protocol that standardizes authentication by telling the addressees
-what actions to take should one of the authentication methods fails. It will check that:
+[DMARC](https://en.wikipedia.org/wiki/DMARC) is a protocol that standardizes authentication. It tells recipients what
+to do when an authentication method fails. DMARC checks the following:
 
-- the domain corresponds to the pair of DKIM keys (field *d=*),
-- the sender server is specified in the SPF record for the domain (*MAIL FROM*),
-- the domain is in the email's *FROM* field.
+- the domain matches the DKIM key pair (_d=_ field);
+- the sending server is listed in the SPF record of the domain (_MAIL FROM_);
+- the domain is in the _FROM_ field of the email.
 
 ![](images/globalcyberalliance-dmarc.png)
 
 > [!NOTE]
-> To use DMARC, DKIM and SPF must already be implemented.
+> To use DMARC, you must first set up DKIM and SPF.
 
 ### Parameters
 
-|Variables||
+|Variable||
 |---|---|
-|v|Protocol version: v=DMARC1 (required)|
+|v|Protocol version: `v=DMARC1` (required)|
 |pct|Percentage of messages to filter (default: 100)|
-|adkim|Coherency with DKIM|
-||s = strict mode - the DKIM signature domain must precisely match the FROM|
-||r = relax mode (default)|
-|aspf|Coherency with SPF (s or r)|
-|p|Procedure in case of failure - main domain (required)|
-||none = delivers the email normally|
-||quarantine = treats the email as suspect (spam score, flag, etc.)|
-||reject = rejects the email|
-|sp|Procedure in case of failure - subdomain (none, quarantine or reject)|
-|ruf|Recipient of the detailed failure reports|
-|fo|Conditions for sending a detailed report|
-||1 = DKIM and/or SPF failure|
-||d = DKIM failure|
-||s = SPF failure|
-||0 = DKIM and SPF failure (default)|
-|rua|Recipients of aggregated failure reports|
+|adkim|Alignment with DKIM|
+||`s` = strict mode: the domain of the DKIM signature must exactly match the _FROM_|
+||`r` = relaxed mode (default)|
+|aspf|Alignment with SPF (`s` or `r`)|
+|p|Policy in case of failure for the main domain (required)|
+||`none` = delivers the email normally|
+||`quarantine` = treats the email as suspicious (spam score, flag, or other)|
+||`reject` = rejects the email|
+|sp|Policy in case of failure for subdomains (`none`, `quarantine`, or `reject`)|
+|ruf|Recipient of detailed failure reports|
+|fo|Conditions to send a detailed report|
+||`1` = DKIM or SPF fails|
+||`d` = DKIM fails|
+||`s` = SPF fails|
+||`0` = both DKIM and SPF fail (default)|
+|rua|Recipients of aggregate failure reports|
 
-To implement it, a `TXT` DNS record needs to be created. At alwaysdata, you will find it in the **DNS records** tab of
-the domain:
+To set up DMARC, create a `TXT` DNS record. At alwaysdata, you can find it in the **DNS records** tab of the domain:
 
 ![](images/dmarc-record.png)
 
 ### Links
 
-- [Official site](https://dmarc.org/)
+- [Official website](https://dmarc.org/)
 - [RFC 7489](https://tools.ietf.org/html/rfc7489)
 
----
+-----
 
-Explanatory diagrams reused from [Global Cyber Alliance](https://dmarc.globalcyberalliance.org/)
+Diagrams from [Global Cyber Alliance](https://dmarc.globalcyberalliance.org/)

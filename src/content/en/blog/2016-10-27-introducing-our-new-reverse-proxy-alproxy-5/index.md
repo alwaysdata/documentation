@@ -1,102 +1,98 @@
 ---
-title: "Introducing our new reverse-proxy: alproxy 5"
+title: "Introducing our new reverse proxy: alproxy 5"
 description: "How to customize and isolate your websites"
 date: 2016-10-27
 authors: ["Martin Richard"]
 ---
 
-Today, we are proud to announce the deployment on all our servers of *alproxy*, the new version of our reverse proxy.
-This update is another milestone on the path to a modern hosting service. Read on to find out what's new!
+Today, we announce the new version of our reverse proxy, *alproxy*. Its deployment on all of our servers finished early
+this week. This update is a new step in the modernization of our services. To learn what changes, follow the guide!
 
-## Reverse-proxy? What's that?
+## Reverse pro-what?
 
-Usually, a single piece of software handles all the HTTP traffic of a server. At alwaysdata, we had to do things a bit
-differently, and allow each account to run its own HTTP daemon (Apache) to serve its web pages. This design choice gives
-our users more control over their production environment: for instance, they can load custom Apache modules or choose
-the version of PHP on which to run their website.
+Usually, a single program handles all of the HTTP traffic of a server. alwaysdata services work a little differently:
+each account has its own HTTP daemon (Apache) that serves its webpages. This specificity gives our users more control:
+for example, they can choose the PHP version that they want to use, or load custom Apache modules.
 
-This particularity makes complex setups possible (such as bridging your app with an old Windows enterprise server...
-which is admittedly not for the faint of heart!), and also provides better isolation between all the accounts hosted on
-the same server.
+This strategy offers more flexibility (such as the ability to connect to your old Windows corporate server, enough to
+scare younger readers). It also lets us better isolate the accounts that share the same server.
 
-![](images/schema1_en.png)
+![Diagram: each account has its own HTTP daemon](images/schema1_en.png)
 
-This is why alproxy is a central piece in our production architecture: the reverse-proxy receives all HTTP requests,
-reads their destination and then dispatches the requests to the right account's Apache instance. In this regard, alproxy
-acts a bit like the mailboy sorting and delivering mail to the different companies that have offices in the building.
+We needed alproxy to handle this specificity of our technical architecture: alproxy receives an HTTP request sent by a
+visitor, looks at the target site, and forwards this request to the HTTP daemon that serves the site. alproxy is a bit
+like the building caretaker who delivers the mail.
 
-![](images/schema2_en.png)
+![Diagram: alproxy forwards requests to the HTTP daemon of each account](images/schema2_en.png)
 
-Not only does alproxy dispatch HTTP traffic, but it also checks the health and status of all the HTTP daemons running in
-each account: it starts a daemon when required, stops it if it has been idle for a while (to reclaim memory that can be
-used by someone else) and relaunches it when its configuration is updated or if it crashes.
+But alproxy doesn't only route requests and responses. Above all, it is also responsible for the health of the HTTP
+daemon of each account: it starts the daemon if it's stopped, stops it when it has been inactive for a long time (to
+save the RAM of the server), and restarts it when its configuration changes or when it crashes.
 
-Since all the HTTP traffic goes through alproxy, it also has to handle the security layer of HTTPS connections. All of
-this is done dynamically: the certificate and routing is controlled from alwaysdata's administration panel rather than
-written in configuration files.
+Finally, alproxy handles the encryption layer of HTTPS traffic, all dynamically: the alwaysdata administration panel
+controls its behavior, instead of configuration files.
 
-![](images/schema3_en.png)
+![Diagram: alproxy handles HTTPS encryption](images/schema3_en.png)
 
-## New features brought by alproxy
+## What's new in alproxy
 
-As a key component of our technical stack, this upgrade brings improvements at many levels of the production environment.
+alproxy is a central component of our technical stack, so this new version brings improvements in many areas.
 
-### Better HTTPS security and private IPs no longer required
+### HTTPS more secure than ever, and no more need for a dedicated IP address
 
-That's right, HTTPS traffic served by alproxy is now secured according to the most recent industry standards: using TLS
-1.2 by default, secure ciphers only and enabling [*Forward Secrecy*](https://en.wikipedia.org/wiki/Forward_secrecy). Our
-HTTPS configuration is now ranked A on SSLabs. And thanks to
-[SNI](https://en.wikipedia.org/wiki/Server_Name_Indication), a private IP is no longer required to use your own
-certificate.
+For our users, this update means improvements that are available immediately, especially for HTTPS. Secure traffic now
+follows the most modern recommendations (grade A on SSL Labs by default): TLS 1.2 and increased privacy ([*forward
+secrecy*](https://en.wikipedia.org/wiki/Forward_secrecy)). Even more convenient: thanks to
+[SNI](https://en.wikipedia.org/wiki/Server_Name_Indication), you no longer need to rent a dedicated IP address to set up
+your SSL certificate!
 
-We are actively working on the integration of [Let's Encrypt](https://letsencrypt.org/). In a few weeks, Let's encrypt
-certificates will be fully and automatically managed by alwaysdata. Thus, HTTPS will be enabled by default on all
-websites and domains. We also plan to enable OCSP stapling and TLS session resumption, two features of TLS that will
-bring welcomed performance improvements.
+We are actively working on the automatic generation of free [Let's Encrypt](https://letsencrypt.org/) certificates:
+soon, you can enable HTTPS automatically for all of your sites (and all of your domains). We will soon add support for
+OCSP and TLS session management, which bring some performance improvements.
 
-### More robust, alproxy fixes problems before you notice
+### More robustness: a whole class of potential problems disappears
 
-This new version of alproxy has been designed to be more robust and to enable auto-healing. For example, this means that
-alproxy handles overload and traffic spikes more gracefully (for instance, during DDoS attacks), but also that various
-problems are automatically detected and fixed.
+The new architecture of alproxy is more robust. This means that it automatically detects and fixes a whole class of
+problems. It also means that alproxy reacts better under heavy load (during a DDoS attack, for example).
 
-### Use Apache, Nginx, Node.js or all of them together
+### Use Apache, Nginx, Node.js, or the HTTP server of your choice, or all of them at the same time
 
-We will soon give our customers the ability to choose the HTTP daemons they want to run in their accounts. You will be
-able to replace Apache by Nginx, Node.js or whatever combination fits your website requirements.
+Very soon, all of our users will be able to configure their services even more precisely, and choose the HTTP daemons
+that they want to use for their sites. This means that you can replace Apache with Nginx or Node.js, or even use all
+three at the same time on the same account!
 
-And if you want to try bleeding-edge software, you can rely on alproxy to clean things up if ever something goes wrong.
+The most daring users can test the exotic HTTP server of their choice and let alproxy clean up in case of an accident.
 
 ### WebSockets are available
 
-Using a modern web server without using shiny features is no fun, that's why we added the support of the [WebSocket
-protocol](https://en.wikipedia.org/wiki/WebSocket) in alproxy.
+Of course, it would be frustrating to use a modern HTTP server without modern features. That's why we added
+[WebSocket](https://en.wikipedia.org/wiki/WebSocket) support in alproxy.
 
-### There is more to come
+### More changes to come
 
-While it's too soon for us to talk about HTTP/2 (there's still a lot of work to be done), we are looking forward adding
-a lot of new features in the coming months. For instance, we would like to add a *WAF* ([Web Application
-Firewall](https://en.wikipedia.org/wiki/Web_application_firewall)) which blocks malicious requests (and has good chances
-to mitigate bot attacks against vulnerable Wordpress installations). We will also add a HTTP cache middleware, which can
-be leveraged to improve the responsiveness of your websites and allow building a
-[CDN](https://en.wikipedia.org/wiki/Content_delivery_network).
+It's still too early to talk about HTTP/2 (a big project for us), but in the meantime, we have planned many features
+for the coming months. The list includes a *web application firewall*
+([WAF](https://en.wikipedia.org/wiki/Application_firewall)) that blocks malicious requests (usually effective against
+bots that exploit vulnerabilities in software such as WordPress), and an HTTP cache, which speeds up the rendering of
+your site and lets you build a [CDN](https://en.wikipedia.org/wiki/Content_delivery_network).
 
 ## Under the hood
 
-Before we end this tour of alproxy, let's talk a bit about how it's built!
+To end this presentation of alproxy, let's talk technical details.
 
-alproxy is written in [Python](https://www.python.org/), and build on top of
-[asyncio](https://www.python.org/dev/peps/pep-3156/). We use many features introduced in Python 3.5, and sometimes had
-[to work around some non-trivial issues](https://github.com/python/asyncio/pull/428). During the development, we have
-worked on an open-source library called [asynctest](https://github.com/Martiusweb/asynctest). We hope to publish some
-technical blog posts to tell you more about some interesting parts of alproxy, like how we managed to handle TLS
-handshakes in a fully asynchronous environment.
+The development of alproxy gave us the opportunity to take on many challenges. It is written in
+[Python](https://www.python.org/) and relies mainly on [asyncio](https://www.python.org/dev/peps/pep-3156/). It uses
+many new features of Python (version 3.5), so we were among the first to hit some rough edges (the paint is [sometimes
+still a bit wet](https://github.com/python/asyncio/pull/428)). We also used this opportunity to develop
+[asynctest](https://github.com/Martiusweb/asynctest), which we chose to release as open source. We hope to publish some
+technical articles to tell you more about it. We will also describe how we managed to handle the TLS handshake with
+asynchronous code.
 
-## Towards a better service
+## Toward an ever richer service
 
-We are constantly improving our platform, and we have still a few more milestones to reach: alwaysdata will soon deploy
-its new production environment, including updated PHP, Python and Ruby versions, and improved dependency management
-(composer, pip, gem or npm will work out of the box).
+We continue our journey toward a new, ever richer platform: alwaysdata will soon launch its new production environment.
+It will include up-to-date versions of PHP, Ruby, and Python, and simpler dependency management (composer, pip, gem, or
+npm will work natively).
 
-We will be rolling out those updates to existing accounts gradually, as we want to ensure that migrating to this new
-environment won't break your websites. Stay tuned!
+Existing accounts will gradually get all of these new features, after we make sure that the migration to this new
+environment doesn't disrupt your production sites.

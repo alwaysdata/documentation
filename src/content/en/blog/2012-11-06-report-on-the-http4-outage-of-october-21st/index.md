@@ -1,186 +1,183 @@
 ---
-title: "Report on the http4 outage of October 21st"
+title: "Report on the http4 outage of October 21"
 description: "Incident postmortem"
 date: 2012-11-06
 authors: ["Cyril Baÿ"]
 ---
 
-On Sunday 21st October, the http4 server was unavailable between 01.02 and 10.17 (UTC+2). This article goes over this
-outage, which was abnormally long: what happened in detail, what we are going to do to ensure that it doesn't happen
-again and a clarification on the issue.
+On Sunday, October 21, the http4 server was unavailable from 1:02 AM to 10:17 AM (UTC+2). This article looks back at
+this unusually long outage: what happened in detail, what we will do so that it doesn't happen again, and a
+clarification about redundancy.
 
 ## What happened
 
-On Saturday, at 16.51, the http4 server completely froze. We restarted it, then monitored the situation - the logs
-didn't give any indication. A freeze can be caused by a problem with either hardware or software; it was impossible at
-that moment to be sure of the cause.
+On Saturday, at 4:51 PM, we found the http4 server completely frozen. We restarted it, and then monitored the
+situation—the logs gave no clue. A freeze can come from a hardware or a software problem; at that point, we couldn't be
+sure of the cause.
 
-At 22.01, the problem recurred. This time the logs allowed us to be sure that the cause was hardware-related
-(motherboard dying). With our provider, we therefore arranged the replacement of the board at 01.00.
+At 10:01 PM, the problem occurred again. This time, the logs let us identify the cause with certainty: hardware (a
+failing motherboard). So we scheduled the replacement of the motherboard with our provider for early in the night, at
+1:00 AM.
 
-At 01.02, the server was taken out of service to replace the motherboard. This type of operation would normally take
-less than 30 minutes.
+At 1:02 AM, the server was taken offline to replace the motherboard. Usually, this kind of operation takes less than 30
+minutes.
 
-After changing the motherboard, the server wouldn't start. The whole RAM was changed, which solved this problem. A
-second anomaly, the network card (Intel 10Gb) was displaying in a loop:
+After the motherboard replacement, the server didn't boot. All of the RAM was replaced, which fixed this problem. Second
+anomaly: the network card (Intel 10Gb) displayed the following in a loop:
 
 ```log
-ixgbe 0000:04:00.0: eth0: Reset adaptor
+ixgbe 0000:04:00.0: eth0: Reset adapter
 ixgbe 0000:04:00.0: eth0: detected SFP+: 0
 ```
 
-The rest of the system was functioning well, the kernel was behaving normally. The technician therefore tried to
-identify the cause of the problem, notably by:
+The rest of the system worked well, and the kernel behaved normally. So the technician tried to identify the cause of
+the problem. Among other things, the technician:
 
-- checking the cables
-- checking the switch configuration
-- changing the network card for an identical model
-- reinstalling the old motherboard
-- reinstalling the new motherboard
-- updating the BIOS of the motherboard
-- updating the firmware of the network card
+- checked the cabling;
+- checked the switch configuration;
+- replaced the network card with an identical model;
+- put the old network card back;
+- put the old motherboard back;
+- put the new motherboard back;
+- updated the BIOS of the motherboard;
+- updated the firmware of the network card.
 
-Without success. The technician then decided to do an emergency set-up of a new server, with an identical configuration,
-and to insert our server's hard drives. This did not resolve the problem.
+None of this worked. The technician then decided to set up a new server with an identical configuration as an
+emergency measure, and to insert the disks of our server into it. This didn't fix the problem either.
 
-We must add one important detail: only our own Linux kernel (the one which we compile and maintain, with our own
-configuration) showed signs of the bug. The standard kernel of our provider was working correctly, which seemed to
-exclude a hardware/cable problem. Nevertheless, our kernel was working perfectly well up until then on this server...
-which makes the issue even more mysterious.
+One important detail: only our own Linux kernel (the one that we compile and maintain, with our own configuration) had
+the bug. The standard kernel of our provider worked correctly, which seems to rule out a hardware or cabling problem.
+However, our kernel had worked perfectly on this server until then, which makes the outage even more mysterious.
 
-Finally, a little before 10.00, a senior technician was able to retrieve a slightly different type of network card
-(still an Intel 10Gb): this finally resolved the problem.
+Finally, shortly before 10:00 AM, a senior technician found a slightly different network card model (still an Intel
+10Gb), which finally fixed the problem.
 
-## Decreasing risks in the future
+## Reduce the risks in the future
 
-The original problem — the network card suddenly refusing to work — remains mysterious and unclear. It could have been a
-particularly unpredictable bug in the kernel driver, for example. It is impossible to protect against this type of
-anomaly, which is fortunately exceptionally rare.
+The original problem—the network card that suddenly stops working—remains a mystery. It could come from a
+particularly erratic bug in the kernel driver, for example. You can't protect yourself against this kind of anomaly,
+which is fortunately very rare.
 
-It is nevertheless the first time in 6 years that we have faced such a significant downtime of the server. We can draw
-several conclusions from it.
+However, this is the first time in 6 years that we have faced a server outage this serious. We can draw several
+conclusions from it.
 
-### Favour the most up-to-date servers
+### Prefer servers from the most common ranges
 
-Our provider (OVH) offers a different range of servers. The http4 server, dating from the beginning of 2010, is part of
-the top range, with even more protection than the more traditional servers (for example, they have a dual supply or 10
-Gb/s network connections).
+Our provider (OVH, in this case) offers servers in different ranges. The http4 server, from early 2010, belongs to the
+top range, which has even more protections than more standard servers (for example, a dual power supply or 10 Gb/s
+network connections).
 
-From experience (we have a wide range of servers), we can state that:
+From experience (we have servers from all ranges), we see that:
 
-- the theoretically superior reliability of the high-end servers is not significantly different from that of other ranges
-- the stock of high-end servers of our provider is much more limited than that of other servers. Consequently, and
+- the theoretically higher hardware reliability of high-end servers isn't significantly different from the reliability
+  of other ranges;
+- the fleet of high-end servers of our provider is much smaller than the fleet of other servers. As a result, and
   according to our subjective and limited experience:
-  - these servers seem to be more susceptible to certain types of "rare" bugs (hardware, routers): the more there are
-    users of equipment X, the more quickly the potential bugs will be detected and corrected
-  - the technicians (level 1) being less frequently exposed to these servers, will have overall less experience with
-    them. Invaluable experience in case of urgent problems
-  - the chances of having a replacement server, ready to use, are much less
+  - these servers seem more likely to be affected by some types of "rare" bugs (hardware, routing): the more users a
+    piece of equipment has, the faster its bugs are detected and fixed;
+  - (level 1) technicians deal with these servers less often, so they have less experience with them overall. This
+    experience is valuable when an urgent problem occurs;
+  - the chance that a ready-to-use replacement server is available is lower.
 
-To summarise, we can state that the reliability of high-end servers will paradoxically be inferior to that of other
-ranges. We are therefore progressively phasing out the use of these servers (in shared hosting, http4 and http6 are
-involved).
+All things considered, the reliability of high-end servers tends to be lower than the reliability of other ranges,
+paradoxically. So we will gradually stop using these servers (on shared hosting, http4 and http6 are affected).
 
-*If http4 had been on a standard server, it is possible that the mysterious bug on the network card would have been
-discovered and resolved before it had any impact on us. In addition, the spare servers would have probably been
-available more quickly.*
+*If http4 had been on a standard-range server, the mysterious network card bug might have been discovered and fixed
+before it affected us. Also, backup servers would probably have been available faster.*
 
-### Ensure that our servers can start up with our provider's kernel
+### Make sure that our servers can boot with the kernel of our provider
 
-Our provider allows us to use their own Linux precompiled kernel. We don't use them for several reasons, notably the
-impossibility of choosing the version of it, of applying patches or modifying the configuration.
+Our provider lets you use its own precompiled Linux kernels. We don't use them for many reasons, including the
+impossibility of choosing the version, applying patches, or changing the configuration.
 
-If it is not then a question of us using our provider's standard kernels (because of the limitations mentioned), it
-would be preferable that in an emergency, it would be at least possible to boot our servers with them. It would only be
-to help with the debugging.
+Because of these limitations, we won't start to use the standard kernels of our provider. However, in an emergency, we
+should at least be able to boot our servers with them, if only to help with debugging.
 
-In practical terms, the changes to be made to the configuration of our servers are minimal.
+In practice, the changes to the configuration of our servers are minimal.
 
-*If we had been able to start up http4 on the kernel of our provider, the server would have been accessible again a lot
-more quickly. Even if it meant that some non-essential functions were disabled.*
+*If we had been able to boot http4 on the kernel of our provider, the server would have been available again much
+faster, even if some nonessential features had been disabled.*
 
-### Allow rapid access to data in rescue mode
+### Access data quickly in rescue mode
 
-In case of problems, it is possible to start up the servers in rescue mode (boot via TFTP/NFS). The hard disks are not
-used at all by the system, which theoretically guarantees that the rescue mode is accessible even in the the case of a
-configuration problem.
+When a problem occurs, you can boot the servers in rescue mode (boot through TFTP or NFS). The system then doesn't use
+the hard disks at all, which in theory guarantees that rescue mode is available even when a configuration problem
+occurs.
 
-Henceforth, we are going to get our own spare server. In instances of serious hardware or software problems which cannot
-be resolved quickly, we will then have the option of starting the server in question in rescue mode, then exporting its
-share of data to the emergency server. So the latter will take over from the broken server, which can then be debugged
-calmly afterwards. We have simulated this switch over the last few days, with success.
+We will now have our own backup server (*spare*). If a serious hardware or software problem can't be fixed quickly, we
+can then boot the affected server in rescue mode, and then export its data partition to the backup server. The backup
+server then takes over from the failed server, which we can debug calmly afterward. We successfully simulated this
+switchover in the last few days.
 
 ### Level 2 technicians, 24/7
 
-At the present time, level 2 technicians are not systematically present every night. Specifically, the issue happened on
-a Sunday, when the level 2 technicians did not arrive before 10.00. Our provider told us they work on this point and
-will proceed with numerous recruitments to reach the target of having level 2 technicians 24/7.
+Currently, level 2 technicians aren't always present every night. In this case, the outage happened on a Sunday, and
+the level 2 technicians didn't arrive before 10:00 AM. Our provider told us that it is working on this point and is
+currently hiring many people, with the goal of having level 2 technicians 24/7.
 
-## And the redundancy?
+## What about redundancy?
 
-Up until recently, our servers were redunded in Ireland, using the [DRBD](http://www.drbd.org/) technology. This
-redundancy in real time, put in place from the beginning of alwaysdata, aimed to overcome serious outages (hardware,
-network) by switching to the secondary datacenter. Why, therefore, have we not switched?
+Until recently, our servers had redundancy in Ireland, with [DRBD](http://www.drbd.org/) technology. This real-time
+redundancy, set up since the start of alwaysdata, aimed to work around serious failures (hardware, network) that could
+last a long time, by switching over to the backup datacenter. Why didn't this switchover happen?
 
-We've had this redundancy for several years, but we progressively started to disable it on some servers, for the
-following reasons:
+After several years with this redundancy, we gradually started to disable it on some servers, for the following
+reasons:
 
-- the stability was not sufficient. DRBD was too often the source of freezes/crashes on the primary server, and this in
-  spite of frequent updates. It is enough to look at the
-  [changelog](http://git.drbd.org/?p=drbd-8.4.git;a=blob;f=ChangeLog;hb=HEAD) to note that each new version fixes fairly
-  serious bugs. We use DRBD in a WAN mode which isn't the most frequent, and this could explain the relative instability
-- in 6 years, we had never had such an exceptional downtime that justified switching to the emergency datacenter (the
-  http4 outage is the very first). This is good news: it shows that the stability of our main provider is very good
+- the stability isn't good enough. DRBD caused hangs and crashes on the primary server too often, despite frequent
+  updates. The [changelog](http://git.drbd.org/?p=drbd-8.4.git;a=blob;f=ChangeLog;hb=HEAD) shows that each new version
+  fixes fairly serious bugs. We use DRBD in a WAN mode that isn't the most common one, which could explain the relative
+  instability;
+- in 6 years, we had never had an exceptional outage that justified a switchover to the backup datacenter (the http4
+  outage is the very first one). This is good news: it means that the stability of our main provider is very good;
 - redundancy has a cost:
-  - (quite low) on the IO performance of servers
-  - (not insignificant) on the complexity of our architecture
-  - (low) financially
-- the less we have the opportunity to really switch to the secondary datacenter, the more we run the risk that
-  everything won't run smoothly on the day when we have to do it — in spite of simulations
+  - (fairly low) on the IO performance of the servers,
+  - (significant) on the complexity of our architecture,
+  - (low) financial;
+- the fewer chances you have to switch over to the secondary datacenter in real conditions, the higher the risk that
+  something goes wrong on the day you must do it, despite simulations.
 
-In conclusion: redundancy has never served us, but has caused downtime on several occasions. It's undeniably a paradox:
-redundancy has lowered our average uptime.
+The conclusion is clear: redundancy never helped us, but it caused outages several times. This is undoubtedly a
+paradox: redundancy lowered the average availability.
 
-We can however ask ourselves why redundancy was not activated during smaller downtimes (>= 30 minutes):
+However, you can wonder why we didn't use redundancy during smaller outages (30 minutes or more):
 
-- the smaller downtimes of hardware or network (the only ones likely to be eliminated by switching to the secondary
-  datacenter) are first of all very rare. Of the 64 breakdowns recorded since we began our [status
-  page](https://status.alwaysdata.com), only 3 have lasted more than 30 minutes and could have been eligible for
-  switching to the secondary datacenter
-- switching isn't instantaneous: the secondary server has to take over, and the DNS especially have to be updated. In
-  practice, with HTTP, nearly 30 minutes are needed for the majority of new connections to be established on the new IP
-- consequence of the previous point: switching can be counter-productive. If we decide to switch after 30 minutes of
-  downtime, but the issue is resolved 5 minutes later, we would have to switch back to the primary datacenter. At the
-  end of the day, it would have been better to do nothing. Besides, the majority of downtimes which last more than 30
-  minutes last less than 60 minutes
-- switching has risks of split-brain if you can't ensure that the primary machine is out of service. This makes
-  switching rather risky, notably when there is a network outage
+- first, small outages with a hardware or network cause (the only ones that a switchover could eliminate) are very
+  rare. Of the 64 outages listed since we have had our [service status page](https://status.alwaysdata.com), only 3
+  lasted more than 30 minutes and could have been eligible for a switchover to the secondary server;
+- the switchover isn't instant: the secondary server must take over, and above all, the DNS records must be updated. In
+  practice, for HTTP, it takes about 30 minutes for most new connections to reach the new IP address;
+- as a result of the previous point, the switchover can be counterproductive. If you decide to switch over after a
+  30-minute outage, but the outage is fixed 5 minutes later, then you must switch back to the primary server. In the
+  end, it would have been better to do nothing. And most outages that last more than 30 minutes last less than 60
+  minutes;
+- the switchover has a risk of split-brain if you can't make sure that the primary machine is out of service. This
+  makes the switchover fairly risky during a network outage, for example.
 
-In the end, even if the http4 downtime would have justified switching (long downtime, server out of service), we
-wouldn't call into question our decision to stop the redundancy.
+In the end, even if the http4 outage justified a switchover (long outage, server out of service), we stand by our
+decision to stop redundancy.
 
-We made an error though: we should have publicly announced the stopping of this redundancy, albeit partial (some servers
-still have redundancy at the present time). From now on it's a done deed.
+We made one mistake, though: we should have publicly announced the end of this redundancy, even if it was partial (some
+servers still have redundancy enabled now). This is now done.
 
 ### Other forms of redundancy in the future?
 
-If today we stop the redundancy via DRBD, it is possible that in the future we will head towards other forms of
-redundancy — for example, database replication or a systematic synchronisation of filesystems. The aim would not be,
-however, just to improve availability but to offer other advantages, for example in terms of performances.
+Although we stop redundancy through DRBD now, we might move toward other forms of redundancy in the future—for example,
+database replication or systematic file system synchronization. However, the goal wouldn't only be to improve
+availability, but also to offer other benefits, for example in terms of performance.
 
-Let's be clear that removing the redundancy in real time has strictly no link with backups, still done daily and kept
-for 30 days.
+Note that the removal of real-time redundancy has nothing to do with backups, which we still make daily and keep for 30
+days.
 
-## In conclusion
+## Conclusion
 
-We offer all our apologies to our customers for this exceptional issue. Those who were affected can open a ticket
-requesting total reimbursement for the month of October, as stated in our [terms of
-use](https://www.alwaysdata.com/en/terms-and-legal/).
+We apologize to our customers for this exceptional outage. Affected customers can open a ticket to request a full
+refund for the month of October, as our [terms and conditions](https://www.alwaysdata.com/en/terms-and-legal/) state.
 
-Let's remember our dedication to offering the best uptime possible, even in a shared environment. It's a daily
-challenge, bearing in mind the great flexibility that we offer (e.g. opening an account without payment, being able to
-run any process on our servers).
+We remain committed to providing the best possible availability, even on a shared environment. This is a daily
+challenge, given the great flexibility that we offer (for example, you can open an account without paying, and run any
+process on your account).
 
-To promise that there will be no more serious downtimes would be unrealistic: nobody can guarantee that. What we promise
-is total transparency, [during the incident](https://status.alwaysdata.com/operation/64/detail/) and afterwards, with
-concrete steps taken to avoid a recurrence. And answers to your questions, if you have any.
+Promising that there will never be a major outage again would be unrealistic: nobody can guarantee that. What we
+promise is full transparency, [during the incident](https://status.alwaysdata.com/operation/64/detail/) and after, with
+concrete measures to prevent it from happening again. And answers to your questions, if you have any.

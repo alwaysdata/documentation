@@ -1,7 +1,7 @@
 ---
-title: Configuring Lua
+title: Configure Lua
 eleventyNavigation:
-  key: Configuring Lua
+  key: Configure Lua
   parent: Lua
 ---
 
@@ -14,31 +14,31 @@ eleventyNavigation:
 |5.2|
 |5.1|
 
-The default version is Lua 5.4. This is the version that is especially used when you start `lua`.
+The default version is Lua 5.4. For example, this version runs when you start `lua`.
 
-Versions are not necessarily [already installed](/en/docs/web-hosting/languages#versions).
+Versions aren't necessarily [already installed](/en/docs/web-hosting/languages/#versions).
 
 ## Binary to use
 
-To use a different version of Lua than the default one, use `lua5.X`.
+To use a version of Lua other than the default one, use `lua5.X`.
 
 ## Environment
 
-[Luarocks](https://luarocks.org/) and [LuaJIT](http://luajit.org/) are ready installed.
+[LuaRocks](https://luarocks.org/) and [LuaJIT](http://luajit.org/) are preinstalled.
 
 ## HTTP deployment
 
-To deploy an HTTP application with Lua, create a *[User program](/en/docs/web-hosting/sites/http-servers/user-program)*
-type site in the **Web > Sites** section.
+To deploy an HTTP application with Lua, create a *[User program](/en/docs/web-hosting/sites/http-servers/user-program/)*
+site in **Web > Sites**.
 
 ![](images/user-program.png)
 
-You need to specify the command that will start your Lua application, for example:
+Specify the command that starts your Lua application—for example:
 
 ```sh
 lua5.1 /home/[account]/myapp/start-server.lua
 ```
 
-> [!WARNING]
-> Your application must absolutely listen to IP `::` and the port shown in the site configuration in the *Command* field
-> or use the IP and PORT environment variables.
+> [!WARNING] Warning
+> Your application must listen on IP address `::` and the port shown under the *Command* field of the site
+> configuration, or use the IP and PORT environment variables.

@@ -1,18 +1,17 @@
 ---
-title: Restricting Admin Panel Access by IP-Filtering
+title: Restrict access to the administration interface by IP address
 eleventyNavigation:
-  key: Restricting Admin Access by IP
-  parent: Profile Management
+  key: Restrict access by IP address
+  parent: Manage your profile
   order: 2
 ---
 
-To allow access to the alwaysdata administration interface by some IP addresses only, go to **Profile**.
-
+To allow access to the alwaysdata administration interface only from some IP addresses, go to **Profile**.
 ![](images/profile-security.png)
 
-Access will be blocked for any other connection from an IP address that is not filled-in.
+Access is blocked for any connection from an IP address that isn't in the list.
 
 > [!NOTE]
-> If you made a mistake - or change - of access IP addresses send an email to *contact[at]alwaysdata.com* to deactivate
-> it. [A verification will be carried
-> out](/en/docs/admin-billing/profile/admin-access-loss#blockage-related-to-ip-restriction).
+> If you entered the wrong IP address, or if your IP address changed, then send an email to
+> _contact[at]alwaysdata.com_ to disable the restriction.
+> [We verify your identity](/en/docs/admin-billing/profile/admin-access-loss/#locked-out-by-ip-restriction).

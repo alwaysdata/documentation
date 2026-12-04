@@ -5,22 +5,22 @@ eleventyNavigation:
   parent: Programs
 ---
 
-This program gives formers the opportunity to invite - via the **Profile > Academic Cloud** menu - their students to
-host projects with these advantages:
+This program lets trainers invite their students, from the **Profile > Academic Cloud** menu, to host their projects
+with the following benefits:
 
-- Every student will have their *free* account,
-- The former will have *technical permissions* on all of the accounts belonging to their students,
-- Our security mechanism will not block your IP address if it detects numerous requests from the same origin (e.g. from
-  a school class).
+- each student gets their _own_ free account;
+- the trainer gets _technical permissions_ on all of the accounts of their students;
+- our security system doesn't block your IP address if it detects many requests from the same origin—for example, from
+  the same institution during a class on school premises.
 
-To benefit from this fill in your profile with your school's information and [open a
-ticket](https://admin.alwaysdata.com/support/add/). The program is free of charge for public establishments and
-available via partnerships for private entities.
+To join the program, fill in your profile with the information of your institution and
+[open a ticket](https://admin.alwaysdata.com/support/add/). The program is free for public institutions, and available
+through partnerships for private organizations.
 
 > [!NOTE]
-> During the registration process, students can choose between several plans. To have the free Academic Cloud, they need
-> to choose the *Free* plan.
+> When students sign up, they can choose between several plans. To get the free Academic Cloud, they must choose the
+> _Free_ plan.
 
-Once the formation is over, students can keep their accounts, delete the
-[permissions](/en/docs/admin-billing/permissions) granted to their former, and eventually [change
-plan](/en/docs/admin-billing/billing/upgrade-your-plan).
+After the training ends, students can keep their accounts, remove the
+[permissions](/en/docs/admin-billing/permissions/) granted to the trainer, and
+[change their offer](/en/docs/admin-billing/billing/upgrade-your-plan/) if they want.

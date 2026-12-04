@@ -2,52 +2,51 @@
 title: FTP
 eleventyNavigation:
   key: FTP
-  parent: Remote Access
+  parent: Remote access
   order: 1
 ---
 
-FTP, for [File Transfer Protocol](https://en.wikipedia.org/wiki/File_Transfer_Protocol) is a protocol for sharing files
-on a distant network.
+FTP, for [File Transfer Protocol](https://en.wikipedia.org/wiki/File_Transfer_Protocol), is a protocol that shares
+files over a remote network.
 
 - [API - FTP](https://api.alwaysdata.com/v1/ftp/doc/)
-- [Create an FTP user](/en/docs/web-hosting/remote-access/ftp/create-a-ftp-user)
-- [Upload files with FileZilla](/en/docs/web-hosting/remote-access/ftp/use-filezilla)
-- [Frequent issues](/en/docs/web-hosting/remote-access/ftp/troubleshooting)
+- [Create an FTP user](/en/docs/web-hosting/remote-access/ftp/create-a-ftp-user/)
+- [Upload files with FileZilla](/en/docs/web-hosting/remote-access/ftp/use-filezilla/)
+- [Troubleshooting](/en/docs/web-hosting/remote-access/ftp/troubleshooting/)
 
-## Connecting with FTP
+## Connect with FTP
 
 |Information||
 |---|---|
 |Host|**ftp-[account].alwaysdata.net**|
 |Port|**990 (SSL/TLS)**|
 |Alternative port|21 (STARTTLS)|
-|Identifier|assigned **user** (**[account]**) and **password**|
+|Login|**user** (**[account]**) and the associated **password**|
 
-These users can be configured in the **Remote access > FTP** tab in your alwaysdata administration interface.
-
+You can configure these users in the **Remote access > FTP** tab of the administration interface.
 ![](admin-panel_list-ftp-users.png)
 
-The maximum number of simultaneous connections per user is *10*. On request, it is possible to change this in Private
-Cloud environments.
+Each user can have up to _10_ simultaneous connections. On Private Cloud environments, you can request a different
+limit.
 
 ## .ftpaccess
 
-It is possible to create [.ftpaccess](http://www.proftpd.org/docs/howto/ftpaccess.html) files to modify the FTP
-configuration of the relevant files.
+To change the FTP configuration of a folder, create an [.ftpaccess](http://www.proftpd.org/docs/howto/ftpaccess.html)
+file in it.
 
-### Example: To block access to read only to one user
+### Example: Give a user read-only access
 
-Create a `.ftpaccess` at the root of the file with the following directive:
+At the root of the folder, create an `.ftpaccess` file with the following directive:
 
 ```txt
 <Limit WRITE>
-DenyUser [utilisateur FTP]
+DenyUser [FTP user]
 </Limit>
 ```
 
 ## Miscellaneous
 
-The port range used for passive mode is *53000-53999*.
+Passive mode uses the _53000-53999_ port range.
 
 ---
 

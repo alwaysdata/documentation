@@ -1,16 +1,16 @@
 ---
-title: Deleting a DNS Record
+title: Delete a DNS record
 eleventyNavigation:
-  key: Deleting a DNS Record
-  parent: DNS Management
+  key: Delete a record
+  parent: DNS management
   order: 4
 ---
 
-1. Go to **Domains > Details for [example.org] domain - 🔎 > DNS records**,
-
-2. Click on the **trash** corresponding to the record to delete.
-    ![](images/admin-panel_dns-record-list.png)
+1. Go to **Domains > Details of [example.org] - 🔎 > DNS records**.
+2. Click the **trash can** of the record that you want to delete.
+![](images/admin-panel_dns-record-list.png)
 
 > [!NOTE]
-> The records created by default by our system (e.g. by adding an address in **Web > Sites**) cannot be *deleted* but
-> you may *overwrite* them by [adding a DNS record](/en/docs/domains/dns-management/add-dns) for the relevant host name.
+> You can't _delete_ the records that our system creates by default (for example, when you add an address in **Web >
+> Sites**), but you can _override_ them if you [add a DNS record](/en/docs/domains/dns-management/add-dns/) for the
+> same hostname.

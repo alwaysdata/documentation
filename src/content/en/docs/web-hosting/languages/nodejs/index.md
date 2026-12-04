@@ -6,15 +6,15 @@ eleventyNavigation:
   order: 1
 ---
 
-The way [Node.js](https://nodejs.org/) works at alwaysdata is very standard. If you are used to using Node.js on a Unix
-system, e.g. Linux, then you already know almost everything you need.
+[Node.js](https://nodejs.org/) runs on alwaysdata in a standard way. If you're used to Node.js on a Unix system, such as
+Linux, then you already know almost everything that you need.
 
-- the [provisioned versions](/en/docs/web-hosting/languages/nodejs/configuration/#supported-versions) range from 6 to 26,
-- the [environment configuration](/en/docs/web-hosting/languages/nodejs/configuration/#environment) is easy to set up.
+* The [available versions](/en/docs/web-hosting/languages/nodejs/configuration/#supported-versions) range from 6 to 26.
+* [Environment configuration](/en/docs/web-hosting/languages/nodejs/configuration/#environment) is straightforward.
 
-Our marketplace provides the installation of the [Express.js](http://expressjs.com/), [Svelte](https://svelte.dev/) and
-[Next.js](https://nextjs.org) frameworks. Many other applications are compatible with our infrastructure. For example,
-[Meteor](https://www.meteor.com/), [Nuxt.js](https://nuxtjs.org/),
-[Websocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)...
+Our marketplace can install the [Express.js](http://expressjs.com/), [Svelte](https://svelte.dev/), and
+[Next.js](https://nextjs.org) frameworks. Many other applications are compatible with our infrastructure—for example,
+[Meteor](https://www.meteor.com/), [Nuxt.js](https://nuxtjs.org/), and
+[WebSocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) applications.
 
-- [API resource](https://api.alwaysdata.com/v1/environment/nodejs/doc/)
+* [API resource](https://api.alwaysdata.com/v1/environment/nodejs/doc/)

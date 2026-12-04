@@ -1,127 +1,133 @@
 ---
-title: "4 years later: being independent, feedback"
-description: "Feedback on our hardware autonomy initiative"
+title: "Four years later, looking back on our independence"
+description: "What we learned from running our own hardware"
 date: 2018-02-20
 authors: ["Matthias Dugué"]
 ---
 
-In 2013, we decided to [stop contracting out our physical
-infrastructure](/en/blog/2014-02-17-alwaysdata-becomes-independent/). With the benefit of hindsight, we wanted to share
-our experience with you.
+In 2013, we decided to [leave the providers to which we outsourced](/en/blog/2014-02-17-alwaysdata-becomes-independent/)
+the physical part of our hosting, and to take back our freedom. Several years later, with the necessary hindsight, we
+want to share our experience with you.
 
 ![](https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZjA3OGxnYzk1d3R3M2ZmdmN6MzZ2ZW80bnIxMW5oOTI1dGE5cWRsdSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/PlnQNcQ4RYOhG/giphy.gif)
 
-## First and foremost, high quality, all-inclusive/user-friendly
+## At the start, a high-quality turnkey offer
 
-If you are an *alwaysdata* customer, then you are already familiar with the cockpit! If you aren't, then take five
-minutes to try [our shared hosting plan](https://www.alwaysdata.com/en/offers/) and explore our services and interface.
+If you're an *alwaysdata* customer, you already know our management tool. If you aren't, our [shared
+hosting](https://www.alwaysdata.com/en/offers/) lets you discover our services and our interface.
 
-We see our management interface as a cockpit. We designed it so that you are able to administer everything in one place:
-domains, websites, databases, distant access, configurations — everything is there. You can also contact us directly
-from the cockpit via our ticketing system. And it has a lot more features!
+This tool, which you might use every day, is a single management interface. We designed it ourselves. In one place, it
+lets you manage domains, sites and databases, email boxes, remote access, configurations, and more. It also lets you
+stay in touch with us through its support ticket system, among other features.
 
-![alwaysdata's cockpit - status view - screenshot [en]](images/alwaysdatas-cockpit-status-view-screenshot-en.png)
+![alwaysdata administration panel - status page - screenshot](images/alwaysdatas-cockpit-status-view-screenshot-en.png)
 
-In 2006, no hosting offer fit our needs. This is why we built one and developed our own tools internally. Ten years
-later, we regret nothing. Our customers have access to the most flexible and user-friendly service on the market. These
-are two of our main strengths.
+We chose to build our tools ourselves because, from the start of *alwaysdata* in 2006, we couldn't find a hosting offer
+that met our needs. Ten years later, we don't regret this choice. It lets us offer you a reliable solution that fully
+matches the flexibility and ease of use that we promise you. This is our strength and what makes us different: we
+aren't only a hosting provider, we are also, and mainly, a managed services provider. When you have an account at
+*alwaysdata*, you get access to a [wide range of services](/en/docs/admin-billing/billing/choose-its-paas/) in your
+space: interpreters, databases, *brokers*, emails, backups, and more. Everything runs in an environment that is
+monitored, protected, and continuously updated. You don't need to worry about it.
 
-We host everything, but the core of our business is offering managed services. When you open an account at *alwaysdata*,
-you have access to a [wide range of services](/en/docs/admin-billing/billing/choose-its-paas/): interpreters, databases,
-brokers, e-mails, backups, etc. And you have nothing to worry about. Everything is managed, safe, and kept up-to-date.
+However, even with the best will in the world, building both a software structure, which was to be our core business,
+and a hardware infrastructure that matched our ambitions was too big a challenge. We had to make choices. Because we
+focused on the tool, we had to hand over hardware management to other providers—at least for a while.
 
-Nevertheless, one can only do so much work. Developing a software structure and getting a physical infrastructure that
-fit our ambitions was too great of a challenge at the time. We had to choose, and we chose software, leaving the
-physical infrastructure management to trusted third parties.
+In the first years, we relied on the *OVH* infrastructure, with a few extra machines at *Amazon EC2*, *Hetzner*, and
+*Online*. Although this architecture relied on third parties, it gave us the time we needed to mature our project:
+management interface, monitoring, support, *alproxy*, account managers, schedulers, and more.
 
-Or so we thought. For the first few years, we relied on the *OVH* infrastructure, using extra servers at *Amazon EC2*,
-*Hetzner*, and *Online*. This architecture allowed us to focus on developing our project: management interface,
-monitoring, support, *alproxy*, account management, and more.
-
-Then, four years ago, we became fed up by the poor quality of our subcontractors. We had come a long way, but the
-subcontractors had seriously impacted our customers' experiences. It was then that we decided to become our own hardware
-and network operator.
+Four years ago, we knew that we had come a long way. We were also tired of depending on the quality of service of our
+providers, which wasn't always there and had a direct impact on our customers. So we concluded that it was time to
+become our own hardware and network operator.
 
 ![](https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmprZnFjMzNybG9mYWRtc2FwZGducXpzZzY5ZDdheGgydWlvNzcwOCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3oz8xQQP4ahKiyuxHy/giphy.gif)
 
-## No compromises
+## Still no compromise
 
-We stopped subcontracting because they provided you with substandard experiences. Our physical infrastructure service
-had to fit our ambition to provide you with the best services.
+We chose to run the hardware ourselves because the failures of our providers affected us, and you paid the price
+directly. We applied all of our usual standards to it.
 
 ### The first servers
 
-It started with a few machines. We chose, configured, and installed them, but, of course, this wasn't easy. We had to
-learn the hosting business in depth. But we began to see results: no global breakdown, ever[^1].
+At first, we had to choose, configure, and install a few machines. This task wasn't free of difficulties. We had to go
+one level lower and take on the hosting business, with its constraints and its ways of working. Despite
+everything[^1], we never had a global outage.
 
-During this process, we've stood by our principles:
+Our commitments have always guided our choices:
 
-- **Neutrality**, always. From the data centers handled by [Equinix](http://www.equinix.com/), a neutral operator, to
-  the network operators [IELO-LIAZO](http://www.ielo-liazo.com/), [Nerim](http://www.nerim.fr/),
-  [Cogent](http://www.cogentco.com/), and [Interoute](http://www.interoute.com/), we guarantee the independence of your
-  data, traffic, and operations. We are a member of [RIPE](http://www.ripe.net/), which ensures that you are independent
-  as an operator on our IP range.
-- **Quality**, always. We use high-end servers that are equipped with *data centers* that were labeled SSDs in
-  production. They all have dual-power blocks on separate electrical circuits and dual-network interfaces that are
-  connected to *switches* from different brands. Our years with subcontracting have taught us that the details
-  matter[^2]. This was the right choice! No major breakdowns during all these years is a great achievement.
+- a **guarantee of neutrality**: from the data centers where we operate—run by a neutral operator,
+  [Equinix](http://www.equinix.com/)—to the network operators—[IELO-LIAZO](http://www.ielo-liazo.com/),
+  [Nerim](https://www.nerim.fr/), [Cogent](http://www.cogentco.com/), and [Interoute](http://www.interoute.com/)—we
+  guarantee independence in our operations and in the traffic of your data. In the same spirit, we are still members of
+  the [RIPE](http://www.ripe.net/), which guarantees our independence as an operator of our IP blocks.
+- a **guarantee of quality**: we use server ranges on which we make sure that the configurations are of high quality.
+  Our machines use data center grade SSDs in production. All of them have two power supplies on separate electrical
+  circuits, and two network connections through interfaces linked to *switches* of different brands. We suffered too
+  much from outages during our outsourcing years[^2] not to take every precaution. As a result, we haven't had a single
+  major outage in all of these years.
 
-### Redundancy: at any cost?
+### Redundancy, yes, but at what cost?
 
-We often are asked about data redundancy at *alwaysdata*. Back in the day, we duplicated data on two distinct
-infrastructures. However, this method was extremely costly to maintain, and the massive unavailability of the first
-point could not justify the associated costs. We [talked about this
-decision](/en/blog/2012-11-06-report-on-the-http4-outage-of-october-21st/#and-the-redundancy) back in 2012.
+People often ask us about data redundancy at *alwaysdata*. In the early days, we chose to duplicate the data on two
+separate infrastructures. This solution soon turned out to be costly to maintain. The risk of large-scale data
+unavailability caused by a failure of the first site was too low to justify this cost. We [already talked about it in
+2012](/en/blog/2012-11-06-report-on-the-http4-outage-of-october-21st/#what-about-redundancy).
 
-Our goal is not a zero Recovery Time Objective (RTO). We tried real-time redundancy, and it actually decreased our
-quality of service by introducing bugs and making the whole system unstable. Our availability rate is excellent, with
-only a negligible incidence of breakdown. Such a complex and risky architecture is not justifiable given our successes.
+In practice, our goal isn't a Recovery Time Objective (RTO) of zero. The real-time redundancy strategies that we tried
+so far (paradoxically) lowered our quality of service because of the bugs and architecture instabilities that they
+introduced. Our availability rate—with rare outages that never exceed a few minutes—doesn't justify such complex and
+fallible technical processes.
 
-What matters to us is the Recovery Point Objective (RPO). We ensure that our backups are easy to recover and are not
-corrupted. Local data are mirrored (RAID1) on every server. In case of emergency, we have the ability move data from an
-unavailable server to a spare one in the same bay, guaranteeing a functioning system in fewer than 30 minutes. This
-solution gives us the flexibility to recover the original server in a calm and unhurried manner.
+We prefer to focus on the Recovery Point Objective (RPO). We make sure that our backups are reliable and quick to
+restore, and that data is mirrored locally (RAID1) on all machines. If needed, we can move the data of an offline server
+to a *spare* machine in the same rack. This guarantees recovery in less than thirty minutes, and lets us restart the
+original machine calmly.
 
-This is not real-time redundancy, but you will have the insurance of continuity of service[^3] in case of any incident.
+So there is no real-time redundancy, but rather the guarantee that we can provide quality service continuity[^3],
+whatever the type of incident that we face.
 
 ### Backups
 
-Your data continuity matters. We ensure 30 last-day backups in a second data center operated by
-[Online](https://www.online.net/en/datacenter) and on our own servers. Ensuring quality is our main goal. Our physical
-infrastructure has resulted in fewer corrupted disks: only two during the last four years[^4] compared to three or four
-per month with our last subcontractor.
+Another important point is the durability of your data. We guarantee rolling backups over 30 days, in a second data
+center—at another operator, [Online](https://www.online.net/fr/datacenter)—also on our own machines. Here again, the
+guarantee of quality is essential for us. With our former provider, three to four disks failed and had to be replaced
+each month. Since we moved to our own infrastructure four years ago, only two disks failed[^4].
 
-### Be free, for the best
+### Being autonomous, for the better
 
-Our freedom allows us to provide you with more choices for our server configurations. We're no longer limited by our
-subcontractors. We choose only the material and suppliers that we trust. We manage our own supply chain, which allows us
-to prevent delays. Within hours, we can deploy servers on production in standard configurations.
+This autonomy lets us offer you a wider choice of configurations, because the choices of our intermediaries no longer
+restrict us. We choose our hardware and our suppliers. We manage the order flow, which lets us avoid delays. We have
+hardware ready to deploy, so that we can guarantee setup in a few hours for standard configurations.
 
-As an independent operator, we are freer than we were with subcontractors. With our own IP ranges, we no longer suffer
-from the blacklisting that impacted our subcontractors. In addition, we are able to do advanced filtering on access on
-our side.
+Our autonomy also comes from our recognition as fully independent operators. Because we own our IP blocks, we no longer
+suffer from the *blacklistings* that could affect our providers. It's also much easier for us to filter access and
+resources linked to the addresses precisely.
 
-We finally have better control: [deploying IPv6](/en/blog/2018-02-01-ipv6-to-rule-them-all/) wouldn't have been possible
-if we didn't have our own infrastructure. Now, we are ready to offer something unique: a hosting platform with software
-solutions that perfectly fit your needs.
+It also gives us better control: for example, the [systematic deployment of
+IPv6](/en/blog/2018-02-01-ipv6-to-rule-them-all/) wouldn't have been possible if we didn't control our infrastructure.
+Free from this burden, we can focus again on our managed services. Through a single solution, we offer you both hosting
+and management that meet your expectations.
 
-## 2018, an all-inclusive offer
+## 2018, a fully in-house offer
 
-In 2013, *alwaysdata* started with only three devices. Now, we have nearly fifty times that number of servers and
-devices to power your apps and websites. That migration took some time, but we learned a lot about our skills and your
-needs. With our final servers finally running on our side, we're free.
+We started with three machines in 2013. Today, almost fifty times that number of servers run your applications and
+websites on the *alwaysdata* infrastructure. This migration took time, and taught us a lot, both about skills and about
+your own needs. The last servers have now left our former provider: we are freer than ever.
 
-We're free to provide you with a solution that you're happy to work with. We often say that *alwaysdata* is *conceived
-by devs, for devs*. Now more than ever, that's our main incentive. We will continue to offer you with more and more
-features on the hardware and software sides. This adventure wouldn't have happened without you. Thank you for your
-confidence in our ability to change the hosting world.
+Free to offer you, once again, managed hosting that solves your problems. We often say that our service is *designed by
+devs, for devs*. More than ever, this goal drives us. We keep developing and producing a solution that fits you. We
+keep offering you new possibilities, both for hardware and software. We listen to you. Without you, this adventure
+wouldn't exist. So thank you too for trusting our ability to change the way hosting should be designed.
 
 ![](https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExajVpMDE0ZWNuMXAwbjJodWRvbW44NjZkZWg4bGV0M2NpdjVsYWZhaiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/8KKRIP5ZHUo2k/giphy.gif)
 
-We at *alwaysdata* will never run out of ideas about new features. Let's play in the comments: which technologies —
-unlikely or wacky, hardware or software — can you imagine coming in the *alwaysdata* platform?
+We never run out of ideas, so we have a few projects in progress to let you go even further. Rather than reveal them,
+let's play a little game in the comments: which technologies, maybe even unlikely or quirky ones, hardware or software,
+would you like to see at *alwaysdata* soon?
 
-[^1]: unless you count this Sunday at 1 a.m., which lasted for fewer than five minutes
-[^2]: a breakdown due to something as basic as overheating was simply not an option
-[^3]: if you need more, stay tuned! A **gold** offer will be introduced soon, featuring all the high availability options you could possibly need and a physical redundancy in another data center. You will have practically a 99.95% availability rate
-[^4]: and only in the last month with two new disks, which were probably because they come from a bad batch
+[^1]: except for a false start at the beginning, on a Sunday at 1 AM, which didn't even last five minutes
+[^2]: sometimes for reasons as trivial as overheating
+[^3]: soon, a new **gold** offer will arrive at *alwaysdata*. It will give you access to other high availability options that you might need—for example, physical redundancy in a second data center, and a 99.95% availability rate
+[^4]: and even then, only in the last few months, with new disks that must have come from a bad batch

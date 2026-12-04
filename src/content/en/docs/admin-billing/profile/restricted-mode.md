@@ -1,39 +1,38 @@
 ---
-title: Removing Restricted Mode
+title: Remove restricted mode
 eleventyNavigation:
-  key: Removing Restricted Mode
-  parent: Profile Management
+  key: Remove restricted mode
+  parent: Manage your profile
   order: 6
 ---
 
-We have always offered our users the option of free hosting to meet the needs, for example of requirements that take up
-few resources or simply for testing our platform before committing to a subscription. This is an offer that we do not
-regret but that has a few obvious drawbacks due mainly to abuse by users with bad intentions.
+We have always offered free hosting to our users—for example, for very light needs, or to test our platform before
+they commit to a subscription. We don't regret this offer, but it has some obvious drawbacks, mainly abuse by malicious
+users.
 
-The restricted mode that we have implemented (and that we hope to improve as we go along) should allow us to better
-isolate legitimate (or trusted) users and therefore improve the performance of their hosted services, while further
-limiting any disruption that may be caused by troublesome neighbors (and in Public Cloud, there are plenty of
-neighbors).
+The restricted mode that we set up, and hope to improve over time, isolates legitimate or trusted users better. It
+improves the performance of their hosted services and further limits the trouble that disruptive neighbors can cause.
+On the Public Cloud, there are many neighbors.
 
-## Lifting the restricted mode
+## Remove restricted mode
 
-To show how honest your intentions are, nothing could be easier! You will need to do one of the following:
+To prove your good intentions, meet one of the following conditions:
 
-- fill-in your *credit card* details in your means of payment area (even if you have a free account),
-- make at least one payment on our platform.
+- you added a _credit card_ to your payment methods, even with a free account;
+- you made at least one payment on our platform.
 
-It's as simple as that and we feel that this should allow us to filter out the vast majority of users with bad
-intentions. Therefore, if you comply with one of these requirements, no restriction will be applied to your profile.
+We expect these conditions to filter out most malicious users. If you meet one of these conditions, then no restriction
+applies to your profile.
 
-> [!WARNING]
-> Adding a bank account (even with direct debit) does not lift the restriction.
+> [!WARNING] Warning
+> Adding a bank account, even for direct debit, doesn't remove the restriction.
 
 ## Restrictions
 
-If on the other hand no *credit card* is provided for your account and you have not yet paid for anything, your
-alwaysdata accounts will be technically restricted.
+If no _credit card_ is configured in your account and you have never paid anything, then the accounts that you own on
+alwaysdata are technically restricted.
 
-This restriction is not an inhibiting one for the relevant account but it does allow us to limit possible misuse. For example:
+This restriction doesn't block the account, but it lets us limit possible abuse. For example:
 
-- HTTP: processing may take a bit longer as requests will be filtered using rules that are a little stricter,
-- emails: the ability to send messages from our SMTP servers may also be restricted in quantity and/or in time.
+- HTTP: processing can take a little longer, because stricter rules filter the requests;
+- emails: sending messages from our SMTP servers can be limited in quantity, in time, or both.

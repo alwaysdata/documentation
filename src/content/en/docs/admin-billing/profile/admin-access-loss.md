@@ -1,53 +1,54 @@
 ---
-title: alwaysdata Admin Access Loss
+title: Lost access to the alwaysdata administration interface
 eleventyNavigation:
-  key: alwaysdata Admin Access Loss
-  parent: Profile Management
+  key: Lost access to the administration interface
+  parent: Manage your profile
   order: 4
 ---
 
-Here's how to proceed when you lose access to [our administration interface](https://admin.alwaysdata.com).
+This page describes what to do when you lose access to [our administration interface](https://admin.alwaysdata.com).
 
-## Forgot Password
+## Forgotten password
 
-Visit [https://admin.alwaysdata.com/password/lost/](https://admin.alwaysdata.com/password/lost/) to reset your password.
+To reset your password, go to
+[https://admin.alwaysdata.com/password/lost/](https://admin.alwaysdata.com/password/lost/).
 
-## Forgot Email Address / Loss of Access to the Authenticating Email Address
+## Forgotten email address or lost access to the login email address
 
-Our team will call the phone number provided in the profile in question.
+Our team calls the phone number that is set in the profile.
 
-If this verification fails, the following information will be required, to be sent to *contact[at]alwaysdata.com*:
+If this verification fails, then we ask you to send the following information to _contact[at]alwaysdata.com_:
 
-- Individual: copy of the ID card or passport,
-- Company: copy of the manager's ID card or passport and the KBIS,
-- Non-profit organization: copy of the president's ID card or passport and the statutes.
+* individual: a copy of your identity card or passport;
+* company: a copy of the identity card or passport of the manager, and the company registration certificate (Kbis);
+* association: a copy of the identity card or passport of the president, and the articles of association.
 
-Once the identity verification is completed, we will inform you of the relevant email and modify it if necessary.
+After we verify your identity, we tell you the email address of the profile and change it if needed.
 
-## Blockage Related to Two-Factor Authentication
+## Locked out by two-factor authentication
 
-Our team will call the phone number provided in the profile in question.
+Our team calls the phone number that is set in the profile.
 
-If this verification fails, the following information will be required, to be sent to *contact[at]alwaysdata.com* from
-the email address of the profile in question:
+If this verification fails, then we ask you to send the following information to _contact[at]alwaysdata.com_ from the
+email address of the profile:
 
-- Individual: copy of the ID card or passport,
-- Company: copy of the manager's ID card or passport and the KBIS,
-- Non-profit organization: copy of the president's ID card or passport and the statutes,
-- A random code will also be sent to the email address of the profile in question, which you will need to relay to us.
+* individual: a copy of your identity card or passport;
+* company: a copy of the identity card or passport of the manager, and the company registration certificate (Kbis);
+* association: a copy of the identity card or passport of the president, and the articles of association;
+* a random code that we send to the email address of the profile, and that you must send back to us.
 
-Once the identity verification is completed, we will deactivate TOTP authentication on the alwaysdata profile.
+After we verify your identity, we disable TOTP authentication on the alwaysdata profile.
 
-## Blockage Related to IP Restriction
+## Locked out by IP restriction
 
-Our team will call the phone number provided in the profile in question.
+Our team calls the phone number that is set in the profile.
 
-If this verification fails, the following information will be required, to be sent to *contact[at]alwaysdata.com* from
-the email address of the profile in question:
+If this verification fails, then we ask you to send the following information to _contact[at]alwaysdata.com_ from the
+email address of the profile:
 
-- Individual: copy of the ID card or passport,
-- Company: copy of the manager's ID card or passport and the KBIS,
-- Non-profit organization: copy of the president's ID card or passport and the statutes,
-- A random code will also be sent to the email address of the profile in question, which you will need to relay to us.
+* individual: a copy of your identity card or passport;
+* company: a copy of the identity card or passport of the manager, and the company registration certificate (Kbis);
+* association: a copy of the identity card or passport of the president, and the articles of association;
+* a random code that we send to the email address of the profile, and that you must send back to us.
 
-Once the identity verification is completed, we will remove the authorized IP addresses on the alwaysdata profile.
+After we verify your identity, we remove the allowed IP addresses from the alwaysdata profile.

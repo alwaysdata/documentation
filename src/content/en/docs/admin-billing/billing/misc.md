@@ -1,54 +1,56 @@
 ---
-title: Miscellaneous Questions
+title: Miscellaneous questions
 eleventyNavigation:
-  key: Billing - Miscellaneous Questions
+  key: Billing - Miscellaneous questions
   parent: Billing
   order: 99
 ---
 
-## Accessing Your Contracts
+## Access your contracts
 
-Contracts are accessible via the **Subscriptions > Contracts** menu. You will have access to the latest validated
-version, as well as contracts awaiting validation.
+Contracts are available in the **Subscriptions > Contracts** menu. You can access the latest accepted version and the
+contracts that you need to accept.
 
-## Signing up for a Private Cloud plan
+## Subscribe to a Private Cloud plan
 
-To sign up to a [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices) offer, contact us by
-[ticket](https://admin.alwaysdata.com/support/add/), [email](https://www.alwaysdata.com/en/contact/) or
-[phone](tel:+33184162340) and we will guide through the various steps.
+To subscribe to a [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices/) offer, contact us by
+[ticket](https://admin.alwaysdata.com/support/add/), [email](https://www.alwaysdata.com/en/contact/), or
+[phone](tel:+33184162340). We guide you through the process.
 
-There are no installation charges but a minimum three month commitment is required when purchasing a Dedicated/Gold
-server. If the purchaser does not wish to make this commitment, the server price will be increased by 20% during the
-first three months.
+When you buy a Dedicated or Gold server, a minimum commitment of 3 months is required. If you don't want this
+commitment, then the server price increases by 20% for the first 3 months.
 
-## Grouping invoices
+## Group your invoices
 
-It is possible to choose the day of the month for invoicing, a solution that is more flexible and practical when you
-have a number of subscriptions (hosting, IP address, etc.).
+You can choose the day of the month on which you're billed. This is more flexible and convenient when you have several
+subscriptions (hosting, IP address, and others).
 
-To do this, go to **Billing > Settings > Invoicing day**.
+To choose it, go to **Billing > Settings > Billing day**.
 
-A *prorata invoice* (for each product subscribed to) is generated when this function is implemented so as to align dates.
+When you set up this feature, a _prorated invoice_ is generated for each subscribed product to align the dates.
 
-## Changing the company name
+## Change your company name
 
-To change the company name, go to the **Profile** tab and subsequent invoices will be issued to the new entity. If an
-invoice has just been issued, you can *exceptionally* contact [support](https://admin.alwaysdata.com/support/add) and
-get them to generate a new one.
+To change your company name, go to the **Profile** tab. The next invoices are issued to the new address.
 
-## Finding a customer number / alwaysdata's bank references
+If an invoice was just issued, then you can _exceptionally_ contact [support](https://admin.alwaysdata.com/support/add/)
+to regenerate it.
 
-These are available from **Billing > Transactions > Credit the account** or **Billing > Payment methods > Credit the account**.
+## Find your customer number or the alwaysdata bank details
 
-## Quotations and proforma invoices
+They're available in **Billing > Transactions > Top up the account** or **Billing > Payment methods > Top up the
+account**.
 
-Invoices are issued when a service is delivered. We can however issue quotations and proforma invoices on request.
-Contact [support](https://admin.alwaysdata.com/support/add).
+## Quotes and proforma invoices
 
-## Deleting before expiry
+Invoices are issued when a service is delivered. However, we can issue quotes and proforma invoices on request. Contact
+[support](https://admin.alwaysdata.com/support/add/).
 
-No refund will be made when an account is deleted or a server decommissioned before it expires.
+## Delete before the due date
 
-## Billing special processes
+No refund is made if you delete an account or decommission a server before its due date.
 
-Contact our [support](https://admin.alwaysdata.com/support/add) if you are already an alwaysdata user or our [sales team](https://www.alwaysdata.com/en/contact/).
+## Special billing processes
+
+If you have special processes, contact our [support](https://admin.alwaysdata.com/support/add/) or our
+[sales team](https://www.alwaysdata.com/en/contact/).

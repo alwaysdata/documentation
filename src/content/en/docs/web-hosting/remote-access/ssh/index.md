@@ -2,69 +2,68 @@
 title: SSH
 eleventyNavigation:
   key: SSH
-  parent: Remote Access
+  parent: Remote access
   order: 3
 ---
 
-SSH, for [Secure Shell](https://en.wikipedia.org/wiki/Secure_Shell), is a connection protocol that is secured by an
-exchange of encryption keys at the start of the connection. alwaysdata offers it in ALL of their environments.
+SSH, for [Secure Shell](https://en.wikipedia.org/wiki/Secure_Shell), is a connection protocol secured by an exchange of
+encryption keys at the start of the connection. alwaysdata provides it on ALL of its environments.
 
 - [API - SSH](https://api.alwaysdata.com/v1/ssh/doc/)
-- [Create an SSH user](/en/docs/web-hosting/remote-access/ssh/create-a-ssh-user)
-- [Frequent issues](/en/docs/web-hosting/remote-access/ssh/troubleshooting)
+- [Create an SSH user](/en/docs/web-hosting/remote-access/ssh/create-a-ssh-user/)
+- [Troubleshooting](/en/docs/web-hosting/remote-access/ssh/troubleshooting/)
 
 <!-- -->
 
-- Users of [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices):
-  - [SSH 2-factor authentication](/en/docs/web-hosting/remote-access/ssh/ssh-two-factor-authentication)
-  - [Global SSH keys](/en/docs/web-hosting/remote-access/ssh/install-globally-ssh-keys)
+- [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices/) users:
+  - [SSH two-factor authentication](/en/docs/web-hosting/remote-access/ssh/ssh-two-factor-authentication/)
+  - [Global SSH keys](/en/docs/web-hosting/remote-access/ssh/install-globally-ssh-keys/)
 
 > [!NOTE]
-> All of our offers are managed ones, it is not possible to gain `root` access.
+> All of our plans are managed, so `root` access isn't available.
 
-## Connecting with SSH
+## Connect with SSH
 
 |Information||
 |---|---|
 |Host|ssh-[account].alwaysdata.net|
 |Ports|22|
-|Identifier|assigned user and password OR SSH keys|
+|Login|user and the associated password OR SSH keys|
 
-These users can be configured in the **Remote access > SSH/SFTP** tab in your alwaysdata administration interface (among
-their [shell](https://en.wikipedia.org/wiki/Unix_shell)). The *fingerprints* for the SSH server where the account is
-located are also found there.
-
+You can configure these users, including their [shell](https://en.wikipedia.org/wiki/Unix_shell), in the **Remote
+access > SSH/SFTP** tab of the administration interface. This tab also shows the _fingerprints_ of the SSH server of
+the account.
 ![](admin-panel_ssh-users-list.png)
 
-### Using a terminal
+### From a terminal
 
-Open your terminal and enter the following command:
+Open your terminal, and then enter the following command:
 
 ```ssh
 ssh [account]@ssh-[account].alwaysdata.net
 ```
 
-### Via the web
+### From the web
 
-Useful when located after a firewall, our [web interface](https://tsl0922.github.io/ttyd/) lets you use the SSH protocol
-from your browser. To use it, specify `https://ssh-[account].alwaysdata.net` in the address bar of your web browser.
+If you're behind a firewall, our [web interface](https://tsl0922.github.io/ttyd/) lets you use the SSH protocol from
+your browser. To use it, enter `https://ssh-[account].alwaysdata.net` in the address bar of your web browser.
 
-Be aware however that this solution is hardly reliable and slow and does not replace a SSH client.
+This solution is slow and unreliable. It doesn't replace an SSH client.
 
 > [!NOTE]
-> This interface is not compatible with the [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices).
+> This interface isn't compatible with the [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices/).
 
 ## Miscellaneous
 
-*Fingerprints* of our SSH servers are displayed in the **Remote access > SSH/SFTP** menu of your administration interface.
+The **Remote access > SSH/SFTP** tab of the administration interface shows the _fingerprints_ of our SSH servers.
 
-Current processes are accessible via the **Advanced > Processes > SSH** menu.
+To see the running processes, go to the **Advanced > Processes > SSH** menu.
 
-SSH users are not `chrooted`. Even if the user's root directory is not the root of the account, they will still be able
-to access the entire account. To use `chroot`, refer to [SFTP](/en/docs/web-hosting/remote-access/sftp) or
-[FTP](/en/docs/web-hosting/remote-access/ftp).
+SSH users aren't in a `chroot`. Even if the root directory of the user isn't the root of the account, the user can
+access the whole account. To use `chroot`, use [SFTP](/en/docs/web-hosting/remote-access/sftp/) or
+[FTP](/en/docs/web-hosting/remote-access/ftp/).
 
 ---
 
-- [OpenSSH](https://www.openssh.com/),
-- [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/download.html): SSH terminal in Windows.
+- [OpenSSH](https://www.openssh.com/)
+- [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/download.html): SSH terminal for Windows

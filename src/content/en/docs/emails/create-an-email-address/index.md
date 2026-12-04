@@ -1,100 +1,100 @@
 ---
-title: Creating an Email Address
+title: Create an email address
 eleventyNavigation:
-  key: Creating a Mailbox
+  key: Create an email address
   parent: Emails
   order: 1
 ---
 
-From the administration **Emails > Addresses** section, you can create mailboxes (so long as you added a [domain name](/en/docs/domains/)).
+In the **Emails > Addresses** section of the administration interface, you can create mailboxes. You must first add a
+[domain name](/en/docs/domains/).
 
 ![](images/admin-panel_mailbox-list.png)
 
-- To create several at once, use [CSV file creation](/en/docs/emails/create-an-email-address/create-mailboxes-using-csv).
+- To create several mailboxes at the same time, [use a CSV file](/en/docs/emails/create-an-email-address/create-mailboxes-using-csv/).
 
-- You can also [simply migrate from another host](/en/docs/emails/create-an-email-address/transfer-in).
+- You can also [migrate your email addresses from another hosting provider](/en/docs/emails/create-an-email-address/transfer-in/).
 
-Then there will be a series of fields to fill-in. Here are the details.
+The form contains the following fields.
 
 ## Required information
 
 ![](images/admin-panel_create-mailbox_required-infos.png)
 
-- *Domain*: the domain name for the address to create,
-- *Local part*: the part to the left of the email address *@* (*e.g.* if you wish to create `contact@example.org`, the
-  local part will be `contact`). You can also create a [catch-all
-  address](/en/docs/emails/create-an-email-address/catch-all).
-- *Password*: the password needed to connect to this email address.
+- _Domain_: the domain name of the address to create.
+- _Local part_: the part of the email address to the left of the _@_. For example, to create `contact@example.org`,
+  the local part is `contact`. You can also create a [catch-all
+  address](/en/docs/emails/create-an-email-address/catch-all/).
+- _Password_: the password required to log in to this email address.
 
 ## Antispam
 
-The antispam used to filter out undesired email advertising (*spam*) is the open-source software [Rspamd](https://rspamd.com/).
+The antispam that filters unwanted advertising emails (_spam_) is the free software [Rspamd](https://rspamd.com/).
 
-> [!CAUTION]
-> The configurable antispam is the antispam of incoming mail. All outgoing emails from our servers are required to pass
-> through a non-configurable antispam filter.
+> [!CAUTION] Caution
+> The antispam that you configure applies to incoming emails. Emails sent from our servers always go through an antispam
+> that you can't configure.
 
 ![](images/admin-panel_mailbox_antispam.png)
 
-- *Score*: the antispam software assigns every message a score based on the probability of it being spam. Messages that
-  exceed this score will be saved in a folder. The lower the score, the more likely an email will be marked out as spam,
-  so it is preferable to leave the default value.
-- *Folder*: the folder that spam is moved to. The default folder is `Spam`.
-- *Score for spam to delete*: messages that exceed this score will be deleted immediately, without even being saved in
-  the spam folder. Unless you are sure of what you are doing, leave the default value.
+- _Score_: the antispam gives each message a score based on the probability that the message is spam. Messages above
+  this score are stored in a folder. The lower the score, the more likely an email is to be marked as spam. Keep the
+  default value.
+- _Spam folder_: the folder where spam is moved. The default folder is `Spam`.
+- _Spam score for deletion_: messages above this score are deleted directly. They aren't stored in the spam folder.
+  Unless you know what you're doing, keep the default value.
 
-The [ClamAV](http://www.clamav.net/) antivirus included to Rspamd is used to filter potentially infected email.
+The [ClamAV](http://www.clamav.net/) antivirus is included in Rspamd to filter emails that might be infected.
 
-## Purge folders
+## Folder purge
 
 ![](images/admin-panel_mailbox_purge.png)
 
-- *Retain duration*: after this time, the messages will be definitively deleted.
-- *Folders*: list of folders to purge (separated by a space).
+- _Retention period_: after this period, messages are permanently deleted.
+- _Folders to purge_: a list of folders to purge, separated by spaces.
 
 > [!NOTE]
-> This function is relevant when using the antispam and/or antivirus software: it is up to you to empty the folders regularly.
+> This feature is useful when you use the antispam or the antivirus: you must empty their folders regularly.
 
-## Redirect
+## Redirection
 
 ![](images/admin-panel_mailbox_redirection.png)
 
-- *Addresses*: addresses that the emails will be redirected to (separated by a space).
-- *Local copy*: by checking this box, all redirected emails will also be copied to this mailbox. If not, the emails will
-  not be stored, simply redirected.
-  - If this box is not checked, we therefore create [an alias](https://en.wikipedia.org/wiki/Email_alias).
+- _Addresses_: the addresses that emails are redirected to, separated by spaces.
+- _Keep a local copy_: if you select this checkbox, all of the redirected emails are also copied to this mailbox.
+  Otherwise, emails are only redirected, not stored.
+  - If you clear this checkbox, the address is an [alias](https://en.wikipedia.org/wiki/Email_alias).
 
 > [!NOTE]
-> If you use the antivirus and/or the antispam software, emails considered to be fraudulent are never redirected to
-> avoid passing on these bad messages to outside vendors.
+> If you use the antivirus or the antispam, emails that are considered fraudulent are never redirected. This prevents
+> relaying these messages to external providers.
 
 <!-- -->
 
-> [!CAUTION]
-> alwaysdata's email servers are not necessarily authorized by the authentication rules (SPF, DKIM, DMARC) of the
-> senders. This can block the redirections.
+> [!CAUTION] Caution
+> The authentication rules (SPF, DKIM, DMARC) of senders don't necessarily allow the alwaysdata email servers. This can
+> block redirections.
 
-## Auto-reply
+## Autoresponder
 
 ![](images/admin-panel_mailbox_responder.png)
 
-- *Repeat frequency*: only one automatic message per address will be sent for the entire duration of the period (in days).
-- *Subject*: the automatic message subject.
-- *Message*: the automatic message body text.
+- _Repeat frequency_: the autoresponder sends only one message per address during this period, in days.
+- _Subject_: the subject of the automatic message.
+- _Message_: the body of the automatic message.
 
 ## Quota
 
 ![](images/admin-panel_mailbox_quota.png)
 
-- *Size*: the maximum size of the mailbox, in *MB* (if this quota is reached, new messages will be rejected).
+- _Size_: the maximum size of the mailbox, in MB. If the mailbox reaches this quota, new messages are rejected.
 
 > [!NOTE]
-> If no maximum size is specified for a mailbox, then the space available in the pack will represent the ceiling.
+> If you don't set a maximum size, the available space of the plan is the limit.
 
-## Script Sieve
+## Sieve script
 
 ![](images/admin-panel_mailbox_sieve.png)
 
-This technology is used to perform [more precise operations](/en/docs/emails/incoming-emails/use-sieve-scripts) when
-your messages are received. If you activate the Sieve script, then it will be run after all of the operations configured
-on the form creating your mailbox.
+Sieve lets you run [more specific operations](/en/docs/emails/incoming-emails/use-sieve-scripts/) when you receive
+messages. If you enable the Sieve script, it runs after all of the operations configured in the mailbox form.

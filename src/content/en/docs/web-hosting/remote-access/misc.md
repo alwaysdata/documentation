@@ -1,16 +1,16 @@
 ---
-title: Miscellaneous Questions
+title: Miscellaneous questions
 eleventyNavigation:
-  key: Remote Access - Miscellaneous Questions
-  parent: Remote Access
+  key: Remote access - Miscellaneous questions
+  parent: Remote access
   order: 9
 ---
 
 ## List accounts
 
-The list of accounts can be visualized in different ways. For all of them, their contents are **not** accessible to others.
+The list of alwaysdata accounts is visible in several ways. However, their content is NOT accessible.
 
 ## `/tmp` directory
 
-The `/tmp` directory is shared by all users on a server. It is not recommended to use it, and by default, the files are
-readable by other users.
+All of the users of a server share the `/tmp` directory. We don't recommend that you use it. By default, other users can
+read its files.

@@ -6,19 +6,19 @@ eleventyNavigation:
   order: 1
 ---
 
-[MongoDB](https://www.mongodb.com/) is a document-oriented noSQL database program.
+[MongoDB](https://www.mongodb.com/) is a document-oriented NoSQL database management system.
 
-In our example, we use the [SSH access](/en/docs/web-hosting/remote-access/ssh) and consider the following information:
+In this example, you use [SSH access](/en/docs/web-hosting/remote-access/ssh/) with the following information:
 
 - Account name: `[account]`
 - MongoDB directory: `/home/[account]/mongodb/`
 
 > [!NOTE]
-> Feel free to adjust according to your needs.
+> Adjust these values to your needs.
 
 ## Installation
 
-### Downloading
+### Download MongoDB
 
 ```sh
 [account]@ssh:~$ mkdir mongodb
@@ -27,42 +27,42 @@ In our example, we use the [SSH access](/en/docs/web-hosting/remote-access/ssh) 
 [account]@ssh:~/mongodb$ mkdir -p data log
 ```
 
-Choose the package *tgz* and the platform *Debian* of the [last version of the tarball](https://www.mongodb.com/try/download/community).
+Choose the *tgz* package and the *Debian* platform of the
+[latest tarball version](https://www.mongodb.com/try/download/community).
 
-### Service launch
+### Start the service
 
-Create a [service](/en/docs/web-hosting/services) with following details:
+Create a [service](/en/docs/web-hosting/services/) with the following details:
 
 - *Command*: `./bin/mongod --dbpath ./data/ --logpath ./log/mongo.log --ipv6 --bind_ip_all --port=27017`
 - *Working directory*: `/home/[account]/mongodb`
 
-[Public Cloud](/en/docs/admin-billing/billing/public-cloud-prices) users will need to point the service to a port
-between 8300 and 8499 instead of the default MongoDB port.
+[Public Cloud](/en/docs/admin-billing/billing/public-cloud-prices/) users must set the service to use a port from 8300
+to 8499 instead of the default MongoDB port.
 
-The address to connect to the MongoDB instance will be `services-[account].alwaysdata.net:[port]`.
+The address to connect to the MongoDB instance is `services-[account].alwaysdata.net:[port]`.
 
 > [!NOTE]
-> Replace `[port]` by the chosen port in the command.
+> Replace `[port]` with the port that you chose in the command.
 
-### Firewall rule creation
+### Create the firewall rule
 
-[Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices) users will need to open the port by creating a
-[firewall rule](/en/docs/technical-specifications/configure-firewall) if they want to access it from the external
-network:
+To access the port from outside, [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices/) users must open
+it with a [firewall](/en/docs/technical-specifications/configure-firewall/) rule:
 
-|Title|Value|
-|---|---|
-|Protocol|UDP/TCP|
-|Type|ACCEPT|
-|Direction|Input|
-|Hosts|\<specify nothing>|
-|Ports|27017|
-|IP version|IPv4/IPv6|
+| Label | Value |
+| --- | --- |
+| Protocol | UDP/TCP |
+| Type | ACCEPT |
+| Direction | Inbound |
+| Hosts | \<leave empty> |
+| Ports | 27017 |
+| IP version | IPv4/IPv6 |
 
-## Downloading and installing utilities
+## Download and install the utilities
 
-- [mongosh](https://www.mongodb.com/try/download/shell) - choose the package *tgz* and the platform *Linux x64* of the
-  last version.
+- [mongosh](https://www.mongodb.com/try/download/shell): choose the *tgz* package and the *Linux x64* platform of the
+  latest version.
 
 ```sh
 [account]@ssh:~/mongodb$ wget -O- https://downloads.mongodb.com/compass/mongosh-2.3.2-linux-x64.tgz | tar -xz --strip-components=0
@@ -70,8 +70,8 @@ network:
 [account]@ssh:~/mongodb$ rm -rf mongosh-2.3.2-linux-x64
 ```
 
-- [cli](https://www.mongodb.com/try/download/database-tools) - choose the package *tgz* and the platform *Debian 12.0
-  x86-64* of the last version.
+- [cli](https://www.mongodb.com/try/download/database-tools): choose the *tgz* package and the *Debian 12.0 x86-64*
+  platform of the latest version.
 
 ```sh
 [account]@ssh:~/mongodb$ wget -O- https://fastdl.mongodb.org/tools/db/mongodb-database-tools-debian12-x86_64-100.10.0.tgz | tar -xz --strip-components=0
@@ -79,11 +79,12 @@ network:
 [account]@ssh:~/mongodb$ rm -rf mongodb-database-tools-debian12-x86_64-100.10.0
 ```
 
-All executables will then be located in `/home/[account]/mongodb/bin`.
+All of the executables are then in `/home/[account]/mongodb/bin`.
 
 ## Authentication
 
-Here, we will create the *admin* user following [their documentation](https://www.mongodb.com/docs/manual/tutorial/configure-scram-client-authentication/#create-the-user-administrator).
+In this step, you create the *admin* user, as described in the
+[MongoDB documentation](https://www.mongodb.com/docs/manual/tutorial/configure-scram-client-authentication/#create-the-user-administrator).
 
 ```sh
 [account]@ssh: ~/mongodb$ ./bin/mongosh services-[account].alwaysdata.net:[port]
@@ -111,6 +112,6 @@ admin>
 ```
 
 > [!NOTE]
-> Replace `mysuperpassword` by the password of your choice.
+> Replace `mysuperpassword` with the password of your choice.
 
-You can then add the `--auth` option to the command for the [service](#service-launch).
+You can then add the `--auth` option to the command of the [service](#start-the-service).

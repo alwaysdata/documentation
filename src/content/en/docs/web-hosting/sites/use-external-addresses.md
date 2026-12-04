@@ -1,25 +1,24 @@
 ---
-title: Using External Addresses
+title: Use external addresses
 eleventyNavigation:
-  key: Using External Addresses
-  parent: Websites
+  key: Use external addresses
+  parent: Sites
   order: 2
 ---
 
-To use your own addresses without [managing your domain](/en/docs/domains/add-an-external-domain) at alwaysdata, proceed
-as follows:
+To use your own addresses without [managing your domain](/en/docs/domains/add-an-external-domain/) at alwaysdata,
+follow these steps:
 
-1. From the domain DNS provider, create [DNS records](https://en.wikipedia.org/wiki/List_of_DNS_record_types) pointing
-   to your alwaysdata account,
+1. At the DNS provider of the domain, create [DNS
+   records](https://en.wikipedia.org/wiki/List_of_DNS_record_types) that point to your alwaysdata account.
 
-     - The server where an account is located may change. We recommend to use *CNAME* type records with an
-       `<account>.alwaysdata.net` value (where `<account>` is the name of your account) rather than *A*/*AAAA* type
-       records.
+    - The server that hosts an account can change. We recommend *CNAME* records with the value
+      `<account>.alwaysdata.net`, where `<account>` is the name of the account, rather than *A* or *AAAA* records.
 
-   > [!TIP]
-   > The *CNAME* is not available for the blank subdomain, *A*/*AAAA* or *ALIAS* types will be used with the server
-   > HTTP's IP address as the value (to be found in the **Advanced > Server status** section of the alwaysdata
-   > administration interface).
+   > [!TIP] Tip
+   > *CNAME* isn't available for the empty subdomain. In this case, use *A*, *AAAA*, or *ALIAS* records with the IP
+   > address of the HTTP server as the value. You can find this address in the **Advanced > Server status** section of
+   > the administration interface.
 
-2. From the alwaysdata administration interface [declare the addresses](/en/docs/web-hosting/sites/add-a-site) in
+2. In the administration interface, [declare the addresses](/en/docs/web-hosting/sites/add-a-site/) in
    **Web > Sites**.

@@ -1,46 +1,46 @@
 ---
-title: Installing a PHP Extension
+title: Install a PHP extension
 eleventyNavigation:
-  key: Installing a PHP Extension
+  key: Install a PHP extension
   parent: PHP
   order: 3
 ---
 
-`[extension]` has to be replaced by the name of the extension to be installed.
+Replace `[extension]` with the name of the extension to install.
 
-## Managing extensions
+## Manage extensions
 
-A PHP extension comes in the form of a file with an `.so` extension. To load it, you need to add to your `php.ini` file
-(**Environment > PHP** or at the website level in **Web > Sites**).
+A PHP extension is a file with the `.so` extension. To load it, add it to your `php.ini` file, in **Environment > PHP**
+or for a site in **Web > Sites**.
 
-> [!CAUTION]
-> Some extensions load with the `zend_extension` directive and not extension. The extension publisher will tell you when
-> this directive should be used instead.
+> [!CAUTION] Warning
+> Some extensions load with the `zend_extension` directive instead of `extension`. The publisher of the extension tells
+> you when to use this directive.
 
 <!-- -->
 
-> The extensions depend on the major version of PHP. In other words, a `.so` file compiled for PHP version 5.5 will not
-> work with version 5.6: **it must be recompiled**.
+> Extensions depend on the major version of PHP. For example, a `.so` file compiled for PHP 5.5 doesn't work with PHP
+> 5.6: **you must recompile it**.
 
-The following sections tell you how to get new extensions. All commands are to be executed in [SSH](/en/docs/web-hosting/remote-access/ssh).
+The following sections describe how to get new extensions. Run all of the commands over
+[SSH](/en/docs/web-hosting/remote-access/ssh/).
 
 ### Extensions included in PHP
 
-PHP includes numerous extensions as standard, a number of which are already preloaded by default by alwaysdata. To see
-the full list of extensions available:
+PHP includes many standard extensions, and alwaysdata preloads several of them by default. To list all of the available
+extensions, run the following command:
 
 ```sh
 ls $(php-config --extension-dir)
 ```
 
-To see the list of extensions already loaded in your account:
+To list the extensions that are already loaded on your account, run the following command:
 
 ```sh
 grep extension /home/[account]/admin/config/php/php.ini
 ```
 
-To load an extension included in PHP, you will not need to specify the
-full directory, the filename is enough:
+To load an extension included in PHP, you don't need to specify the full directory. The file name is enough:
 
 ```ini
 extension = [extension].so
@@ -50,37 +50,37 @@ extension = [extension].so
 
 ### From PECL
 
-Many extensions can be installed via [PECL](https://pecl.php.net/). To install an extension, we suggest using our
-proprietary script, `ad_install_pecl`. It handles downloading, configuring and compiling an extension:
+You can install many extensions from [PECL](https://pecl.php.net/). To install an extension, we recommend our own
+script, `ad_install_pecl`. It downloads, configures, and compiles an extension:
 
 ```sh
 ad_install_pecl [extension]
 ```
 
-The command generates a new `.so` file in the current directory. At the end of the script it gives a path to add in your
-`php.ini`. For example if you launched it at the root of your account:
+The command generates a new `.so` file in the current directory. At the end, the script gives a path to add to the
+`php.ini` file. For example, if you run the script at the root of the account, then the path is the following:
 
 ```ini
 extension = /home/[account]/[extension].so
 ```
 
-Where `/home/[account]/[extension].so` is the absolute path to your extension.
+`/home/[account]/[extension].so` is the absolute path to your extension.
 
-You don't have to use our script, you can use the usual commands (`phpize`, `make`) if you prefer.
+You can also use the usual commands (`phpize`, `make`) instead of our script.
 
-> Example of regularly requested PECL extensions: `apcu`, `imagick`, `memcached`, `ssh2`, `yaml`.
+> Examples of frequently requested PECL extensions: `apcu`, `imagick`, `memcached`, `ssh2`, `yaml`.
 
-### From the vendor site
+### From the publisher website
 
-Some extensions can be directly downloaded from the vendor site in pre-compiled form (`.so` file). If the vendor offers
-you a choice, download the Linux 64 bit version. For example:
+You can download some extensions in precompiled form (`.so` file) directly from the publisher website. If the publisher
+offers a choice, then download the Linux 64-bit version. For example:
 
 - [ionCube](https://www.ioncube.com/loaders.php)
 - [SourceGuardian](https://www.sourceguardian.com/loaders.html)
 - [Zend Guard](http://www.zend.com/en/products/guard/downloads#Linux)
 
-You will need to add the absolute path to your extension in your  `php.ini`. For example if you downloaded it at the
-root of your account:
+Then, add the absolute path to the `php.ini` file. For example, if you download the extension to the root of the
+account, then add the following line:
 
 ```ini
 extension = /home/[account]/[extension].so
@@ -88,16 +88,16 @@ extension = /home/[account]/[extension].so
 
 ### From distribution packages
 
-Some extensions are complex or even impossibles to compile manually. It is possible to retrieve a `.so` file from the
-Linux distribution packs, for example [Debian](https://www.debian.org/distrib/packages):
+Some extensions are difficult or even impossible to compile manually. You can get a `.so` file from Linux distribution
+packages—for example, [Debian](https://www.debian.org/distrib/packages):
 
 ```sh
 wget http://ftp.debian.org/debian/pool/main/m/mapserver/php5-mapscript_7.0.4-1~bpo8+1_amd64.deb
 dpkg-deb -x php5-mapscript_7.0.4-1~bpo8+1_amd64.deb .
 ```
 
-You will need to add the absolute path to your extension in your  `php.ini`. For example if you downloaded it at the
-root of your account:
+Then, add the absolute path to the `php.ini` file. For example, if you download the extension to the root of the
+account, then add the following line:
 
 ```ini
 extension = /home/[account]/[extension].so

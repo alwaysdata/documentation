@@ -1,60 +1,63 @@
 ---
-title: alwaysdata Architecture
+title: alwaysdata architecture
 eleventyNavigation:
   key: Architecture
-  parent: Technical Specifications
+  parent: Technical specifications
   order: 2
 ---
 
 ## Hardware architecture
 
-Our servers are hosted in France, in the Paris region. For our main datacenters, we rely on the expertise of
-[Equinix](https://www.equinix.com/). They guarantee a certified average availability in excess of 99.99999% ([Equinix
+Our servers are hosted in France, in the Paris region. Our main datacenters are operated by
+[Equinix](https://www.equinix.com/), which certifies an availability level of more than 99.99999% ([Equinix
 certifications](https://www.equinix.com/data-centers/design/standards-compliance)).
 
-alwaysdata owns its infrastructure - servers, storage, networking equipment and everything else that supports our platform.
+alwaysdata owns its infrastructure: servers, storage arrays, network equipment, and everything else that supports our
+platform.
 
 We operate our own *independent network*: [AS60362](http://as60362.net/).
 
-All our network equipment, switches, routers operate in pairs (two separate manufacturers) and four independent network
-operators ensure the redundancy and neutrality of our network.
+All of our network equipment, such as switches and routers, operates in pairs from two different manufacturers. Four
+independent network operators provide redundancy and neutrality for our network.
 
-All our machines are equipped with *RAID* (duplicated in real time) and *hot-swappable* SSDs. Their power supplies are
-*redundant* via two independent electrical chains and spare equipment is available at our production sites to replace
-any defective element.
+All of our machines have *hot-swappable* SSDs configured in *RAID*, which duplicates data in real time. Their power
+supplies are *redundant*, with two independent power feeds. Spare hardware is available at our production sites to
+replace any faulty component.
 
-We natively support the *IPv6* protocol for all our services.
+All of our services support *IPv6* natively.
 
-To go further :
+For more information, see the following pages:
 
-- [Network](/en/docs/technical-specifications/network)
+- [Network](/en/docs/technical-specifications/network/)
 - [IP ranges](/en/docs/technical-specifications/ip-ranges)
-- [Disaster recovery plan](/en/docs/technical-specifications/drp)
+- [Business continuity plan](/en/docs/technical-specifications/drp)
 
 ## Storage
 
-- All customer data (files, emails, databases, backups) is stored on disks encrypted at rest (AES-256, via [LUKS](https://en.wikipedia.org/wiki/Linux_Unified_Key_Setup)).
+- All customer data (files, emails, databases, and backups) is stored on disks encrypted at rest (AES-256, with
+  [LUKS](https://en.wikipedia.org/wiki/Linux_Unified_Key_Setup)).
 - The file system is [XFS](https://en.wikipedia.org/wiki/XFS), except for backups.
-- Storage is local for HTTP and email servers. Other servers (SSH, services, scheduled tasks) access it remotely via [NFS](https://en.wikipedia.org/wiki/Network_File_System).
+- Storage is local for HTTP and email servers. Other servers (SSH, services, and scheduled tasks) access it remotely
+  with [NFS](https://en.wikipedia.org/wiki/Network_File_System).
 
 ## Software architecture
 
-We use open source solutions as much as possible and our servers run on [Linux Debian x64](https://www.debian.org/). All
-our services are remotely accessible and a [REST API](/en/docs/development/api) is available for configuration
-operations on our administration interface.
+We use open source solutions as much as possible, and our servers run [Debian Linux
+x64](https://www.debian.org/). All of our services are remotely accessible, and a [REST
+API](/en/docs/development/api/) is available for configuration operations in our administration interface.
 
-Each account is isolated from each other via a containeristation based on
-[Cgroups](https://en.wikipedia.org/wiki/Cgroups). It runs its own programs, its own HTTP servers to provide high level
-security and customization.
+Each account is isolated from the others with containerization based on [cgroups](https://en.wikipedia.org/wiki/Cgroups).
+Each account runs its own programs and its own HTTP servers, which provides strong security and extensive
+customization.
 
-Our system distributes the available resources equally between all accounts on a server. When an account encounters
-consumption peaks, the platform redistributes its resources, from accounts who don't need them, to temporarily
-reallocate them.
+Our system automatically distributes the available resources evenly between all of the accounts on a server. When an
+account has a usage peak, the platform takes resources from accounts that are idle or not very active, and temporarily
+reassigns them to that account.
 
-- [HTTP stack](/en/docs/web-hosting/sites/http-stack)
-- [Security Upgrades](/en/docs/technical-specifications/security-upgrades)
+- [HTTP stack](/en/docs/web-hosting/sites/http-stack/)
+- [Security updates](/en/docs/technical-specifications/security-upgrades/)
 - [Execution environment](/en/docs/technical-specifications/execution-environment/)
 
 ---
 
-- [Bug Bounty](/en/docs/technical-specifications/bug-bounty)
+- [Bug bounty](/en/docs/technical-specifications/bug-bounty)

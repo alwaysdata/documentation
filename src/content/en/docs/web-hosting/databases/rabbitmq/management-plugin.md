@@ -1,22 +1,22 @@
 ---
-title: RabbitMQ Management plugin
+title: RabbitMQ management plugin
 eleventyNavigation:
-  key: RabbitMQ Management plugin
+  key: RabbitMQ management plugin
   parent: RabbitMQ
 ---
 
-The [management plugin](https://www.rabbitmq.com/management.html) of RabbitMQ can be used on the [Private
-Cloud](/en/docs/admin-billing/billing/private-cloud-prices). Only [management
-access](https://www.rabbitmq.com/management.html#permissions) will be available.
+You can use the RabbitMQ [management plugin](https://www.rabbitmq.com/management.html) on the [Private
+Cloud](/en/docs/admin-billing/billing/private-cloud-prices/). Only [management
+access](https://www.rabbitmq.com/management.html#permissions) is available.
 
-## Installation
+## Set up the plugin
 
-Create a site of the type [Reverse proxy](/en/docs/web-hosting/sites/add-a-site#configuration) pointing on
-`https://localhost:15672`. In its vhost directives, add:
+Create a [Reverse proxy](/en/docs/web-hosting/sites/add-a-site/#configuration) site that points to
+`https://localhost:15672`. Add the following lines to its vhost directives:
 
 ```txt
 SSLProxyCheckPeerCN off
 SSLProxyCheckPeerName off
 ```
 
-You can connect with any of your RabbitMQ users.
+You can log in with any of your RabbitMQ users.

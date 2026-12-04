@@ -1,7 +1,7 @@
 ---
-title: Configuring Deno
+title: Configure Deno
 eleventyNavigation:
-  key: Configuring Deno
+  key: Configure Deno
   parent: Deno
 ---
 
@@ -19,27 +19,27 @@ eleventyNavigation:
 | 1.45 |
 | 1.43 |
 
-The default version can be changed from the administration section, under **Environment > Deno**. This is the version
-that is especially used when you start `deno`.
+You can change the default version in the administration interface, in **Environment > Deno**. For example, this
+version runs when you start `deno`.
 
-Versions are not necessarily [already installed](/en/docs/web-hosting/languages#versions).
+Versions aren't necessarily [already installed](/en/docs/web-hosting/languages/#versions).
 
 ## Environment
 
-Your Deno environment starts off empty, with no ready installed libraries.
+Your Deno environment starts empty, with no preinstalled libraries.
 
 ## HTTP deployment
 
-To deploy an HTTP application with Deno, create a *Deno* type site in the **Web > Sites** section.
+To deploy an HTTP application with Deno, create a *Deno* site in **Web > Sites**.
 
 ![](images/deno.png)
 
-You need to specify the command that will start your Deno application, for example:
+Specify the command that starts your Deno application—for example:
 
 ```sh
 deno run --allow-env --allow-net /home/[account]/myapp/index.ts
 ```
 
-> [!WARNING]
-> Your application must absolutely listen to IP and the port shown in the site configuration in the *Command* field. The
-> `IP` / `HOST` and `PORT` environment variables can also be used.
+> [!WARNING] Warning
+> Your application must listen on the IP address and port shown under the *Command* field of the site configuration.
+> You can use the `IP` (or `HOST`) and `PORT` environment variables.

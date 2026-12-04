@@ -2,99 +2,99 @@
 title: Permissions
 eleventyNavigation:
   key: Permissions
-  parent: Administration & Billing
+  parent: Customer area
   order: 4
 ---
 
-Because hosting your data often involves different players, our administration lets you grant permissions with different
-granularity levels.
+Hosting your data often involves different people. So our administration interface lets you grant permissions at
+different levels of granularity.
 
-You can configure permissions through the **Permissions** menu in your customer admin interface.
+To set permissions, use the **Permissions** menu of your customer area.
 
 ![](images/menu.png)
 
-## Overall permissions
+## Global permissions
 
-- **Account management**: delegates account opening to your associates (*Subscriptions* menu),
-- **[Billing](/en/docs/admin-billing/billing/)**: lets accounting or administrative departments receive an alert when
-  your account balance is negative or when a ticket relating to billing is opened by us, buy/renew/transfer domains
-  (*Billing* menu),
-- **Technical at account level**: lets technical teams manage the purely technical aspects of your hosting (sites,
-  emails, databases) without worrying about its management or billing,
-- **Technical at server level**: available on [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices), your
-  network administrator can manage the rules for the firewalls, email send queues and many other aspects.
+- **Account management**: delegates the opening of accounts to your associates (_Subscriptions_ menu);
+- **[Billing](/en/docs/admin-billing/billing/)**: lets accounting or administrative departments pay invoices and buy,
+  renew, or transfer domains (_Billing_ menu). They also receive an alert when the balance of your account is negative
+  or when our teams open a ticket about billing;
+- **Technical access to accounts**: lets technical teams manage the technical side of your hosting (sites, emails,
+  databases, and more), without the management and billing;
+- **Technical access to servers**: available on the [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices/).
+  Your network administrator can manage firewall rules, the email sending queue, and more.
 
 ## Technical permissions
 
-Whether for the purely technical aspect of your accounts or your servers, your organization imposes a breakdown in
-technical responsibilities internally between a number of people or groups of people or between outside contractors who
-need access, even if it is restricted. You can therefore define permissions by **service** and by **account** or
-**server**.
+Your organization might split technical responsibilities for your accounts or servers between several people, groups
+of people, or external subcontractors who need even restricted access. So you can define permissions per **service**
+and per **account** or **server**.
 
-### By account
+### Per account
 
-As long as a profile has permissions on the account, it has access to the *Server Status* menu.
+A profile that has permissions on the account has access to the _Server status_ menu.
 
-- **Technical contact**: be alerted when a technical ticket is opened by our services relating to the account,
-- **Usage**: monitor disk space consumption (*Disk*, *Advanced > Logs* menus),
-- **Resources**: permission for accounts on [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices) allows
-  to manage [probes](/en/docs/web-hosting/sites/customizing/use-probes) (*Web > Probes* menu) and
-  [resources](/en/docs/technical-specifications/system-resources-alerts-and-limitations) (*Advanced > Resources* menu),
-- **[Statistics](/en/docs/web-hosting/analytics)**: analyze the visits to your sites (*Web > Analytics* menu),
-- **[Sites](/en/docs/web-hosting/sites)**: configure the websites and the Apache environment (*Web > Sites*, *Web >
-  Configuration* menus),
-- **[Domains](/en/docs/domains/)** technically manage domains and their DNS (*Domains* menu). For all billable
-  operations, you will also need the **Billing** permissions on the owner profile,
-- **[Emails](/en/docs/emails/)** (*Emails > Addresses*, *Emails > Mailing lists*, *Emails > Configuraton* menus),
-- **[History of sent emails](/en/docs/emails/outgoing-emails/check-email-sending)** (*Emails > History* menu),
-- **[Databases](/en/docs/web-hosting/databases)** (*Databases* menu),
-- **[FTP](/en/docs/web-hosting/remote-access/ftp)** (*Remote access > FTP* menu),
-- **[SSH](/en/docs/web-hosting/remote-access/ssh)** (*Remote access > SSH* menu),
-- **[WebDAV](/en/docs/web-hosting/remote-access/webdav)** (*Remote access > WebDAV* menu),
-- **[Environment](/en/docs/web-hosting/languages)**: configure the programming languages (*Environment* menu),
-- **Processes**: processes currently executed that may be analyzed or killed (*Advanced > Processes* menu),
-- **[IP addresses](/en/docs/web-hosting/dedicated-ip-addresses)**: rent dedicated IPs for HTTP or SMTP (*Advanced > IP
-  addresses* menu),
-- **[SSL certificates](/en/docs/web-hosting/sites/ssl-tls)** (*Advanced > SSL certificates* menu),
-- **[Migration](/en/docs/technical-specifications/migrations)** (*Advanced > Migrations* menu),
-- **[Scheduled tasks](/en/docs/web-hosting/tasks)** (*Advanced > Scheduled tasks* menu),
-- **[Backups](/en/docs/web-hosting/backups)** (*Advanced > Backup recovery* menu),
-- **[Services](/en/docs/web-hosting/services)** (*Advanced > Services* menu).
+- **Technical contact**: get alerted when our teams open a technical ticket about the account;
+- **Usage**: track the usage of the account (_Usage_ and _Advanced > Logs_ menus);
+- **Resources**: for accounts on the [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices/), manage
+  [probes](/en/docs/web-hosting/sites/customizing/use-probes/) (_Web > Probes_ menu) and
+  [resources](/en/docs/technical-specifications/system-resources-alerts-and-limitations/) (_Advanced > Resources_
+  menu);
+- **[Statistics](/en/docs/web-hosting/analytics/)**: analyze the visits to your sites (_Web > Analytics_ menu);
+- **[Sites](/en/docs/web-hosting/sites/)**: configure websites and the Apache environment (_Web > Sites_ and
+  _Web > Configuration_ menus);
+- **[Domains](/en/docs/domains/)**: manage the technical side of domains and their DNS (_Domains_ menu). All billable
+  operations also require the **Billing** permission on the owner profile;
+- **[Emails](/en/docs/emails/)** (_Emails > Addresses_, _Emails > Mailing lists_, and _Emails > Configuration_ menus);
+- **[Sent email history](/en/docs/emails/outgoing-emails/check-email-sending/)** (_Emails > History_ menu);
+- **[Databases](/en/docs/web-hosting/databases/)** (_Databases_ menu);
+- **[FTP](/en/docs/web-hosting/remote-access/ftp/)** (_Remote access > FTP_ menu);
+- **[SSH](/en/docs/web-hosting/remote-access/ssh/)** (_Remote access > SSH_ menu);
+- **[WebDAV](/en/docs/web-hosting/remote-access/webdav/)** (_Remote access > WebDAV_ menu);
+- **[Environment](/en/docs/web-hosting/languages/)**: configure programming languages (_Environment_ menu);
+- **Processes**: analyze or kill running processes (_Advanced > Processes_ menu);
+- **[IP addresses](/en/docs/web-hosting/dedicated-ip-addresses/)**: rent dedicated IP addresses for HTTP or SMTP
+  (_Advanced > IP addresses_ menu);
+- **[SSL certificates](/en/docs/web-hosting/sites/ssl-tls/)** (_Advanced > SSL certificates_ menu);
+- **[Migration](/en/docs/technical-specifications/migrations/)** (_Advanced > Migrations_ menu);
+- **[Scheduled tasks](/en/docs/web-hosting/tasks/)** (_Advanced > Scheduled tasks_ menu);
+- **[Backups](/en/docs/web-hosting/backups/)** (_Advanced > Restore a backup_ menu);
+- **[Services](/en/docs/web-hosting/services/)** (_Advanced > Services_ menu).
 
-### By server
+### Per server
 
-As long as a profile has permissions on the server, it has access to the *Configuration* menu.
+A profile that has permissions on the server has access to the _Configuration_ menu.
 
-- **Technical contact**: be notified when a technical ticket is opened by our services relating to a server,
-- **[SSH users](/en/docs/web-hosting/remote-access/ssh/install-globally-ssh-keys)**: install SSH keys for simplified
-  access to the various accounts (*SSH keys* menu),
-- **[Firewall rules](/en/docs/technical-specifications/configure-firewall)**: create firewall rules and refer to
-  automatic IP banning by the server (*Firewall* menu),
-- **SMTP configuration**: manage the email send queue, SMTP relaying and spam score (*SMTP* menu),
-- **Database users**: permit overall access to databases for all accounts (*MySQL users* menu),
-- **SSL configuration**: choose the SSL certificate to return to the server (`*.alwaysdata.net` by default) and the
-  server [TLS configuration](/en/docs/web-hosting/sites/ssl-tls/configure-tls) (*SSL* menu),
-- **HTTP configuration**: choose a website that will be the [default home
-  page](/en/docs/web-hosting/sites/misc#http-default-site) and the [log retention
-  period](/en/docs/web-hosting/remote-access/admin-directory#logs) (*HTTP* menu),
-- **Consumption**: access a set of information about your server (*Accounts*, *Server Status* menus). To open accounts
-  on the server it will be necessary to have the **Account Management** permission on the owner profile,
-- **[Resources](/en/docs/technical-specifications/system-resources-alerts-and-limitations)**: change the resource limits
-  by account - RAM, CPU, disk space (*Resources* menu),
-- **[Migration](/en/docs/technical-specifications/migrations)** (*Migrations* menu) ;
+- **Technical contact**: get alerted when our teams open a technical ticket about a server;
+- **[SSH users](/en/docs/web-hosting/remote-access/ssh/install-globally-ssh-keys/)**: install SSH keys for simpler
+  access to the accounts (_SSH keys_ menu);
+- **[Firewall rules](/en/docs/technical-specifications/configure-firewall/)**: create firewall rules and view the
+  automatic IP bans at the server level (_Firewall_ menu);
+- **SMTP configuration**: manage the email sending queue, the SMTP relay, and the spam score (_SMTP_ menu);
+- **Database users**: give global access to the databases of all accounts (_MySQL users_ menu);
+- **SSL configuration**: choose the SSL certificate that the server returns (`*.alwaysdata.net` by default) and the
+  [TLS configuration](/en/docs/web-hosting/sites/ssl-tls/configure-tls/) of the server (_SSL_ menu);
+- **HTTP configuration**: choose a website as the
+  [default home page](/en/docs/web-hosting/sites/misc/#default-http-site) and the
+  [log retention period](/en/docs/web-hosting/remote-access/admin-directory/#logs) (_HTTP_ menu);
+- **Usage**: access information about your server (_Accounts_ and _Server status_ menus). To open accounts on the
+  server, you also need the **Account management** permission on the owner profile;
+- **[Resources](/en/docs/technical-specifications/system-resources-alerts-and-limitations/)**: change the resource
+  limits per account—RAM, CPU, and disk space (_Resources_ menu);
+- **[Migration](/en/docs/technical-specifications/migrations/)** (_Migrations_ menu).
 
 ## 2FA required
 
-When the **2FA required** box is checked, the user in question must log in [with 2
-factors](/en/docs/admin-billing/profile/two-factor-authentication) to access the menus to which they have been given
-access.
+When you select the **2FA required** checkbox, the user must log in with
+[two-factor authentication](/en/docs/admin-billing/profile/two-factor-authentication/) to access the menus that you
+granted them.
 
-## My Permissions
+## My permissions
 
-It is possible to remove the permissions that you have on other profiles through the **Permissions > My Permissions**
-menu. The removal is not performed in a detailed manner, they will all be removed.
+To remove the permissions that you have on other profiles, use the **Permissions > My permissions** menu. You can't
+remove them individually: all of them are removed.
 
 ## Miscellaneous
 
-When creating permissions to an email address that does not have an alwaysdata profile, that person will receive an
-email to initialize its profile.
+If you grant permissions to an email address that has no alwaysdata profile, then this person receives an email to set
+up their profile.

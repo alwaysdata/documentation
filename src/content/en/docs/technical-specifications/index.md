@@ -1,7 +1,7 @@
 ---
 layout: layouts/indexed.njk
-title: Technical Specifications
+title: Technical specifications
 eleventyNavigation:
-  key: Technical Specifications
+  key: Technical specifications
   order: 4
 ---

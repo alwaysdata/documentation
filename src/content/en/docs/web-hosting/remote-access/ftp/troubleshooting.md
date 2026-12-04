@@ -1,57 +1,57 @@
 ---
-title: FTP Troubleshooting
+title: Troubleshooting
 eleventyNavigation:
-  key: FTP Troubleshooting
+  key: FTP troubleshooting
   parent: FTP
   order: 9
 ---
 
 ## Connection
 
-An [IP blockage](/en/docs/technical-specifications/network) occurs after some ten failed attempts to connect to the server.
+After about ten failed login attempts on the server, an [IP block](/en/docs/technical-specifications/network/) occurs.
 
 > [!NOTE]
-> alwaysdata has connection logs that you may exceptionally request a copy of.
+> alwaysdata keeps connection logs. In exceptional cases, you can request a copy.
 
 ### 530 Home Directory does not exist
 
-Check that the root directory specified in **Remote access > FTP** does exist. If you are not sure, specify the account
-root: `/`.
+Check that the root directory set in **Remote access > FTP** exists. If you aren't sure, set the root of the account:
+`/`.
 
-There may be other reasons for this error and it may appear sporadically. Try connecting again later or contact [support](https://admin.alwaysdata.com/support/add).
+This error can have other causes, and it can occur sporadically. Try to connect again later, or contact
+[support](https://admin.alwaysdata.com/support/add/).
 
-### Answer: 530 Login or password incorrect
+### Response: 530 Login or password incorrect
 
-The login/password pair is incorrect. Check it or change your password from **Remote access > FTP**.
+The login and password don't match. Check them, or change your password in **Remote access > FTP**.
 
-### ECONNREFUSED - Connection refused by the server / ECONNRESET - Connection reset by peer
+### ECONNREFUSED - Connection refused by server / ECONNRESET - Connection reset by peer
 
-The connection locks up before reaching alwaysdata servers, check:
+The connection is blocked before it reaches the alwaysdata servers. Try the following solutions:
 
-- That you are in **active** or **passive** mode: in active mode, the FTP server will determine the port to use and will
-  initialize the connection, whereas in passive mode, the FTP client initializes the connection. Therefore the latter is
-  recommended.
-  - For **FileZilla** go to *Edit > Settings > Connection > FTP*.
-- that you do not have any software acting as a firewall,
-- by changing device,
-- by changing the Internet connection.
+- Check whether you use **active** or **passive** mode. In active mode, the FTP server chooses the port to use and
+  initiates the connection. In passive mode, the FTP client initiates the connection. We recommend passive mode.
+  - In **FileZilla**, go to _Edit > Settings > Connection > FTP_.
+- Check that no software on your device acts as a firewall.
+- Use another device.
+- Use another internet connection.
 
-If none of these solutions works, try the [SFTP](/en/docs/web-hosting/remote-access/sftp) connection.
+If none of these solutions works, then try an [SFTP](/en/docs/web-hosting/remote-access/sftp/) connection.
 
 > [!NOTE]
-> The Wi-Fi connections at educational facilities and hotels often block such services.
+> The Wi-Fi networks of schools and hotels often block these services.
 
-### ECONNABORTED - Connection cancelled
+### ECONNABORTED - Connection aborted
 
-The FTP connection is made with an IP but another IP then connects in passive mode. Be sure to use only one IP during
-the FTP connection.
-If you can not change this behavior, try the [SFTP](/en/docs/web-hosting/remote-access/sftp) connection.
+The FTP connection starts from one IP address, but another IP address then connects in passive mode. Make sure that you
+use only one IP address during the whole FTP connection.
+If you can't fix this behavior, then you can try an [SFTP](/en/docs/web-hosting/remote-access/sftp/) connection.
 
-## Access to files
+## File access
 
-### Some files are not visible
+### Some files aren't visible
 
-The "hidden" directories and files, for example `.htaccess`, are not necessarily visible by default, this is an **option
-from your FTP client**.
+By default, your FTP client doesn't necessarily show "hidden" directories and files, such as `.htaccess` files. This is
+an **option of your FTP client**.
 
-For **FileZilla** go to *Server > Force hidden file display*.
+In **FileZilla**, go to _Server > Force showing hidden files_.

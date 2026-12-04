@@ -1,19 +1,21 @@
 ---
-title: Delete its Profile
+title: Delete your profile
 eleventyNavigation:
-  key: Delete its Profile
-  parent: Profile Management
+  key: Delete your profile
+  parent: Manage your profile
+  order: 8
 ---
 
-You can delete an *account* (e.g. `my_project`) or your *profile* (e.g. `<name@example.org>`, the `my_project` account owner).
+You can delete an _account_—for example, `my_project`—or your _profile_—for example, `<name@example.org>`, which owns
+the `my_project` account.
 
-In the second case, go to the **Profile** menu and click on *Delete this profile*.
+To delete your profile, go to the **Profile** menu and click _Delete this profile_.
 
 ![](images/delete-profile.png)
 
-This will delete all of the accounts and servers attached as well as your history.
+This action deletes all of the attached accounts and servers, and your history.
 
-> [!CAUTION]
-> Once this operation is done there is no way to undo it.
+> [!CAUTION] Warning
+> You can't undo this operation.
 
-- [How to delete an account](/en/docs/admin-billing/accounts/delete-account)
+- [Delete an account](/en/docs/admin-billing/accounts/delete-account/)

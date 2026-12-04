@@ -1,26 +1,27 @@
 ---
-title: Analytics
+title: Statistics
 eleventyNavigation:
-  key: Analytics
-  parent: Web Hosting
+  key: Statistics
+  parent: Web hosting
   order: 8
 ---
 
-From the raw HTTP logs (`/home/[account]/admin/logs/http`) we generate single visits statistics[^1] in *real time*. They
-are available in the **Web > Analytics** section.
+From the raw HTTP logs (`/home/[account]/admin/logs/http`), we generate *real-time* statistics of unique
+visits[^1]. They are available in the **Web > Analytics** section.
 
 ![](images/stats-panel.png)
 
-You can view the graph by site or for an entire account.
+You can show the graph for each site or for the whole account.
 
-A graph at the server level is available in the menu **HTTP > Analytics** for the [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices).
+On the [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices/), a server-level graph is available in the
+**HTTP > Analytics** menu.
 
-## Customizing statistics
+## Customize statistics
 
-Our platform is entirely based on HTTP logs and provides a simple interface. Customized settings cannot be added.
+Our platform relies only on HTTP logs and provides a simple interface. You can't add custom parameters to it.
 
-You will need to install your own web statistics measurement software : [Matomo](https://matomo.org/) can be installed
-via our [marketplace](https://www.alwaysdata.com/en/marketplace/). If you already have an alwaysdata account go to the
-menu **Web > Sites > Install an application** to install it.
+Instead, install your own web analytics software: you can install [Matomo](https://matomo.org/) from our
+[marketplace](https://www.alwaysdata.com/en/marketplace/). If you already have an alwaysdata account, then go to the
+**Web > Sites > Install an application** menu to install it.
 
-[^1]: Estimation on the IP: from a few minutes without requests, the same IP is counted as a single visit again.
+[^1]: Estimate based on the IP address: after a few minutes without requests, the same IP address counts as a new unique visit.

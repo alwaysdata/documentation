@@ -6,13 +6,13 @@ eleventyNavigation:
   order: 1
 ---
 
-The way [Elixir](https://elixir-lang.org/) works at alwaysdata is very standard. If you are used to using Elixir on a
-Unix system, e.g. Linux, then you already know almost everything you need.
+[Elixir](https://elixir-lang.org/) runs on alwaysdata in a standard way. If you're used to Elixir on a Unix system, such
+as Linux, then you already know almost everything that you need.
 
-- the [provisioned versions](/en/docs/web-hosting/languages/elixir/configuration/#supported-versions) range from 1.13 to
-  1.18,
-- the [environment configuration](/en/docs/web-hosting/languages/elixir/configuration/#environment) is easy to set up.
+* The [available versions](/en/docs/web-hosting/languages/elixir/configuration/#supported-versions) range from 1.13 to
+  1.18.
+* [Environment configuration](/en/docs/web-hosting/languages/elixir/configuration/#environment) is straightforward.
 
-Our marketplace provides the installation of the [Phoenix](https://www.phoenixframework.org/) framework.
+Our marketplace can install the [Phoenix](https://www.phoenixframework.org/) framework.
 
-- [API resource](https://api.alwaysdata.com/v1/environment/elixir/doc/)
+* [API resource](https://api.alwaysdata.com/v1/environment/elixir/doc/)

@@ -1,8 +1,8 @@
 ---
 layout: layouts/indexed.njk
-title: Third-Party Software
+title: Third-party software
 eleventyNavigation:
-  key: Third-Party Software
+  key: Third-party software
   parent: Emails
   order: 5
 ---

@@ -1,25 +1,25 @@
 ---
-title: Pricing of servers interventions
+title: Server intervention prices
 eleventyNavigation:
-  key: Pricing - Servers Interventions
+  key: Intervention prices
   parent: Billing
   order: 7
 ---
-The installation of a new server is **free of charge**. Other operations performed by our system administrators may be
-charged at the following rates:
+Setting up a new server is **free**, but other operations that our system administrators perform are charged. Their
+prices are as follows:
 
-| Details                                      | Prices (VAT excluded)[^1] |
-| -------------------------------------------- | ------------------------- |
-| CPU Upgrade                                  | €400                      |
-| Disks Upgrade                                | €400                      |
-| RAM Change                                   | €200                      |
-| GPU Addition                                 | €200                      |
-| Disks Addition                               | €200                      |
+|Detail|Prices (excluding VAT)[^1]|
+|---|---|
+|CPU change|€400|
+|Disk change|€400|
+|RAM change|€200|
+|GPU addition|€200|
+|Disk addition|€200|
 
-If several changes occur at the same time, each intervention is billed with a ceiling of €600 excluding VAT.
+If several changes happen at the same time, then each intervention is billed, with a cap of €600 excluding VAT.
 
-Contact the [support](https://admin.alwaysdata.com/support/add/) for more information and plan the intervention.
+For more information and to schedule the intervention, contact [support](https://admin.alwaysdata.com/support/add/).
 
-Any operation cancelled within 24 hours before the intervention will be charged.
+Any operation canceled within 24 hours before the intervention is billed.
 
-[^1]: For Gold servers, the price of the intervention is doubled. The ceiling is then €1200 excluding VAT.
+[^1]: For Gold servers, intervention prices are doubled. The cap is then €1,200 excluding VAT.

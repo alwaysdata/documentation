@@ -1,49 +1,48 @@
 ---
-title: Account Transfer
+title: Transfer an account
 eleventyNavigation:
-  key: Account Transfer
-  parent: Accounts Management
+  key: Transfer an account
+  parent: Manage your accounts
   order: 2
 ---
 
-In some cases, you don't have to go through the transfer process and a change of profile information is sufficient. If
-you do not want the client history[^1] to follow the change, however, choose transfer instead.
+In some cases, you don't need the transfer process: changing the profile information is enough. However, if the
+customer history[^1] must not follow, then use a transfer.
 
-## Change of profile
+## Change the profile
 
-> For example, following the sale of your company or a change of contact person. This is also what must be done when you
-> wish to make known a change of address.
+> For example, after you sell your company or when the contact person changes. Also follow this procedure to change your
+> address.
 
-Go to **Profile** in the menu in order to edit the information on your profile.
+To edit the profile information, go to the **Profile** menu.
 
 ![](images/profile.png)
 
-All the information on your profile can be edited, regardless of the authentication level for the alwaysdata
-administration interface (email address, password) or the property (company name, name, address). The subsequent
-invoices will be produced using the new profile information.
+You can edit any profile information, whether it's about authentication to the administration interface (email
+address, password) or ownership (company name, name, address). The next invoices use the new profile information.
 
 ## Transfer
 
-> Do this, for instance, if you only wish to cede certain accounts, cede them to several people, or so that the
-> recipient cannot recover his client history.
+> For example, to transfer only some accounts, to transfer them to several people, or to prevent the recipient from
+> getting your customer history.
 
-Go to **Subscriptions > Transfer to another user**. You will have to indicate the email address of the recipient
-profile, which will then be able to accept it in the Disposals tab of your client interface.
+Go to **Subscriptions > Transfer to another user**. Enter the email address of the recipient profile. The recipient can
+then accept the transfer in the **Transfers** tab of their customer area.
 
 ![](images/accounts.png)
 
 > [!NOTE]
-> Only the *account owner* can initiate a transfer.
+> Only the _account owner_ can start the transfer.
 
-**This ends the current subscription and opens it in the recipient profile.** It is possible to transfer an account in
+**The transfer closes the current subscription and opens one on the recipient profile**. You can transfer an account in
 two ways:
 
-- the recipient profile is billed *as soon as the transfer is accepted*. A pro-rated reimbursement is automatically
-  carried out on the issuer profile;
-- The end date of the previous subscription is kept and the recipient profile is only billed on the end date. No
-  pro-rated reimbursement will be carried out on the issuer profile.
+- the recipient profile is billed _as soon as it accepts the transfer_. A prorated refund is automatically made to the
+  sending profile;
+- the due date of the previous subscription is kept, and the recipient profile is billed only _on the due date_. No
+  prorated refund is made to the sending profile.
 
-Until the new owner validates the cession, the issuer profile remains the account owner and can cancel it in the
-**Transfers** tab.
+Until the new owner accepts the transfer, the sending profile remains the owner of the account and can cancel the
+transfer in the **Transfers** tab.
 
-[^1]: The client history includes support tickets, invoicing, and actions carried out on the alwaysdata administration interface and its API.
+[^1]: The customer history includes support tickets, billing, and the actions performed in the administration interface and its API.

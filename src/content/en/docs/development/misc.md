@@ -1,12 +1,12 @@
 ---
-title: Miscellaneous Questions
+title: Miscellaneous questions
 eleventyNavigation:
-  key: Development - Miscellaneous Questions
+  key: Development - Miscellaneous questions
   parent: Development
   order: 99
 ---
 
-## Redirecting logs
+## Redirect logs
 
-Any field of type `command` (user program, Node.js website, scheduled task, service, etc.) can be suffixed with
-`> /home/[account]/path/to/file` (path of your choice) to redirect the logs of the command to a file.
+To redirect the logs of a command to a file, add `> foo/bar` (a path of your choice) at the end of any `command`
+field—for example, in a user program, a Node.js site, a scheduled task, or a service.

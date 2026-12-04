@@ -1,26 +1,26 @@
 ---
-title: How to Migrate on Private Cloud
+title: Private Cloud migration process
 eleventyNavigation:
-  key: Migrate on Private Cloud
+  key: Private Cloud migration process
   parent: Migrations
   order: 2
 ---
 
-Most migrations imply a complete change on the server. For example, migration to a new version of our software
-infrastructure will call for the complete reinstallation of the server.
+Most migrations involve a global change on the server. For example, a migration to a new version of our software
+infrastructure requires a full reinstallation of the server.
 
-In the Public Cloud, during a migration, the accounts are migrated to a new server that runs the new version. When you
-use the Private Cloud, this is not possible: you only have one server.
+On the Public Cloud, a migration moves accounts to a new server that runs the new version. With a Private Cloud, this
+isn't possible: you have only one server.
 
-## Required migrations
+## Mandatory migrations
 
-To avoid the need to suddenly migrate your server and therefore all of the accounts located there, [migrations take
-place in a number of
-steps](/en/docs/technical-specifications/migrations/private-cloud-migrations/required-migrations-process).
+So that you don't have to migrate your server, and all of its accounts, all at once, [mandatory migrations happen in
+several steps](/en/docs/technical-specifications/migrations/private-cloud-migrations/required-migrations-process).
 
 ## Optional migrations
 
-Some migrations relating to only one service in our infrastructure (e.g. database management servers) may be offered.
+We can offer some migrations that affect only one service of our infrastructure—for example, database management
+servers.
 
-In this case, no preparation, no test is possible and the update is performed directly on the server. You can still open
-an account on the Public Cloud if this service is offered there, to test some of your applications.
+In this case, you can't prepare or test anything: the update runs directly on the server. However, if this service is
+available on the Public Cloud, then you can open an account there to test some of your applications.

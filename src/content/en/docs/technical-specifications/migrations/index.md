@@ -2,31 +2,31 @@
 title: Migrations
 eleventyNavigation:
   key: Migrations
-  parent: Technical Specifications
-  order: 50
+  parent: Technical specifications
+  order: 10
 ---
 
-Migration refers to an operation where a technical characteristic of your account is changed. For example, a migration
-to a new version of MySQL.
+A migration is an operation that changes a technical characteristic of your account—for example, a migration to a new
+version of MySQL.
 
-The migrations available appear in the administration panel **Advanced > Migrations** menu. New migrations are added
-regularly and we bring this information to our users by email.
+Available migrations appear in the **Advanced > Migrations** menu of the administration interface. We add new
+migrations regularly and notify our users by email.
 
 ![](migrations-menu.png)
 
-Some migrations are optional: you choose whether or not to migrate. Other migrations are mandatory ones: you have a
-period of time to migrate. Once the deadline is reached, any remaining migrations are done automatically.
+Some migrations are optional: you choose whether to perform them. Other migrations are mandatory: you have a set amount
+of time to perform them. After the deadline, we perform the remaining migrations automatically.
 
 - [Perform a migration](/en/docs/technical-specifications/migrations/perform-migration)
 - [Private Cloud migrations](/en/docs/technical-specifications/migrations/private-cloud-migrations)
 
-## Migrations currently offered
+## Current migrations
 
 - [MariaDB 11.8](/en/docs/technical-specifications/migrations/mariadb-11_8)
-- [MariaDB 12.3](/fr/docs/caracteristiques-techniques/migrations/mariadb-12_3)
+- [MariaDB 12.3](/en/docs/technical-specifications/migrations/mariadb-12_3)
 - [PostgreSQL 18](/en/docs/technical-specifications/migrations/postgresql-18)
 
-## Former migrations
+## Previous migrations
 
 - [2024 software infrastructure](/en/docs/technical-specifications/migrations/2024-software-architecture)
 - [2020 software infrastructure](/en/docs/technical-specifications/migrations/2020-software-architecture)

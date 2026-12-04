@@ -1,20 +1,17 @@
 ---
-title: Disabling a Website
+title: Deactivate a website
 eleventyNavigation:
-  key: Disabling a Website
-  parent: Websites
+  key: Deactivate a website
+  parent: Sites
   order: 15
 ---
 
-You may need to take down your site the time required for maintenance or unavailability: this function is not available
-from the administration interface. There are however simple solutions for making this happen:
+You might need to deactivate your site during maintenance or downtime. The administration interface doesn't provide
+this feature, but you can use one of the following solutions:
 
-- Creating an index file (remember to rename the one for your application) indicating that the site is currently
-  undergoing maintenance or disabled. All you need to do is the reverse action once your site can again be made
-  accessible,
-
-- Deleting the site from the **Web > Sites** section for the length of the down time and redeclaring it later on:
-    ![](images/admin-panel_delete-site.png)
-
-- If you use a CMS application like WordPress, Joomla (.etc) an option is generally available right from their
-  administration interface.
+- Create an index file that states that the site is under maintenance or deactivated. Rename the index file of your
+  application first. When the site can be accessible again, reverse the operation.
+- Delete the site in the **Web > Sites** section during the downtime, and then declare it again:
+![](images/admin-panel_delete-site.png)
+- If you use a CMS such as WordPress or Joomla, then an option is usually available directly in its administration
+  interface.

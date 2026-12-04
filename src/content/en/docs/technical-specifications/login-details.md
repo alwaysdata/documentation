@@ -1,29 +1,28 @@
 ---
-title: Login Information
+title: Login details
 eleventyNavigation:
-  key: Login Information
-  parent: Technical Specifications
+  key: Login details
+  parent: Technical specifications
   order: 1
 ---
 
-The subdomain assigned to you when your account is created will end with a **.net** extension and not a _.com_ extension
-like other alwaysdata domains.
+The subdomain that you get when you create your account ends with **.net**, not _.com_ like other alwaysdata domains.
 
-> Feel free to adjust [account] according to your needs.
+> Replace [account] as needed.
 
-|Feature|Information|
+|Feature|Details|
 |---|---|
-|**Admin**||
+|**Administration**||
 |URL|<https://admin.alwaysdata.com>|
-||Email/password, [2-factors auth ready](/en/docs/admin-billing/profile/two-factor-authentication)|
-|API|[api.alwaysdata.com/v1](/en/docs/development/api) (with a _[rate limit](/en/docs/development/api/usage/#rate-limit)_)|
-||[Tokens](/en/docs/admin-billing/profile/tokens) available in _Profile_|
+||Email and password, [two-factor authentication available](/en/docs/admin-billing/profile/two-factor-authentication/)|
+|API|[api.alwaysdata.com/v1](/en/docs/development/api/) (subject to a _[rate limit](/en/docs/development/api/usage/#rate-limit)_)|
+||[Tokens](/en/docs/admin-billing/profile/tokens/) available in _Profile_|
 |**Generic**||
 |DNS|Primary: dns1.alwaysdata.com|
 ||Secondary: dns2.alwaysdata.com|
 |MX|Primary: mx1.alwaysdata.com (TTL: 10)|
 ||Secondary: mx2.alwaysdata.com (TTL: 20)|
-||if [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices): [server].alwaysdata.net (TTL: 5)|
+||With [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices/): [server].alwaysdata.net (TTL: 5)|
 |**Databases**||
 |MySQL|Host: mysql-[account].alwaysdata.net|
 ||Port: 3306|
@@ -39,16 +38,16 @@ like other alwaysdata domains.
 ||Port: 11211|
 |**Emails**||
 |Webmail|[Roundcube](https://webmail.alwaysdata.com)|
-|Mailing-lists|[Mailman](https://mailman.alwaysdata.com)|
+|Mailing lists|[Mailman](https://mailman.alwaysdata.com)|
 |IMAP|Host: imap-[account].alwaysdata.net|
 ||Ports: 993 (SSL/TLS)|
 |POP3|Host: pop-[account].alwaysdata.net|
 ||Ports: 995 (SSL/TLS)|
 |SMTP|Host: smtp-[account].alwaysdata.net|
 ||Ports: 465 (SSL/TLS)|
-||Identification: email (address and the password assigned to it)|
-|CardDAV|Host : carddav-[account].alwaysdata.net|
-|CalDAV|Host : caldav-[account].alwaysdata.net|
+||Authentication: required (email address and its password)|
+|CardDAV|Host: carddav-[account].alwaysdata.net|
+|CalDAV|Host: caldav-[account].alwaysdata.net|
 |**Remote access**||
 |FTP|Host: ftp-[account].alwaysdata.net|
 ||Port: 990 (SSL/TLS)|
@@ -56,14 +55,14 @@ like other alwaysdata domains.
 ||Port: 22|
 |SSH|Host: ssh-[account].alwaysdata.net|
 ||Port: 22|
-||Web access (via Shell in a box): `https://ssh-[account].alwaysdata.net`|
+||Web access (with Shell In A Box): `https://ssh-[account].alwaysdata.net`|
 |WebDAV|Host: webdav-[account].alwaysdata.net|
 ||Port: 80|
 |**Services**||
 ||Host: services-[account].alwaysdata.net|
-||Ports: between 8300 and 8499|
+||Ports: from 8300 to 8499|
 
 > [!NOTE]
-> The default login corresponds - except for emails for which the username is the email address - to the **account
-> name** and the password is the one indicated at the creation of the account. All passwords are encrypted - and
-> therefore unrecoverable - but can be modified in the dedicated menus.
+> The default login is the **account name**, except for emails, where the login is the email address. The password is
+> the one that you set when you created the account. All passwords are encrypted, so we can't retrieve them, but you
+> can change them in the dedicated menus.

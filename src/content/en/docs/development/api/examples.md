@@ -1,14 +1,14 @@
 ---
-title: API Usage Examples
+title: API usage examples
 eleventyNavigation:
-  key: API Usage Examples
+  key: API usage examples
   parent: API
   order: 2
 ---
 
-`APIKEY`, `1234` or `[account]` are to be replaced by your own values.
+Replace `APIKEY`, `1234`, and `[account]` with your own values.
 
-## Restart a website
+## Restart a site
 
 ### With cURL
 
@@ -16,7 +16,7 @@ eleventyNavigation:
 curl -X POST --basic --user "APIKEY account=[account]:" https://api.alwaysdata.com/v1/site/1234/restart/
 ```
 
-### With PHP & Guzzle
+### With PHP and Guzzle
 
 ```php
 <?php
@@ -33,7 +33,7 @@ $response = $client->request('POST', 'v1/site/1234/restart/');
 ?>
 ```
 
-## Listing (GET)
+## Get a list (GET)
 
 ### Python
 
@@ -112,7 +112,7 @@ data = {
         'forum.[account].com',
         'forum-dev.[account].com',
     ],
-    'type': 'apache_standard',
+    'type': 'php',
     'path': '/www/myforum',
 }
 
@@ -143,7 +143,7 @@ $data = array(
         'forum.[account].com',
         'forum-dev.[account].com',
     ),
-    'type' => 'apache_standard',
+    'type' => 'php',
     'path' => '/www/myforum'
 );
 curl_setopt($ch, CURLOPT_POST, 1);
@@ -188,7 +188,7 @@ $response = $client->request('POST', '', [
 ?>
 ```
 
-## Update a resource (PUT/PATCH)
+## Edit a resource (PUT/PATCH)
 
 ### Python
 

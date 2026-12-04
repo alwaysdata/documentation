@@ -1,24 +1,25 @@
 ---
 title: "Multi-platform applications with alwaysdata"
-description: "Use multiple languages or versions of the same language"
+description: "Use several languages or several versions of the same language"
 date: 2019-11-19
 authors: ["Matthias Dugué"]
 ---
 
-We are sometimes faced with use cases where we need to mix different technologies to run our apps. This became such a
-common use case that it is now fundamental to the micro-services architecture. We tend to mix technologies to create the
-most powerful environment possible.
+Sometimes, our use cases require us to mix different technologies to run our applications. This use case has become so
+common that it's at the core of the *microservices* architecture. We tend to mix technologies to get the most powerful
+environment that they can offer.
 
 ![](https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ3hsaTN4Zmt3MWVhZGpncmFjcmw5eXYzc244Z3Y1YXdkM2xua2ZvOCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/P4TqKx6NHyLnO/giphy.gif)
 
-## Running different versions of the same interpreter
+## Run different versions of the same interpreter
 
-One of the most powerful (and, sadly less known) parts of alwaysdata's architecture is the **environment version switcher**!
+One of the most powerful features (and, unfortunately, one of the least known) of the alwaysdata architecture is the
+**version switcher**!
 
-alwaysdata aims to provide a wide range of interpreters: *PHP*, *Python*, *Node.js*, *Ruby*, *Erlang* even *Perl* are
-all supported in your alwaysdata account from scratch. But sometimes we need a specific version of an interpreter. What
-if you need to run an application that requires a minimum version of an interpreter? Let's say, *Node.js 10*? Fact is,
-your account is pre-provisioned with a wide range of *versions* for each interpreter. E.g., *Node.js* comes with all the
+alwaysdata has always aimed to provide you with a wide range of interpreters: *PHP*, *Python*, *Node.js*, *Ruby*,
+*Erlang*, and even *Perl* are supported in your alwaysdata account. But sometimes you need a specific version. What if
+you need to run an application that requires a minimum version? Let's say, *Node.js 10*? Your account is
+*pre-provisioned* with a wide range of versions for each language. For example, *Node.js* comes with all of the
 following versions (at the time of writing):
 
 - 12.0.0
@@ -42,36 +43,36 @@ following versions (at the time of writing):
 
 Wow. That's *a lot*!
 
-Now, I can specify the version I want to use by using the *environment version switcher*:
+So you can specify the version to use with the version switcher, as an *environment variable*:
 
 ```shell
 $ NODEJS_VERSION=11.8.0 node --version
 v11.8.0
 ```
 
-I can also be less specific and stick to the latest major version of a given release:
+You can also be less specific and stick to the latest *major release* of a given version:
 
 ```shell
 $ NODEJS_VERSION=11 node --version
 v11.12.0
 ```
 
-The *environment version switcher* is available for **all** interpreters embedded in your account: `PYTHON_VERSION`,
-`PHP_VERSION`, and so on. You can retrieve a list of all available versions in the dedicated language page in your admin
-panel: *Environment > [language]*.
+The *version switcher* is available for **all** of the interpreters built into your account: `PYTHON_VERSION`,
+`PHP_VERSION`, and more. To get a list of all available versions, go to the page of the language in your administration
+panel: Environment > *[Language]*.
 
-## Mix'em all: The [Kresus](https://kresus.org) use-case
+## Mix them all: the [Kresus](https://kresus.org) use case
 
-Let's view this in action with the [Kresus](https://kresus.org) project. *Kresus* is a personal finance manager that can
-connect to your online bank account using a dedicated library: [Weboob](http://weboob.org). All of this is self-hosted,
-a mandatory feature if you [care for your privacy](/en/blog/2018-01-28-why-does-privacy-matter/).
+Here is a practical case with the [Kresus](https://kresus.org) project. *Kresus* is a personal finance manager that can
+connect to your online bank account through a dedicated library: [Weboob](http://weboob.org). Everything is
+self-hosted because, as we already said, [privacy matters](/en/blog/2018-01-28-why-does-privacy-matter/).
 
-But *Kresus* is written in *Node.js* and expects a `node` version >= 10, while *Weboob* is written in *Python* and
-requires a `python` >= 3. So let's mix'em together!
+But *Kresus* is written in *Node.js* and expects `node` >= 10, whereas *Weboob* is written in *Python* and requires
+`python` >= 3. So let's mix them!
 
-![Kresus : Accounts view](images/kresus_view-all-accounts.png)
+![Kresus: accounts view](images/kresus_view-all-accounts.png)
 
-Connect to your account using *SSH*, and create a directory to host the project:
+Use *SSH* to log in to your account, and create a directory to host the project:
 
 ```shell
 mkdir ~/kresus
@@ -80,7 +81,7 @@ cd ~/kresus
 
 ### Install Weboob
 
-We will create a Python virtualenv for *Weboob* that will host the library and its components:
+Create a Python `virtualenv` for *Weboob* that hosts the library and its components:
 
 ```shell
 $ PYTHON_VERSION=3 python -m venv ~/kresus/weboob
@@ -92,18 +93,18 @@ $ source ~/kresus/weboob/bin/activate
 
 ### Install Kresus
 
-Now we are ready to install the *Kresus* manager. We first need to install the `yarn` package manager, as *Kresus*
-relies on this for build tasks:
+You are now ready to install the *Kresus* manager. First, install the `yarn` package manager, because *Kresus* uses it
+for build tasks:
 
 ```shell
 NODEJS_VERSION=12 npm install --global yarn
 ```
 
-*Yes*, that's another *powerful feature* of alwaysdata PaaS: even if you're *not* `root`, you **can** install the
-dependencies **globally**! Thanks to our wrapping features, everything is *sandboxed* in your account, and seen as a
-system-wide tool by your package managers!
+This is *another powerful feature* of the alwaysdata PaaS: even if you aren't `root`, you can install dependencies
+**globally**! Thanks to our *wrapping* features, everything is isolated in your account, and your package managers
+consider it a system tool!
 
-Let's install the project now:
+Now install the project:
 
 ```shell
 git clone https://framagit.org/kresusapp/kresus.git ~/kresus/app
@@ -112,40 +113,42 @@ NODEJS_VERSION=12 npm install
 NODEJS_VERSION=12 npm run build:prod
 ```
 
-### Launch the service
+### Start the service
 
-Now we're ready to run the service!
+You are ready to run the service!
 
-Create a [new site](/en/docs/web-hosting/sites/add-a-site/) in your admin panel at *Web > Sites > Add a site*. Select a
-*Node.js* site, and specify the `12.0.0` version.
+In your administration panel, create a [new site](/en/docs/web-hosting/sites/add-a-site/) in *Web > Sites > Add a
+site*. Select a *Node.js* site and specify version `12.0.0`.
 
-![Admin panel: Node.js website](images/Screenshot_2019-11-19-administration-alwaysdata.png)
+![Administration panel: Node.js site](images/Screenshot_2019-11-19-administration-alwaysdata.png)
 
-Here are the parameters:
+The settings are defined as follows:
 
 - Command: `node bin/kresus`
 - Working directory: `kresus/app`
 - Environment:
   `NODE_ENV=production HOST=[IP] KRESUS_DIR=/home/[username]/kresus/data KRESUS_PYTHON_EXEC=/home/[username]/kresus/weboob/bin/python KRESUS_SALT=[long random string]` <!-- markdownlint-disable-line MD013 -->
 
-Make sure to substitute the following values:
+Make sure that you replace the following values:
 
-- `IP`: the *IPv4* the app should listen to, indicated under the Command field. It's specific for each app, and Node.js
-  apps expect it to be exposed by the HOST environment variable
-- `username`: your account *username* at alwaysdata
-- `long random string`: a random string with at least 16 chars used by *Kresus* for sessions purposes
+- `IP`: the *IPv4* address on which the application must listen, shown under the *Command* field. This address is
+  specific to each application, and Node.js tools usually expect the `HOST` environment variable to expose it (we are
+  working on this).
+- `username`: the name of your alwaysdata account
+- `long random string`: a random string of at least 16 characters that *Kresus* uses to secure sessions.
 
-You may also check the *Force HTTPS usage* in the SSL tab to ensure a secured connection.
+You can also check the *Force HTTPS* option in the SSL tab to secure the connection.
 
-And that's it. Launch your app by visiting the site URL. The first connection may take a small amount of time due to the
-initialization of the DB, as well as the first bank account retrieval. Grab a coffee and be patient.
+Done! To start your application, visit the URL of the site. The first connection can take some time because of the
+database initialization and the retrieval of the first bank account. Grab a coffee and be patient.
 
 ![](https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExangxZWhqMjlza296NGN1OGFxbHJyM254MnZ3eDZjeXBxbXd4NXpvdyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/687qS11pXwjCM/giphy.gif)
 
-This is just a small example of the powerful features we offer at alwaysdata.
+This is only a small example of the powerful features that we offer at alwaysdata.
 
-Over the next few weeks, we will be migrating our platform to a new version and introducing a new wrapping feature that
-will allow you to access your version of choice of any interpreter. The *environment version switcher* will remain
-available, but soon you will be able to run `node12` or `python3.7` directly rather than using environment variables.
+In the coming weeks, we will migrate our platform to a new version and add a new feature to the *wrapping* layer, so
+that you can access the version of your choice of any interpreter. The *version switcher* stays available, but you will
+be able to use `node12` or `python3.7` directly instead of environment variables.
 
-See you in a few weeks for this new feature! In the meantime, [run your own instance of *Kresus*](https://www.alwaysdata.com/en/register/)!
+See you in a few weeks for these new features! In the meantime, [start your own *Kresus*
+instance](https://www.alwaysdata.com/en/register/)!

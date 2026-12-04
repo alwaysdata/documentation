@@ -1,34 +1,34 @@
 ---
-title: Add a Footer to a Mailing List
+title: Add a footer to a mailing list
 eleventyNavigation:
-  key: Add a Footer to a Mailing List
-  parent: Mailing Lists
+  key: Add a footer to a mailing list
+  parent: Mailing lists
   order: 4
 ---
 
-To add a footer to a mailing list, you must use the [Postorius management interface](https://mailman.alwaysdata.com/).
-Connect using an administration email address that you will have defined at the [creation of your mailing
-list](/en/docs/emails/mailing-lists/create-a-mailing-list).
+To add a footer to a mailing list, log in to the [Postorius management interface](https://mailman.alwaysdata.com/). Use
+an administration email address that you defined when you [created your mailing
+list](/en/docs/emails/mailing-lists/create-a-mailing-list/).
 
-Once identified, go to the management section of the concerned mailing list by clicking on its name.
+After you log in, click the name of the mailing list to open its management section.
 
-## Using *Templates*
+## Use *Templates*
 
-The *Templates* allow you to define portions of content that can be injected or used in the automatic messages of the list.
+*Templates* let you define pieces of content that can be inserted in or used by the automatic messages of the list.
 
-To define them, go to the *Templates → New template* section. The list of customizable templates appears, along with
-their associated context. You then define the content of the template in the input field.
+To define them, go to the *Templates → New template* section. The list of customizable templates appears, with their
+context. Enter the content of the template in the text box.
 
 ## Add a footer with an unsubscribe link
 
-By default, messages sent to members do not contain an unsubscribe link. You can add this link by setting an automatic footer.
+By default, messages sent to members don't contain an unsubscribe link. To add this link, define an automatic footer.
 
-Add a template of type `[list:member:regular:footer]`, with the following content:
+Add a `[list:member:regular:footer]` template with the following content:
 
 ```txt
 --
 Unsubscribe: <mailto:$short_listname-unsubscribe@$domain>
 ```
 
-Each message broadcast to the list will have a footer added as a signature, containing the unsubscribe email address
-generated from the *placeholders* (e.g. `foo-unsubscribe@example.org`).
+Each message sent to the list then includes a footer that contains the unsubscribe email address generated from the
+placeholders—for example, `foo-unsubscribe@example.org`.

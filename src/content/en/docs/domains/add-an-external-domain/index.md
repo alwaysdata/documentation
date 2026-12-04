@@ -1,36 +1,36 @@
 ---
-title: Adding an External Domain
+title: Add an external domain
 eleventyNavigation:
-  key: Adding an External Domain
+  key: Add an external domain
   parent: Domains
   order: 3
 ---
 
-An operation that is free, this allows transferring the domain's *technical* management without touching its
-*administrative* management (its registrar). If you wish to move all of the management to alwaysdata, use a [domain
-transfer](/en/docs/domains/transfer-a-domain).
+This free operation transfers the _technical_ management of the domain without changing its _administrative_
+management (its registrar). To move all of the management to alwaysdata, [transfer the
+domain](/en/docs/domains/transfer-a-domain/) instead.
 
-Here we wish to add the domain and **change of DNS servers** at the registrar to put `dns1.alwaysdata.com` and `dns2.alwaysdata.com`.
+Here, you add the domain and **change the DNS servers** at the registrar to `dns1.alwaysdata.com` and
+`dns2.alwaysdata.com`.
 
-1. From your administration interface, go to **Domains > Add a domain**;
-    ![](images/admin-panel_domain-list.png)
-
-2. Fill-in the domain names that you wish to add,
-    ![](images/admin-panel_add-domain-1.png)
+1. In the administration interface, go to **Domains > Add a domain name**.
+   ![](images/admin-panel_domain-list.png)
+2. Enter the domain names that you want to add.
+   ![](images/admin-panel_add-domain-1.png)
 
    > [!NOTE]
-   > Enter the domain only, without the subdomain. For example: `example.org` and not `www.example.org`.
+   > Enter only the domain, without the subdomain—for example, `example.org`, not `www.example.org`.
 
 3. Choose to **manage** it.
-    ![](images/admin-panel_add-domain-2.png)
+   ![](images/admin-panel_add-domain-2.png)
 
-This will add the domain as an *external domain* in the list.
+The domain appears as an _external domain_ in the list.
 
 ![](images/admin-panel_domain-list2.png)
 
-Then you can create [email addresses](/en/docs/emails/create-an-email-address),
-[websites](/en/docs/web-hosting/sites/add-a-site) and manage [DNS records](/en/docs/domains/dns-management/).
+You can then create [email addresses](/en/docs/emails/create-an-email-address/) and
+[websites](/en/docs/web-hosting/sites/add-a-site/), and manage [DNS records](/en/docs/domains/dns-management/).
 
-> [!WARNING]
-> If some DNS records are to be kept - for example not to change email providers - the [DNS
-> zone](/en/docs/domains/dns-management/add-dns) will need to be prepared before making the DNS server change.
+> [!WARNING] Warning
+> If you need to keep some DNS records—for example, to keep your email provider—then prepare the [DNS
+> zone](/en/docs/domains/dns-management/add-dns/) before you change the DNS servers.

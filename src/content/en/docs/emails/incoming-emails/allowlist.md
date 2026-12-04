@@ -1,14 +1,14 @@
 ---
-title: Incoming Email allowlist
+title: Allowlist for incoming emails
 eleventyNavigation:
-  key: Incoming Email allowlist
-  parent: Incoming Emails
+  key: Allowlist for incoming emails
+  parent: Incoming emails
   order: 5
 ---
 
-To be sure to receive emails from specific addresses and domains, they can be defined in **Emails > Configuration**. The
-incoming antispam will no longer affect their emails.
+To make sure that you receive emails from specific addresses and domains, enter them in **Emails > Configuration**. The
+incoming antispam then no longer affects their emails.
 
-Mails sent to these addresses will always undergo the [antispam validation](/en/docs/emails/outgoing-emails/delivery#scoring-system).
+Emails sent to these addresses still go through [antispam validation](/en/docs/emails/outgoing-emails/delivery/#scoring-system).
 
-Allowlists are set up at the account level. They will thus be used by all the account email addresses.
+Allowlists are configured at the account level. All of the email addresses of the account use them.

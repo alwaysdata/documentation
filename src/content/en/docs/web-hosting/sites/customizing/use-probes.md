@@ -1,36 +1,36 @@
 ---
-title: Using Monitoring Probes
+title: Use monitoring probes
 eleventyNavigation:
-  key: Monitoring Probes
-  parent: Customizing
+  key: Monitoring probes
+  parent: Customization
   order: 30
 ---
 
-For our users who have a [Dedicated/Gold server](/en/docs/admin-billing/billing/private-cloud-prices), it is possible to
-program monitoring probes to check that a website is working properly. If a problem is observed by a probe, an alert is
-sent to our team.
+If you have a [dedicated server](/en/docs/admin-billing/billing/private-cloud-prices/), then you can schedule
+monitoring probes to check that a website works correctly. If a probe detects a problem, then it sends an alert to our
+team.
 
 ## Configuration
 
-The probe configuration is used to set various options:
+A probe has the following settings:
 
-- address: the precise address that will be monitored by the probe, possibly via an HTTP identification,
-- notification: when to trigger an alert and how to contact the person in charge of the application,
-- response: checking the content of the HTTP response with a text (by default the probe checks that the HTTP response is
-  a type 2xx).
+- Address: the exact address that the probe monitors, optionally with HTTP authentication
+- Notification: when to trigger an alert and how to contact the person in charge of the application
+- Response: a text to look for in the HTTP response. By default, the probe checks that the HTTP response has a 2xx
+  status.
 
 ## Responsibility
 
-Work triggered by probes is charged for if the application is responsible for it.
+If the application is responsible for the problem, then we charge for the interventions that probes trigger.
 
-Examples (a non-exhaustive list):
+Examples (partial list):
 
-- any problem resulting from incorrect server use by the user,
-- abnormal behavior by the user's applications,
-- any performance problem not caused by a server or network malfunction,
-- server resource saturation by user applications,
-- any network malfunction whose origin is not alwaysdata's responsibility.
+- Any problem caused by incorrect use of the server by the user
+- Abnormal behavior of the user's applications
+- Any performance problem that doesn't come from a server or network malfunction
+- Saturation of server resources by the user's applications
+- Any network malfunction for which alwaysdata isn't responsible
 
 > [!NOTE]
-> A probe costs 10€ per month and any intervention triggered by a breakdown for which we are not responsible is charged
-> €100 (excluded VAT).
+> A probe costs €10 per month, excluding VAT. Each intervention triggered by a failure that we aren't responsible for
+> costs €100, excluding VAT.

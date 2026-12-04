@@ -1,23 +1,23 @@
 ---
-title: Create an Account
+title: Create an account
 eleventyNavigation:
-  key: Create an Account
-  parent: Accounts Management
+  key: Create an account
+  parent: Manage your accounts
   order: 1
 ---
 
-Go to the **Subscriptions** menu in your client interface.
+Go to the **Subscriptions** menu of your customer area.
 
 ![](images/list-accounts.png)
 
-After clicking on **Open a new account** you will see a form for choosing:
+Click **Open a new account**. The form lets you choose the following:
 
-- its name,
-- its location: Public Cloud, Private Cloud,
+- the name of the account;
+- its location: Public Cloud or Private Cloud.
 
-if Public Cloud:
+For the Public Cloud, also choose the following:
 
-- the product (pack),
-- payment frequency (monthly or yearly).
+- the product (the plan);
+- the payment frequency (monthly or yearly).
 
 ![](images/create-account.png)

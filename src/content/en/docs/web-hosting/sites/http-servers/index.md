@@ -1,8 +1,8 @@
 ---
 layout: layouts/indexed.njk
-title: HTTP Servers
+title: HTTP servers
 eleventyNavigation:
-  key: HTTP Servers
-  parent: Websites
+  key: HTTP servers
+  parent: Sites
   order: 3
 ---

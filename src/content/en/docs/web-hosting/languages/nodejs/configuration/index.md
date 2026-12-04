@@ -1,11 +1,11 @@
 ---
-title: Configuring Node.js
+title: Configure Node.js
 eleventyNavigation:
-  key: Configuring Node.js
+  key: Configure Node.js
   parent: Node.js
 ---
 
-`[package]` has to be replaced by the name of the package to be installed.
+Replace `[package]` with the name of the package to install.
 
 ## Supported versions
 
@@ -23,25 +23,25 @@ eleventyNavigation:
 | 8 |
 | 6 |
 
-The default version can be changed from the administration section, under **Environment > Node.js**. This is the version
-that is especially used when you start `node`.
+You can change the default version in the administration interface, in **Environment > Node.js**. For example, this
+version runs when you start `node`.
 
-Versions are not necessarily [already installed](/en/docs/web-hosting/languages#versions).
+Versions aren't necessarily [already installed](/en/docs/web-hosting/languages/#versions).
 
 > [!NOTE]
-> Only **[LTS versions](https://nodejs.org/en/about/previous-releases)** are made available.
+> Only **[LTS versions](https://nodejs.org/en/about/previous-releases)** are available.
 
 ## Binary to use
 
-You need to always use `node` (or `/usr/bin/node`). `nodejs` does not work.
+Always use `node` (or `/usr/bin/node`). `nodejs` doesn't work.
 
-To force the use of a different version of Node.js other than the default one, define the environment variable `NODEJS_VERSION`:
+To use a version of Node.js other than the default one, set the `NODEJS_VERSION` environment variable:
 
 ```sh
 NODEJS_VERSION=12 node
 ```
 
-In your scripts, use `/usr/bin/node` as *shebang*:
+In your scripts, use `/usr/bin/node` as the *shebang*:
 
 ```js
 #!/usr/bin/node
@@ -49,13 +49,13 @@ In your scripts, use `/usr/bin/node` as *shebang*:
 
 ## Environment
 
-Your Node.js environment starts off empty, with no ready installed libraries. You can use `npm` to install package:
+Your Node.js environment starts empty, with no preinstalled libraries. To install packages, use `npm`:
 
 ```sh
 npm install [package]
 ```
 
-You can also use `npm` in global mode, the package will be installed in the `/home/[account]/.npm-packages` directory:
+You can also use `npm` in global mode. It installs the packages in the `/home/[account]/.npm-packages` directory:
 
 ```sh
 npm install -g [package]
@@ -63,16 +63,16 @@ npm install -g [package]
 
 ## HTTP deployment
 
-To deploy an HTTP application with Node.js, create a *Node.js* type site in the **Web > Sites** section.
+To deploy an HTTP application with Node.js, create a *Node.js* site in **Web > Sites**.
 
 ![](images/nodejs.png)
 
-You need to specify the command that will start your Node.js application, for example:
+Specify the command that starts your Node.js application—for example:
 
 ```sh
 node /home/[account]/myapp/index.js
 ```
 
-> [!WARNING]
-> Your application must absolutely listen to IP and the port shown in the site configuration in the *Command* field. The
-> `IP` / `HOST` and `PORT` environment variables can also be used.
+> [!WARNING] Warning
+> Your application must listen on the IP address and port shown under the *Command* field of the site configuration.
+> You can use the `IP` (or `HOST`) and `PORT` environment variables.

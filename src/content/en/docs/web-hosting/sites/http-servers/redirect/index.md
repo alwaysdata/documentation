@@ -1,8 +1,8 @@
 ---
-title: Redirecting HTTP Addresses
+title: Redirect HTTP addresses
 eleventyNavigation:
-  key: Redirecting HTTP Addresses
-  parent: HTTP Servers
+  key: Address redirection
+  parent: HTTP servers
   order: 1
 ---
 
@@ -10,29 +10,29 @@ Go to the **Web > Sites > Add a site** menu.
 
 ![](images/admin-panel_sites-list.png)
 
-- Name: used for display purposes in the alwaysdata administration interface, it is purely for information purposes,
-- Addresses: the addresses used to reach your site (`*.example.org` for _catch-all_),
+- Name: display name in the administration interface, for information only
+- Addresses: the addresses to reach your site (`*.example.org` for _catch-all_ addresses)
 
 ![](images/admin-panel_add-site-general.png)
 
-- Type: Redirect,
-- Destination URL: address that the redirect leads to,
-- Type of redirect:
-  - permanent (HTTP code `301`): for conventional use, redirects a visitor from an address A to an address B. Search
-    engines will update their index with the new destination,
-  - temporary (HTTP code `302`): generally used during site maintenance. The search engines retain the original page in
-    their index,
-- Add the request path to the destination URL.
+- Type: Redirection
+- Destination URL: the address to redirect to
+- Redirection type:
+  - Permanent (HTTP code `301`): for standard use, to redirect a visitor from address A to address B. Search engines
+    update their index with the new destination page.
+  - Temporary (HTTP code `302`): usually used during site maintenance. Search engines keep the original page in their
+    index.
+- Add the request path to the destination URL
 
 ![](images/admin-panel_redirect.png)
 
-## Redirect via Apache
+## Redirect with Apache
 
-For PHP sites, static files and custom Apache sites you can also use a `.htaccess` file and the
-[Redirect](https://httpd.apache.org/docs/2.4/en/mod/mod_alias.html#redirect) directive.
+For sites of the PHP, Static files, and Custom Apache types, you can also use a `.htaccess` file and the
+[Redirect](https://httpd.apache.org/docs/2.4/mod/mod_alias.html#redirect) directive.
 
-## Redirect via uWSGI
+## Redirect with uWSGI
 
-For Python WSGI, Ruby Rack and Ruby on Rails <= 2.x sites, you can also use the
+For sites of the Python WSGI, Ruby Rack, and Ruby on Rails <= 2.x types, you can also use the
 [InternalRouting](https://uwsgi-docs.readthedocs.io/en/latest/InternalRouting.html) method and its `router-redirect`
-plugin in the advanced site configuration.
+plugin in the advanced configuration of the site.

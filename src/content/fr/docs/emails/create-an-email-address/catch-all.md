@@ -27,3 +27,4 @@ Représentation : `*@example.org`
 
     ```sieve
     addresses ["foo@example.org", "bar@example.org"]
+    ```

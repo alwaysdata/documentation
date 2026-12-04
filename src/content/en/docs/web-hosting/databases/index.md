@@ -2,13 +2,12 @@
 title: Databases
 eleventyNavigation:
   key: Databases
-  parent: Web Hosting
+  parent: Web hosting
   order: 3
 ---
 
-The DBMS (**D**ata**B**ase **M**anagement **S**ystems) that we offer are **entirely hosted** in all of our offers: we
-install, configure, maintain and secure your databases. This way you only need to handle the interactions between your
-applications and your databases.
+The database management systems (DBMS) that we offer are **fully managed** on all of our plans: we install, configure,
+maintain, and secure your databases. You only handle the interactions between your applications and your databases.
 
 - [MariaDB/MySQL](/en/docs/web-hosting/databases/mariadb/)
 - [PostgreSQL](/en/docs/web-hosting/databases/postgresql/)
@@ -21,22 +20,22 @@ On Private Cloud plans:
 - [Redis](/en/docs/web-hosting/databases/redis/)
 
 > [!NOTE]
-> For security reasons, it is only possible to create databases and database users from the administration interface or
-> from our [API](/en/docs/development/api). Therefore this is not possible using a third party application (e.g.
-> phpMyAdmin).
+> For security reasons, you can create databases and database users only from the administration interface or from
+> our [API](/en/docs/development/api/). A third-party application, such as phpMyAdmin, can't create them.
 
 <!-- -->
 
-> [!CAUTION]
-> Hosting **only** databases in a free pack is not allowed.
+> [!CAUTION] Warning
+> You can't host **only** databases on the free plan.
 
-## Technical operation
+## How it works
 
 - Connections can be encrypted with SSL.
-- Databases are accessible from outside: their ports are open to the Internet ([login details](/en/docs/technical-specifications/login-details/)).
-  On the [Max offer](/en/docs/admin-billing/billing/private-cloud-prices/), this access can be closed.
+- Databases are accessible from the outside: their ports are open to the internet
+  ([login details](/en/docs/technical-specifications/login-details/)).
+  On the [Max plan](/en/docs/admin-billing/billing/private-cloud-prices/), you can close this access.
 
 ---
 
 - API resources: [database](https://api.alwaysdata.com/v1/database/doc/), [database user](https://api.alwaysdata.com/v1/database/user/doc/)
-- [Duplicate a database](/en/docs/web-hosting/databases/duplicate-database)
+- [Duplicate a database](/en/docs/web-hosting/databases/duplicate-database/)

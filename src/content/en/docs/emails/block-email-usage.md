@@ -1,39 +1,39 @@
 ---
-title: Blocking Email Usage
+title: Block email usage
 eleventyNavigation:
-  key: Blocking Email Usage
+  key: Block email usage
   parent: Emails
   order: 98
 ---
 
-At alwaysdata, DNS management is done in the menu **Domains > Details of [example.org]- ⚙️  > DNS Records**.
+At alwaysdata, you manage DNS in the **Domains > Details of [example.org] - ⚙️ > DNS records** menu.
 
-`MX`, `SPF`, and `DMARC` DNS records are created by default; adding these types of records will override the records
-created by the system.
+The system creates `MX`, `SPF`, and `DMARC` DNS records by default. Records of these types that you add take precedence
+over the records that the system created.
 
-## Blocking Receiving Emails
+## Block incoming emails
 
-Simply do NOT create an email address with your email provider and/or add a `MX` record with your DNS provider that
-points to a non-existent value. Senders will receive an error.
+Don't create an email address at your email provider, or add an `MX` record that points to a nonexistent value at your
+DNS provider, or both. Senders then receive an error.
 
-You can, for example, create the following record:
+For example, you can create the following record:
 
-Type|Hostname|Value|Priority
----|---|---|---
-`MX`|[leave blank or @ depending on the DNS provider]|`/dev/null`|1
+|Type|Hostname|Value|Priority|
+|---|---|---|---|
+|`MX`|[empty or @, depending on the DNS provider]|`/dev/null`|1|
 
-## Block Sendings
+## Block outgoing emails
 
-The aim here is to prevent hackers from impersonating you by sending emails with your domain in the FROM address.
+This prevents attackers from impersonating you by sending emails with your domain in the FROM field.
 
 Create the following DNS records:
 
-Type|Hostname|Value
----|---|---
-`TXT`|[leave blank or @ depending on the DNS provider]|`v=spf1 -all`
-`TXT`|`_dmarc`|`v=DMARC1; p=reject;`
+|Type|Hostname|Value|
+|---|---|---|
+|`TXT`|[empty or @, depending on the DNS provider]|`v=spf1 -all`|
+|`TXT`|`_dmarc`|`v=DMARC1; p=reject;`|
 
-This will tell recipient email servers using your domain to reject emails. Indeed:
+These records tell recipient servers to reject emails that use your domain:
 
-- The `SPF` record indicates that there are no SMTP servers authorized to send emails for your domain,
-- The `DMARC` record indicates that all emails sent from your domain should therefore be discarded.
+- the `SPF` record states that no SMTP server is allowed to send emails for your domain;
+- the `DMARC` record states that recipient servers must therefore reject all of the emails sent from your domain.

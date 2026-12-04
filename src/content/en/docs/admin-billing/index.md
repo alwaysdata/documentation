@@ -1,11 +1,11 @@
 ---
 layout: layouts/indexed.njk
-title: Administration & Billing
+title: Administration and billing
 eleventyNavigation:
-  key: Administration & Billing
+  key: Customer area
   order: 5
 ---
 
 > [!NOTE]
-> Our [ticket](https://admin.alwaysdata.com/support/) interface is our preferred way to contact or notify alwaysdata
-> users. The email address provided in the **Profile** must therefore be checked regularly.
+> Our [ticket](https://admin.alwaysdata.com/support/) interface is our preferred way to contact or alert alwaysdata
+> users about any matter. Check the email address that is set in your **Profile** regularly.

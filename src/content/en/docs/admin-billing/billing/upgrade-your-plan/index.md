@@ -1,35 +1,34 @@
 ---
-title: Change your Offer
+title: Change your offer
 eleventyNavigation:
-  key: Change your Offer
+  key: Change your offer
   parent: Billing
   order: 6
 ---
 
-To change the offer, go to **Subscriptions > Edit - ⚙️ the relevant account**:
-
+To change your offer, go to **Subscriptions > Edit - ⚙️** of the account:
 ![](images/list-accounts.png)
 
-You can change the *[pack](/en/docs/admin-billing/billing/public-cloud-prices)* and the *commitment period*. The invoice
-for the new subscription is generated the next day and you will have 30 days to pay it.
+You can change the _[plan](/en/docs/admin-billing/billing/public-cloud-prices/)_ and the _commitment period_. The
+invoice for the new subscription is issued the next day, and you then have 30 days to pay it.
 
 In the following cases, contact [support](https://admin.alwaysdata.com/support/add/):
 
-- Take a [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices) (or change its configuration / commitment
-  period),
-- Move the accounts to a Private Cloud server (and vice versa): the accounts are "black boxes" that the support team can
-  easily move from one server to another without touching its content,
-- Change the commitment period for an IP subscription.
+- to get a [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices/), or to change its configuration or
+  commitment period;
+- to move accounts to a Private Cloud, or the reverse: accounts are "black boxes" that the support team can move from
+  one server to another without changing their content;
+- to change the commitment period of an IP subscription.
 
-## Prorata refund
+## Prorated refund
 
-A prorata refund is automatically made to the *prepaid account*:
+A prorated refund is automatically made to the _prepaid account_:
 
-- when changing to a higher or lower offer,
-- when migrating accounts to a Private Cloud.
+- when you upgrade or downgrade your offer;
+- when you migrate accounts to Private Clouds.
 
-This refund can only be used to pay future invoices.
+You can use this refund to pay the next invoices.
 
 > [!NOTE]
-> No refund is made when changing for the free pack - contact [support](https://admin.alwaysdata.com/support/add/) so
-> that they can assess your situation.
+> No refund is made when you move to the free plan. Contact [support](https://admin.alwaysdata.com/support/add/) so that
+> it can review your situation.

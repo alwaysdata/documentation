@@ -1,28 +1,28 @@
 ---
-title: Catch-all Address
+title: Catch-all address
 eleventyNavigation:
-  key: Catch-all Address
-  parent: Creating a Mailbox
+  key: Catch-all
+  parent: Create an email address
   order: 3
 ---
 
-To collect every message that is sent to addresses that do not (or no longer) exist in your domain, you can create a
-[catch-all](https://en.wikipedia.org/wiki/Email_filtering#Methods) address.
+To collect all of the messages sent to addresses of your domain that don't exist or no longer exist, create a catch-all
+address.
 
-Illustration: `*@example.org`
+Format: `*@example.org`
 
-## Warning
+## Warnings
 
-- This address may collect plenty of spam. We therefore recommend enabling the anti-spam function on this address.
-- Error emails normally sent for addresses that do not exist will no longer be sent. It is up to you to warn senders who
-  may believe that the address is a valid one.
+- A catch-all address can collect a large amount of spam. Enable the antispam on this address.
+- Senders no longer receive the error emails that are normally sent for nonexistent addresses. Warn senders who might
+  think that an address is valid.
 
 ## Miscellaneous
 
-- Due to its specificities, it is not possible to set up an automatic response. This could otherwise cause waves of spam.
-    However, it is possible to use it for specific recipients via [Sieve
-    scripts](/en/docs/emails/incoming-emails/use-sieve-scripts) by adding these recipient addresses to the vacation
-    instructions:
+- You can't set up an autoresponder on a catch-all address because it can cause waves of spam. However, you can use one
+  for specific recipients with [Sieve scripts](/en/docs/emails/incoming-emails/use-sieve-scripts/). To do so, add these
+  recipient addresses to the `vacation` instructions:
 
     ```sieve
     addresses ["foo@example.org", "bar@example.org"]
+    ```

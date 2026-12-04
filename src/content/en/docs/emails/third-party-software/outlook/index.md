@@ -1,66 +1,65 @@
 ---
-title: Configuring Outlook
+title: Configure Outlook
 eleventyNavigation:
-  key: Configuring Outlook
-  parent: Third-Party Software
+  key: Configure Outlook
+  parent: Third-party software
   order: 4
 ---
 
 ## General
 
-> [!TIP]
-> For domains using our DNS servers, Outlook *autoconfiguration* is usable. You just need to provide your username
-> (email address) and password. The other settings are automatically generated.
+> [!TIP] Tip
+> For domains that use our DNS servers, you can use Outlook *autoconfiguration*. Enter your username, which is your email
+> address, and your password. Outlook generates the other settings automatically.
 
 |Server|Service|Information||
 |---|---|---|---|
 |Incoming|IMAP|Server|imap-*[account]*.alwaysdata.net|
 |||Port|993|
-|||Encryption method|Will be automatically set up|
+|||Encryption method|Chosen automatically|
 |||Authentication method|Require logon using Secure Password Authentication (SPA)|
-|||Email address|Your email address - for example *contact\@example.org*|
+|||Email address|Your email address—for example, *contact\@example.org*|
 |||Password|The password of your email address|
 ||POP3|Server|pop-*[account]*.alwaysdata.net|
 |||Port|995|
-|||Encryption method|Will be automatically set up|
+|||Encryption method|Chosen automatically|
 |||Authentication method|Require logon using Secure Password Authentication (SPA)|
-|||Email address|Your email address - for example *contact\@example.org*|
+|||Email address|Your email address—for example, *contact\@example.org*|
 |||Password|The password of your email address|
 |Outgoing|SMTP|Server|smtp-*[account]*.alwaysdata.net|
 |||Port|465|
-|||Encryption method|Will be automatically set up|
+|||Encryption method|Chosen automatically|
 |||Authentication method|Require logon using Secure Password Authentication (SPA)|
-|||Email address|Your email address - for example *contact\@example.org*|
+|||Email address|Your email address—for example, *contact\@example.org*|
 |||Password|The password of your email address|
 
-*`[account]`* must be replaced by the name of your account and *`contact@example.org`* by your email address. They are
+Replace *`[account]`* with the name of your account and *`contact@example.org`* with your email address. They're
 defined in the **Emails > Addresses** menu of our administration interface.
 
 ## Screenshots
 
-In our example we consider the following information (to be replaced by your personal login information):
+Our example uses the following information. Replace it with your own login information:
 
 - Account name: `test`
-- Mailbox: `test@alwaysdata.net`
+- Email address: `test@alwaysdata.net`
 
 ### Computer
 
-Go to **Files > Information > Add an account**.
+Go to **File > Info > Add Account**.
 
-![Outlook: email interface](images/outlook_desktop_interface2.png)
-
-![Outlook: Files menu](images/outlook_desktop_interface1.png)
+![Outlook: mail interface](images/outlook_desktop_interface2.png)
+![Outlook: File menu](images/outlook_desktop_interface1.png)
 
 ![Outlook: add an account](images/outlook_desktop.png)
 
-- Configure the account by hand.
+- Configure the account manually.
 - Choose POP or IMAP.
-- Check the **Demand Secure Password Authentication (SPA) on connection** box.
+- Select the **Require logon using Secure Password Authentication (SPA)** checkboxes.
 
 ### Mobile
 
-Go to **Go ahead > Ignore** if the **> Advanced IMAP** or **POP3** account types are offered.
+Go to **Get started**. If Outlook suggests account types, click **Skip**. Then click **Advanced > IMAP** or **POP3**.
 
 ![Outlook on mobile](images/outlook_mobile.png)
 
-Click on **Advanced settings** to specify the *host names*.
+To enter the *hostnames*, click **Advanced settings**.

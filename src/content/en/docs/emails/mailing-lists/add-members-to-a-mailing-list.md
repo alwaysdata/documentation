@@ -1,27 +1,28 @@
 ---
-title: Add Members to a Mailing List
+title: Add members to a mailing list
 eleventyNavigation:
-  key: Add Members to a Mailing List
-  parent: Mailing Lists
+  key: Add members to a mailing list
+  parent: Mailing lists
   order: 2
 ---
 
-To add members to a mailing list, you must use the [Postorius management interface](https://mailman.alwaysdata.com/).
-Connect using an administration email address that you will have defined at the [creation of your mailing
-list](/en/docs/emails/mailing-lists/create-a-mailing-list).
+To add members to a mailing list, log in to the [Postorius management interface](https://mailman.alwaysdata.com/). Use
+an administration email address that you defined when you [created your mailing
+list](/en/docs/emails/mailing-lists/create-a-mailing-list/).
 
-Once identified, go to the management section of the concerned mailing list by clicking on its name.
+After you log in, click the name of the mailing list to open its management section.
 
-## Adding members manually
+## Add members manually
 
-To manually add members to the list, go to the **Mass Operations → Mass subscribe** section.
+To add members to the list manually, go to the **Mass operations → Mass subscribe** section.
 
-Add email addresses in the input box, one email address per line. Accepted formats are listed below the section.
+Enter the email addresses in the text box, one email address per line. The accepted formats are listed below the
+section.
 
-By default, email addresses:
+By default, email addresses are:
 
-- *pre-confirmed* : users will be automatically registered without confirmation from them.
-- *pre-approved*: moderators will not have to revalidate the subscription.
+- *pre-confirmed*: users are subscribed automatically without confirming.
+- *pre-approved*: moderators don't need to approve the subscription.
 
-Addresses are not *pre-verified* by default (they must prove that their address is correct by sending a message), you
-can disable this step by checking the associated box.
+By default, addresses aren't *pre-verified*: members must prove that their address is correct by replying to a message.
+To skip this step, select the related checkbox.

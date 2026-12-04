@@ -2,38 +2,39 @@
 title: Network
 eleventyNavigation:
   key: Network
-  parent: Technical Specifications
+  parent: Technical specifications
   order: 6
 ---
 
 ## Firewall
 
-Users who own [Private Clouds](/en/docs/admin-billing/billing/private-cloud-prices) can [configure their
-firewall](/en/docs/technical-specifications/configure-firewall) directly from their administration interface, via the
-server's **Firewall** menu.
+[Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices/) owners can [configure their
+firewall](/en/docs/technical-specifications/configure-firewall) in their administration interface, in the server's
+**Firewall** menu.
 
-### Incoming firewall
+### Inbound firewall
 
-Users cannot listen to any port, only the necessary ones are open.
+Users can't listen on any port: only the required ports are open.
 
-### Outgoing firewall
+### Outbound firewall
 
-All of the ports are open without any filtering; you can therefore define your own uses without our help. Every
-connection is logged and will be temporarily blocked in case of misuse.
+All ports are open without filtering, so you can set up your own uses without our help. We log every connection and
+temporarily block it in case of abuse.
 
 ## Intrusion prevention
 
-alwaysdata uses [Fail2ban](http://www.fail2ban.org/) as the intrusion system on all of its servers. This system analyzes
-the connection logs for the various services and will block the IP addresses for a 10-minute period after about fifty
-failed connection attempts within 10 minutes.
+alwaysdata uses [Fail2ban](http://www.fail2ban.org/) as an intrusion prevention system on all of its servers. Fail2ban
+analyzes the connection logs of the services. After about 50 failed connection attempts within 10 minutes, it blocks
+the IP address for 10 minutes.
 
-You can also implement an [application firewall](/en/docs/web-hosting/sites/customizing/waf) directly in your account to
-protect your websites from malicious attacks.
+To protect your sites from malicious attacks, you can also set up a [web application
+firewall](/en/docs/web-hosting/sites/customizing/waf/) in your account.
 
 ## DDoS
 
-A [DDoS](https://en.wikipedia.org/wiki/Denial-of-service_attack) attack aims to render a server, service or
-infrastructure unavailable. It may take different forms: bandwidth saturation, exhausting machine system resources, etc.
+A [DDoS](https://en.wikipedia.org/wiki/Denial-of-service_attack) attack aims to make a server, a service, or an
+infrastructure unavailable. It can take different forms—for example, bandwidth saturation or exhaustion of the
+machine's system resources.
 
-All of the alwaysdata servers are configured with [OSI model](https://en.wikipedia.org/wiki/OSI_model) level 3/4
-anti-DDoS protection. It is up to you to manage the application side.
+All alwaysdata servers have layer 3 and layer 4 anti-DDoS protection, according to the [OSI
+model](https://en.wikipedia.org/wiki/OSI_model). You manage the application layer.

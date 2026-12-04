@@ -1,22 +1,22 @@
 ---
-title: Creating a WebDAV User
+title: Create a WebDAV user
 eleventyNavigation:
-  key: Creating a WebDAV User
+  key: Create a WebDAV user
   parent: WebDAV
   order: 1
 ---
 
-To connect to your account using *WebDAV*, you need to have a user. By default, a user with your `[account]` name was
-created with the account. You can create as many WebDAV users as you wish and you can administer them from your
-administration interface, from the **Remote access > WebDAV** tab.
+To connect to your account with _WebDAV_, you need a user. By default, a user with the name of your `[account]` is
+created with the account. You can create as many WebDAV users as you want, and manage them in the **Remote access >
+WebDAV** tab of the administration interface.
 
 ![](images/admin-panel_list-webdav-users.png)
 
-- Name: WebDAV user name prefixed with your account name  (`[account]`),
-- Password: the password assigned to the user,
-- Root directory: the directory where the user finds their connection.
+- Name: name of the WebDAV user, prefixed with the name of your account
+- Password: password of the user
+- Root directory: directory where the user lands after they log in
 
 ![](images/admin-panel_add-webdav-user.png)
 
 > [!NOTE]
-> WebDAV proposes isolation: the user cannot move around freely in their root directory's parent directories.
+> WebDAV provides isolation: the user can't browse the parent directories of their root directory.

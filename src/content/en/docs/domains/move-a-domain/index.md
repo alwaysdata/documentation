@@ -1,28 +1,28 @@
 ---
-title: Transferring Internally a Domain
+title: Move a domain
 eleventyNavigation:
-  key: Transferring Internally a Domain
+  key: Move a domain
   parent: Domains
   order: 6
 ---
 
-This article explains how to transfer a domain *and* its email addresses to **another alwaysdata account**.
+This article explains how to transfer a domain _and_ its email addresses to **another alwaysdata account**.
 
-1. From the **Domains** menu in the initial account,
+1. Go to the **Domains** menu of the original account.
 
-2. Choose the **Transfer to another account** action,
-    ![](images/admin-panel_domain-move-1.png)
-
-3. And follow the steps.
-    ![](images/admin-panel_domain-move-2.png)
+2. Choose the **Transfer to another account** action.
+![](images/admin-panel_domain-move-1.png)
+3. Follow the steps.
+![](images/admin-panel_domain-move-2.png)
 
 > [!NOTE]
-> Only the *account owner* can initiate a transfer.
+> Only the _account owner_ can start the transfer.
 
-The destination profile needs only to accept it from the **Transfers** section and wait until the mailboxes copy to
-their account. As this action depends on the size of the mailboxes, this may take time.
+The recipient profile then accepts the transfer in the **Transfers** section, and waits for the mailboxes to be copied
+to their account. This action depends on the size of the mailboxes, so it can take some time.
 
 ![](images/transfers_menu.png)
 
-> [!TIP]
-> To move a domain to an account belonging to the *same profile* with which you are connected, simply enter your email address.
+> [!TIP] Tip
+> To move a domain to an account that belongs to the _same profile_ that you're logged in with, enter your email
+> address.

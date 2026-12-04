@@ -1,29 +1,29 @@
 ---
-title: Using SSH Keys
+title: Use SSH keys
 eleventyNavigation:
-  key: Using SSH Keys
+  key: Use SSH keys
   parent: SSH
   order: 2
 ---
 
-Connecting in SSH mode with its public key (with or rather than use the connection via password) offers some advantages:
-enhanced security, the ability to define a "blank" password, etc. Here are the steps to follow to configure your SSH
-account with a public key.
+An SSH connection with your public key, with or without password login, has some advantages: stronger security, the
+option of an "empty" password, and others. To set up your SSH account with a public key, follow these steps.
 
 > [!NOTE]
-> DSA keys are [not accepted](https://www.openssh.com/legacy.html).
+> DSA keys [aren't accepted](https://www.openssh.com/legacy.html).
 
-## Generate the private key
+## Generate your private key
 
-### In Windows
+### On Windows
 
-The actions are performed using *PuTTY*, an SSH client [available free of charge](https://www.chiark.greenend.org.uk/~sgtatham/putty/download.html).
+Use *PuTTY*, an SSH client that is
+[available for free](https://www.chiark.greenend.org.uk/~sgtatham/putty/download.html).
 
-- Start **PuTTYGen** (supplied by PuTTy),
-- Generate a pair of **SSH-2 ED25519** keys,
-- Save the private key on your station.
+- Start **PuTTYgen**, which PuTTY provides.
+- Generate an **SSH-2 ED25519** key pair.
+- Save the private key on your computer.
 
-### In Unix / OS X
+### On Unix or OS X
 
 ```sh
 mkdir -p $HOME/.ssh
@@ -31,19 +31,20 @@ chmod 0700 $HOME/.ssh
 ssh-keygen -t ed25519 -f $HOME/.ssh/id_ed25519
 ```
 
-> [!TIP]
-> To never have to enter your password when connecting in SSH mode, specify a blank "passphrase".
+> [!TIP] Tip
+> To never enter your password when you connect with SSH, enter an empty passphrase.
 
-## Declare the SSH key on the server
+## Add the SSH key to the server
 
-Navigate to the **Remote Access > SSH/SFTP > SSH Keys - 🔑** menu of the desired **SSH user**.
+Go to the **Remote access > SSH/SFTP > SSH keys - 🔑** menu of the **SSH user** that you want.
 
 ![](images/ssh-users-list.png)
 
-Then click on **Add a SSH Key**.
+Then, click **Add an SSH key**.
 
 ![](images/add-ssh-key.png)
 
-> [!TIP]
-> Users of the [Private Cloud](/en/docs/admin-billing/billing/choose-its-paas) can declare [global keys to the
-> server](/en/docs/web-hosting/remote-access/ssh/install-globally-ssh-keys), which can be used by all accounts.
+> [!TIP] Tip
+> [Private Cloud](/en/docs/admin-billing/billing/choose-its-paas/) users can add
+> [global keys to the server](/en/docs/web-hosting/remote-access/ssh/install-globally-ssh-keys/), which all accounts can
+> use.

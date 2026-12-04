@@ -1,15 +1,15 @@
 ---
-title: API Resources
+title: API resources
 eleventyNavigation:
-  key: API Resources
+  key: API resources
   parent: API
   order: 3
 ---
 
 |Name|Description|Documentation|
-|---|---|---|
-|account|Host accounts|<https://api.alwaysdata.com/v1/account/doc/>|
-|customer|Client profile|<https://api.alwaysdata.com/v1/customer/doc/>|
+|---|---|----|
+|account|Hosting accounts|<https://api.alwaysdata.com/v1/account/doc/>|
+|customer|Customer profile|<https://api.alwaysdata.com/v1/customer/doc/>|
 |database|Databases|<https://api.alwaysdata.com/v1/database/doc/>|
 |database user|Database users|<https://api.alwaysdata.com/v1/database/user/doc/>|
 |datacenter|Datacenters|<https://api.alwaysdata.com/v1/datacenter/doc/>|
@@ -28,7 +28,7 @@ eleventyNavigation:
 |ip address|IP addresses|<https://api.alwaysdata.com/v1/ip/doc/>|
 |job|Scheduled tasks|<https://api.alwaysdata.com/v1/job/doc/>|
 |mailbox|Mailboxes|<https://api.alwaysdata.com/v1/mailbox/doc/>|
-|mailbox rule|Filtering rules for mailboxes|<https://api.alwaysdata.com/v1/mailbox/rule/doc/>|
+|mailbox rule|Mailbox filtering rules|<https://api.alwaysdata.com/v1/mailbox/rule/doc/>|
 |object transfer|Transfer|<https://api.alwaysdata.com/v1/object_transfer/doc/>|
 |product|Products|<https://api.alwaysdata.com/v1/product/doc/>|
 |server|Servers|<https://api.alwaysdata.com/v1/server/doc/>|
@@ -37,6 +37,6 @@ eleventyNavigation:
 |ssh user|SSH users|<https://api.alwaysdata.com/v1/ssh/doc/>|
 |ssl certificate|SSL certificates|<https://api.alwaysdata.com/v1/ssl/doc/>|
 |subdomain|Subdomains|<https://api.alwaysdata.com/v1/subdomain/doc/>|
-|subscription|Subscriptions taken out|<https://api.alwaysdata.com/v1/subscription/doc/>|
+|subscription|Subscriptions|<https://api.alwaysdata.com/v1/subscription/doc/>|
 |token|Access tokens|<https://api.alwaysdata.com/v1/token/doc/>|
 |webdav user|WebDAV users|<https://api.alwaysdata.com/v1/webdav/doc/>|

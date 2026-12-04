@@ -1,59 +1,58 @@
 ---
-title: Payment Methods
+title: Payment methods
 eleventyNavigation:
-  key: Payment Methods
+  key: Payment methods
   parent: Billing
   order: 5
 ---
 
-There are various ways to pay your alwaysdata invoices.
+You can pay your alwaysdata invoices in two ways.
 
 ## Prepaid account
 
-Every invoice issued debits your prepaid alwaysdata account for the amount owed. You need to credit this prepaid account
-to cover your debits.
+For each invoice, the amount due is debited from your alwaysdata prepaid account. You must credit this prepaid account
+so that it covers your debits.
 
-We offer the following options:
+We offer the following methods:
 
-- Credit card,
-- PayPal,
-- Bank transfer: our bank account details are provided on our invoices. Please include your *customer number* in the
-  transfer description.
+- credit card;
+- PayPal;
+- bank transfer: our bank account is on our invoices. Enter your _customer number_ in the comments of the transfer.
 
 > [!NOTE]
-> Credits to your account by *bank transfer* will appear in your interface as soon as they have been processed by our
-> team. This may take a few days.
+> Top-ups by _bank transfer_ appear in your alwaysdata administration interface after our team processes them. This
+> can take several days.
 
-<!-- -->
+You can pay by _administrative mandate_. We process these payments as bank transfers.
 
-> [!CAUTION]
-> We do not accept *check* payments. Any check received will be systematically destroyed.
+> [!CAUTION] Warning
+> We don't accept payments by _check_. We destroy any check that we receive.
 
 ### Accepted credit cards
 
-The credit cards accepted by our payment service provider are: Visa and MasterCard.
+Our payment provider accepts the following cards: CB, Visa, and Mastercard.
 
 ## Direct debit
 
-Enter your charge information - bank account or card number - in your administration access, in the **Billing > Payment
-methods** menu.
+Enter your bank details—account or card—in the **Billing > Payment methods** menu of the administration interface.
 
-This means of payment will be automatically debited the amount due. You no longer need to worry about paying for your
+The amount due is then debited automatically from this payment method. You no longer need to remember to pay for your
 alwaysdata hosting.
 
-When you activate direct debit on your bank account, please provide your bank with a [direct debit authorization form](http://static.alwaysdata.com/docs/Prelevement.png).
+When you enable direct debit from your bank account, give your bank a
+[direct debit authorization](http://static.alwaysdata.com/docs/Prelevement.png).
 
 ## Chorus Pro
 
-Hosting invoices can be made available on the French [Chorus Pro](https://portail.chorus-pro.gouv.fr/) portal.
+Hosting invoices can be made available on the [Chorus Pro](https://portail.chorus-pro.gouv.fr/) portal.
 
-To do this, enter your SIRET number and service code (if your administration uses such a code) in the **Billing >
-Payment Methods > Settings** menu.
+To use it, enter your SIRET and the service code, if your administration uses one, in the **Billing > Payment methods >
+Settings** menu.
 
 ![](images/chorus.png)
 
-Invoices will then be automatically sent to the Chorus Pro portal upon issuance.
+Invoices are then sent automatically to the Chorus Pro portal when they're issued.
 
-Further information may be requested at the invoice level (such as a commitment number).
+If your administration requires a commitment number, then you enter it later, on the invoice.
 
 ![](images/chorus2.png)

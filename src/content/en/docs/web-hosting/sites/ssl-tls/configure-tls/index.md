@@ -1,28 +1,28 @@
 ---
-title: Change TLS Configuration
+title: Configure TLS
 eleventyNavigation:
-  key: Change TLS Configuration
+  key: Configure TLS
   parent: SSL/TLS
   order: 7
 ---
 
-[TLS](https://en.wikipedia.org/wiki/Transport_Layer_Security) is a cryptographic protocol to secure Internet communications.
+[TLS](https://en.wikipedia.org/wiki/Transport_Layer_Security) is a cryptographic protocol that secures communications
+over the internet.
 
-Three presets for HTTP connections are available:
+Three profiles are available for HTTP connections:
 
-- _Modern_: only TLS 1.3. Compatible with latest browsers.
-- _Intermediate_: TLS versions higher than 1.2 are activated. Compatible with most web browsers.
-- _Old_: all TLS versions are activated. Compatible with olders web browsers.
+- _Modern_: TLS 1.3 only. Compatible with the most recent browsers.
+- _Intermediate_: TLS versions 1.2 and later are enabled, which makes it compatible with most browsers.
+- _Old_: all TLS versions are enabled, which makes it compatible with the oldest browsers.
 
 > [!NOTE]
-> The _Intermediate_ profile is activated by default on alwaysdata's servers.
+> The _Intermediate_ profile is enabled by default on alwaysdata servers.
 
-To change the TLS profile at the account level you need to edit the profile in the **Web > Configuration > SSL** menu:
+To change the TLS profile at the account level, change the profile in the **Web > Configuration > SSL** tab:
 ![](images/account-tls-configuration.png)
 
 ## Private Cloud
 
-Owners of [Private Clouds](/en/docs/admin-billing/billing/private-cloud-prices) can set the HTTP TLS profile at the
-_server_ level in the **SSL > Configuration** menu:
-
+[Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices/) owners can configure the HTTP TLS profile at the
+_server_ level in the **SSL > Configuration** tab:
 ![](images/server-tls-configuration.png)

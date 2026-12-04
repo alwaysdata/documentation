@@ -1,37 +1,37 @@
 ---
-title: Using API
+title: Use the API
 eleventyNavigation:
-  key: Using API
+  key: Use the API
   parent: API
   order: 1
 ---
 
-## Identification
+## Authentication
 
 ```sh
 curl --basic --user APIKEY: https://api.alwaysdata.com/v1/account/
 ```
 
-Your tokens are available in the **[Profile](/en/docs/admin-billing/profile/tokens)** section.
+Your tokens are available in the **[Profile](/en/docs/admin-billing/profile/tokens/)** menu.
 
-> [!CAUTION]
-> To use your tokens, don't forget the colon (`:`) after the key, meaning that the password is not needed.
+> [!CAUTION] Warning
+> When you use your tokens, add a colon (`:`) after the key. The colon indicates that no password is required.
 
 <!-- -->
 
-> [!TIP]
-> A rate limit is applied on API requests. See [Rate-limit](#rate-limit) for more details.
+> [!TIP] Tip
+> The number of API requests is limited. For more information, see [Rate limit](#rate-limit).
 
-### Linked resources
+### Related resources
 
-If you access resources linked to a user or a specific account, then you will need to specify this with your
-authentication while using one of the following parameters:
+To access resources related to a specific user or account, specify that user or account when you authenticate. Use one
+of the following parameters:
 
-- **account**: this is the account you wish to access. If for example you have a number of accounts but you wish to
-  access a resource in a specific account.
-- **customer**: if you have certain permissions on another user, then you need to specify their email address.
+* **account**: the account that you want to access. For example, use it if you have several accounts and want to access
+  a resource of one of them.
+* **customer**: if you have permissions on another user, then specify the email address of that user.
 
-For example, accessing the FTP users in this way:
+For example, access the FTP users as follows:
 
 ```sh
 curl --basic --user "APIKEY account=[account]:" https://api.alwaysdata.com/v1/ftp/
@@ -39,19 +39,19 @@ curl --basic --user "APIKEY account=[account]:" https://api.alwaysdata.com/v1/ft
 
 ## Format
 
-The following formats are handled:
+The supported formats are as follows:
 
-- [JSON](https://www.json.org/) (by default)
-- [XML](https://en.wikipedia.org/wiki/XML)
-- [HTML](https://en.wikipedia.org/wiki/HTML) (for the answer only)
+* [JSON](https://www.json.org/) (default)
+* [XML](https://en.wikipedia.org/wiki/XML)
+* [HTML](https://en.wikipedia.org/wiki/HTML) (response only)
 
-It may be specified in the URL:
+You can specify the format in the URI:
 
 ```sh
 curl --basic --user APIKEY: https://api.alwaysdata.com/v1/account/?_format=xml
 ```
 
-Or via the HTTP header:
+Or with the HTTP header:
 
 ```sh
 curl --basic --user APIKEY: --header 'Accept: application/xml' https://api.alwaysdata.com/v1/account/
@@ -59,14 +59,14 @@ curl --basic --user APIKEY: --header 'Accept: application/xml' https://api.alway
 
 ## HTTP headers
 
-|HTTP header|Description|Default value|
-|---|---|---|
-|alwaysdata-synchronous|Request execution in synchronous mode|no|
+| HTTP header | Description | Default value |
+| --- | --- | --- |
+| alwaysdata-synchronous | Runs requests in synchronous mode | no |
 
-## Rate-limit
+## Rate limit
 
-A limit of actions per minute (i.e. rate limit) is set:
+The number of actions per minute is limited as follows:
 
-- 10 *rpm*
-- 50 *rpm* for authenticated users
-- 250 *rpm* for *safe* methods like `GET`
+* 10 requests per minute
+* 50 requests per minute for authenticated users
+* 250 requests per minute for *safe* methods such as `GET`

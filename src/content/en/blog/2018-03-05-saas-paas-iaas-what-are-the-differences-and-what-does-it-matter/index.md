@@ -1,199 +1,205 @@
 ---
-title: "SaaS, PaaS, IaaS: what are the differences and what does it matter?"
-description: "Presentation of different web hosting solutions"
+title: "SaaS, PaaS, IaaS: what are the differences, and how do you choose?"
+description: "An overview of different web hosting solutions"
 date: 2018-03-05
 authors: ["Matthias Dugué"]
 ---
 
-
-We often get legitimate questions from people who don't know the *alwaysdata* solution in-depth. Among those, a
-recurrent one is about our pricing, which is often due to users not understanding our offerings. We're aware that this
-happens because what we do isn't typical for hosts. So[^1], let's take a look at what we're doing here.
+People often ask us questions that are legitimate for anyone who doesn't know *alwaysdata*. One of the most frequent
+ones is about price, which some find too high compared to offers that they see as competitors. This misunderstanding
+comes from fundamental differences between these offers. So that you stop comparing apples and oranges, and because we
+understand that it isn't obvious[^1], let's explain what we do at *alwaysdata*.
 
 ![](https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZG81bXNhcG5raXpoNnhxaTMxNW8xemlldnFscGtuMmh2NGtoMTBtdCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/cnFGWIkR5WTFXh4utQ/giphy.gif)
 
-## What's the Cloud (computing)?
+## What is the *Cloud*?
 
-In data centers, you will find servers[^2], network systems, and cables (a lot!) to plug them together. They may also
-have storage systems like [SANs](https://en.wikipedia.org/wiki/Storage_area_network) (Storage Area Network) devices and
-other various kinds of devices. Data centers are not just identical machines *ad infinitum*.
+In *data centers*, you find servers[^2], network equipment (routers, *switches*), cables (many, many cables) to connect
+them, and probably remote storage systems—for example, a
+[SAN](https://en.wikipedia.org/wiki/Storage_area_network) (Storage Area Network).
 
-When you access a remote service like a website, an API, your e-mail, or any other network-based solution, you reach one
-of those servers. Requests go through routers, switches, and cables[^3]. The server handles your request, processes the
-data, maybe by pulling it from a remote storage system or a distant database, and returns its response.
+If you need to make your applications available online[^3], you must push your code to these servers. Your users can
+then access your application remotely.
 
-In order to host that kind of solution[^4], you have to push your code to one of those servers. Your app will then be
-available online to your users.
-
-To run your app codebase, you will need a complex stack of tools installed on the server. Reality means that someone
-needs to manage those tools. And that's the point about what we're doing at *alwaysdata*: we not only rent you a
-machine, we also manage it for you.
+To run your code, you need an infrastructure of complex tools, which must be available on your hosting. The reality is
+that someone has to take care of these tools. And this is exactly what we do at *alwaysdata*: we don't only rent you a
+machine or a space, we manage it for you.
 
 ## Behind the fog
 
-As we said, in-the-cloud servers are computers. Let's have a look at what we need to run them:
+As we said, servers-in-the-cloud are only computers. Let's see what we need to make them work.
 
-*TL;DR*: This part is dense (like British fog). If you don't want to know every detail, I suggest you go to the [next
-part](#infrastructure-platform-software-as-a-service-whats-the-difference). To be short: *Cloud* is infrastructure where
-data centers host servers, which embed all the stacks you need to power your own application.
+*In short*: this section is quite dense. If you don't want to go into the details, I suggest that you skip to
+[the next section](#infrastructure-platform-software-as-a-service-what-are-the-differences). To sum up: the *Cloud* is
+server infrastructure in *data centers*, connected to the internet, on which a software layer must be installed to run
+your own application.
 
-### A data center
+### A *data center*
 
-Maybe it's obvious, maybe it's not, but we need a place to install, power-plug, and run our servers. The data center
-physically hosts the machines, and supplies everything they need to run (electricity, controlled temperature, secured
-access, etc.).
+It might be obvious or not, but you need a place to install, plug in, and run the servers. The *data center* physically
+hosts the machines, and provides everything that they need to run (power, controlled temperature, secure access, and
+more).
 
-### Networks
+### A network
 
-We need to connect the servers to the rest of the world, so a network infrastructure is mandatory. It includes routers
-(to connect to network providers), switches (to distribute the network to the machines), firewalls and anti-DDOS
-protections, sensors, etc.
+You must connect the servers to the rest of the world, so a network infrastructure is essential. This means routers (to
+connect to internet service providers), *switches* (to distribute the network to the machines), *firewalls*, DDoS
+protection systems, probes, and more.
 
 ### Servers
 
-Basically, yeah, we need several machines in order to rent the machines. So physical servers are available, which
-provide CPU, memory, storage, possibly GPU computing, etc. They can be built by different manufacturers, with different
-technical features (CPU models or architecture, RAM size, etc.). These machines are the raw computing power of the
-infrastructure.
+Yes, it's obvious, but you need machines to rent them out. The servers are installed and configured to provide CPUs,
+memory, storage space, maybe GPUs for intensive computing, and more. Different manufacturers can build them, with
+different technical specifications (CPU models and architectures, amount of RAM, and more).
 
-### Isolation (Virtualization / Containerization[^5])
+They are the raw power of the infrastructure.
 
-This is low-level software executed in the kernel space or similar that runs virtual machines or containers[^6] and
-distributes hardware resources (memory, CPU time or power, disk space, networks, etc.). It virtually isolates accounts
-on the server to give the users trusted access to an almost-whole system, even if it's not a physical one.
+### An isolation layer (virtualization or containerization[^4])
 
-### The Operating System (OS)
+These are kernel-level solutions, or equivalent, that run virtual machines or containers on the physical machines[^5].
+They give them access to the hardware resources (memory, CPU time or power, disk space, network, and more). These
+technologies virtually isolate the accounts on the server. They give users more or less complete access to the system,
+even though it isn't the physical machine.
 
-This is the core software of your machine. It can be GNU/Linux, BSD, Unix, Windows, or some other server-oriented
-solution. It acts as a link between the hardware (even if virtualized) and the rest of your software stack to give
-access to the memory, CPU, network, etc. Basically, without it, nothing runs.
+### An operating system
 
-### The Infrastructure software
+It's the core of your machine. It can be GNU/Linux, a BSD, a Unix, Windows, or any server-oriented distribution. It's
+the bridge between the hardware—even virtualized in an isolation layer—and the rest of the software layer, to which it
+gives access to memory, CPU, network, and more. Without an OS, nothing can run.
 
-*Here's the point*.
+### The software infrastructure
 
-You need to run your codebase on your server, and this codebase is dependent on *a lot* of tools and libraries. It
-involves databases, servers (like an *HTTP* server), interpreters (like *Python*, *PHP*, *Node.js*, etc.), maybe
-brokers, caching solutions, indexers, and so on. You will also need a way to get remote access, through *SSH* or *FTP*.
-Maybe you'll need a versioning system too (probably *Git* or *Mercurial*). You will definitely need an e-mail stack, not
-only for your own e-mail boxes, but also to allow your app and system to send messages when needed (e.g. in case of
-errors). And you will have to secure it all with firewalls and ban systems to prevent attacks.
+*Here we are*.
 
-It's a huge and complex system that needs to be maintained, updated, and monitored. It often comes with a dedicated
-interface to allow you to manage its features and configuration options.
+You need to run your code on your server, and this code depends heavily on *many* tools and libraries. These are
+databases, servers (like an *HTTP* server), interpreters (like *Python*, *PHP*, *Node.js*, and others), maybe
+*brokers*, cache solutions, indexers, and more. You also need remote access, through *SSH* or *FTP*, and maybe a
+*versioning* system (probably *Git* or *Mercurial*) to manage deployment. You also need mail servers—not to host your
+mailboxes, even though that's possible, but at least so that your application or your system can send alerts when a
+problem occurs. You must secure the machine, and set up *firewalls* and banning systems to prevent attacks.
 
-### Your hosted application
+It's a large and complex technical stack that must be installed, configured, maintained, updated, and monitored. It
+often comes with an administration interface for its configuration.
 
-Congrats 🎉!
+### Your application
 
-You've finally got a server up and running, so you can now deploy your app/website/solution in a production context, to
-serve it to your users.
+Congratulations 🎉!
+
+You finally have a working server. You can deploy your application, website, or solution to production, and provide
+this service to your users.
 
 ![](https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExdHFkbXZhcXp1MGNvYmswOXNpYjMyMTAzNm5hb2h1MzNoNXAwengyeCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l4pT0NtPSMV3pw6Lm/giphy.gif)
 
-That's the basics of what you can find in the Cloud. Whatever service you run online, whatever provider you choose, the
-stack will have to be like this. This means that for any service you want to run, you have to worry about this whole
-stack, or you have to find some partner to worry about a part of it for you.
+This is what's inside the cloud. Whatever service you want to run online, and whatever your hosting provider, the
+technical stack stays close to this one, because these are the essential building blocks of a remote infrastructure.
+This means that for any service that you want to run, you must take care of this stack, or find a partner who can take
+care of it for you.
 
-## Infrastructure, Platform, Software (as-a-service), what's the difference?
+## Infrastructure, platform, software as a service: what are the differences?
 
-As seen above, the technical stack needed to run your service is huge. Hard to build from scratch, hard to maintain. So
-the market organized itself around the required strengths to deliver those services. We're in the age of *as-a-service*
-solutions. We can find three kinds of offers which target different audiences of customers: *IaaS*, *PaaS*, and *SaaS*.
-Fortunately, they can be visualized like this:
+As we just saw, the technical stack that your service needs is large, hard to build from scratch, and complex to
+maintain. In recent years, the market has organized itself around different skills to provide these services. It's the
+age of *as-a-service* offers. You can identify three kinds of offers that target different customers: *IaaS*, *PaaS*,
+and *SaaS*. Fortunately, you can represent them as follows:
 
-![IaaS vs PaaS vs SaaS schema](images/iaas-paas-saas.png)
+![IaaS vs PaaS vs SaaS diagram](images/iaas-paas-saas.png)
 
-Offers labeled *as-a-service* have existed for a while. This label is only a gift box[^7] that packages the old
-well-known workers: sysadmins, network architects, security experts, DevOps, etc. All of these people work in the
-basement to ensure you've got the desired quality to power your apps.
+*As-a-service* offers are mostly marketing gift wrapping[^6] around jobs that have existed for a long time: sysadmins,
+network architects, security experts, DevOps, and more. All of these people who run the machines in the basement to
+guarantee the quality that you expect from your online services.
 
 ### IaaS
 
-*Infrastructure-as-a-service* is a service that offers the basic physical stack. The fee you pay provides access to a
-machine, which can be physical or virtualized. Your provider takes care of the data center (its own, or a subcontracted
-one), the network access, the physical servers, network systems, storage units, and maybe the virtualization layer in
-case of VPS.
+*Infrastructure-as-a-service* is a solution that gives minimal access to the structure. Your rental gives you access to
+a remote machine, which can be physical or virtual. Your provider manages the *data center* (its own or that of its
+subcontractor), network access, physical machines, routers, *switches*, storage, and the virtualization layer for VPSes.
 
-- **what you have to do**: You have to manage the OS (often provided in a bare version by your server renter), its
-  security, the technical stack, libs, tools, etc. Then you will be able to deploy your app, configure it for production
-  use, and run it.
-- **what you need to keep in mind**: managing a whole stack is hard. You'll have to maintain everything on your machines
-  by yourself. It means paying (with money or with time) for sysadmin and network tasks, security, backups, recovery in
-  case of emergency, and migration. It's a critical point and you are on your own.
+- **what remains your responsibility**: you are responsible for the OS (which your hosting provider often supplies in a
+  minimal version), its security, the technical stack, libraries, tools, and more. You can then deploy your
+  application, configure it for production, and run it.
+- **what you must plan for**: managing a server on your own is a heavy task. You must manage the whole system of your
+  machines yourself. This also means 24/7 on-call duty, the salary costs—or time costs—of system and network
+  administration, and the responsibility for security, backups, recovery when something goes wrong, and more. These
+  skills are expensive. You must also manage the performance of the machines and the migration costs. It's a critical
+  point of operation for which you alone are responsible.
 
-*Note*: It's possible that one *IaaS* provider can rely on another *IaaS* offer. This means one provider can rent a VPS
-hosted on physical servers owned by another *IaaS* provider. Depending on your needs and constraints, remember to check
-how your provider works.
+Note: an *IaaS* provider can itself rely on another *IaaS* infrastructure—for example, by renting out VPSes on physical
+infrastructure that it rents from another provider. Depending on your legal or technical constraints, make sure that
+you check how your provider works.
 
 ![](https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExb2E5anZuYjdxYXBrMGFnZ2V0OG5lcTlkNmowcjRnd3Jza3A4NmRkayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/11wjBYmS9Q9jTa/giphy.gif)
 
 ### PaaS
 
-*Platform-as-a-service* gives you the infrastructure as seen above, plus it maintains the whole system stack: OS,
-interpreters, libs, databases, security, etc. It often provides a way to manage your environment without a mess, such as
-a CLI, config files in your project, a dedicated versioned repository, or a web panel for GUI use.
+*Platform-as-a-service* provides the infrastructure like *IaaS*, but also maintains the whole system stack: OS,
+interpreters, libraries, databases, security, and more. It often provides a way to manage and configure the solution.
+This can be a command-line tool, configuration files in your project, a specific versioned repository, or a web
+interface for point-and-click access.
 
-- **what you have to do**: You just have to deploy and configure your app to run it.
-- **what you need to keep in mind**: Your provider will handle all costs of sysadmin, network, security, backups, etc.
-  It remains in your domain to deploy your app; your provider probably won't help you with that. Also, you're
-  responsible for the security of your app itself. To keep it simple: you pay the DevOps costs.
+- **what remains your responsibility**: all that you have left to do is to configure your application for production
+  and deploy it.
+- **what you must plan for**: your provider takes on all of the management and administration costs of the
+  infrastructure, system, network, and security. However, deploying your application is up to you, and your provider
+  can't necessarily help you. Likewise, although system-level security is the responsibility of your provider, the
+  security of your application remains yours. To put it simply: DevOps costs are on you.
 
 ### SaaS
 
-*Software-as-a-service* is a more advanced solution where you can use the software out-of-the-box as a customer. You
-won't need to deploy your own instance. This way, you can subscribe to the provider offer to get a full access to the
-solution as a user. The provider can use its own infrastructure/platform, or it can rely on a subcontractor offer for
-hosting. This is the model used by many tech startups, as they develop softwares they sell in *SaaS* mode and rely on
-hosters for infrastructure.
+*Software-as-a-service* is a more advanced approach where, as a user, you want to access an existing software solution
+without deploying it. In this type of offer, your subscription gives you access to the service as a user. The provider
+of the service uses its own infrastructure or platform, or that of a subcontractor. It's the main model of tech
+start-ups.
 
-- **what you have to do**: For you, as an end-user, it's totally transparent.
-- **what you need to keep in mind**: You can't customize the server outside of the application settings. It's a service,
-  remotely available, that acts like an app on your phone. You never have access to the full server. If you have many
-  apps in *SaaS* mode, you will have huge costs (by user or by service), so using a *PaaS* offer to host all your apps
-  is probably the smarter move.
+- **what remains your responsibility**: for you as a user, these choices are transparent: you only access the
+  application. Nothing more.
+- **what you must plan for**: you can't access the server to adapt it to your needs. You are limited to using the
+  application. This solution gives you remote access to an app or a service, like an app on your *smartphone*, and not
+  much more. If you start to use many applications this way, your subscription costs can explode (multiplied by the
+  number of users × the number of services). An offer of *PaaS* where you can deploy all of your applications is then
+  probably a better fit.
 
-So, let's do another sketch (I like to do sketches) to summarize those concepts. In each cloud, you'll find what roles
-you pay for in each offer, which also means what you can't manage by yourself:
+So let's draw a little picture (I like little pictures) to sum it all up. Each little cloud shows each role that the
+cost of your subscription includes and over which, by extension, you have no direct control:
 
-![Domains of responsibility for XaaS offers schema](images/xaas_domains_of_responsibility_en.png)
+![Diagram of the areas of responsibility for each type of XaaS offer](images/xaas_domains_of_responsibility_en.png)
 
-## Who are you, *alwaysdata*?
+## So what do you do at *alwaysdata*?
 
-We are a *PaaS* provider. We are [owner of our own physical
-stack](/en/blog/2018-02-20-4-years-later-being-independent-feedback/). We maintain for you the entire system you need in
-order to provide your solution to your customers. This is true for our [Dedicated
-servers](https://www.alwaysdata.com/en/offers/max/) offers, but it's also true for our [Shared
-hosting](https://www.alwaysdata.com/en/offers/plus/) offer. In our model, Dedicated servers use the same platform as
-Shared hosting. The difference is that you're completely alone in your server instance in the former two: you're the
-only one that consumes resources.
+We are a *PaaS* provider. We [own our technical
+infrastructure](/en/blog/2018-02-20-4-years-later-being-independent-feedback/), and we maintain for you the whole
+system that you need to provide your service to your users. This applies both to our [dedicated
+servers](https://www.alwaysdata.com/en/offers/max/) and to our [shared
+hosting](https://www.alwaysdata.com/en/offers/plus/). From our point of view, there is no difference between our
+offers. They use the same platform and the same infrastructure. The difference is that with dedicated servers, you are
+alone on the instances, so you don't share resources with other users.
 
-Since we started *alwaysdata*, we have chosen to not just be an *IaaS* provider. Twelve years ago, we weren't able to
-find a solution that gave us the flexibility we needed to host apps and services in a managed environment. So, we made
-our own and decided to release it for the rest of the world. And that's the basic reason why we can't compete with other
-*IaaS* solutions: they simply don't offer the same level of services, nor the same level of quality.
+Since the start of *alwaysdata*, we chose not to be a basic *IaaS* provider for a simple reason: at the time, we
+couldn't find a hosting offer that provided the features and flexibility that we needed. So we designed our own to offer
+it to everyone. This is why you can't compare our offer with those of *IaaS* providers: we simply don't do the same job,
+and we don't provide the same services, nor with the same quality.
 
-We choose to offer a full environment. *alwaysdata* provides support for all available interpreters in the market, the
-ability to run whatever programs you want in your userspace, the ability to run services in the background, many SQL and
-NoSQL databases, full SSH remote access, and much more! Even in the Shared Hosting environment, our features are far
-beyond those of our competitors, who often only support PHP behind a single Apache instance, with a MySQL database and
-no SSH access.
+*alwaysdata* gives you support for all interpreters available on the market, the ability to run any program in your
+user space, to run background services, several SQL and NoSQL databases, full SSH access, and many other features! Even
+on shared hosting, our features go far beyond those of competing solutions, which often provide only PHP support behind
+a single Apache instance, with a MySQL database and no SSH access.
 
-Performance and security are also in our DNA. We never automatically rely on the virtualization layer to do isolation,
-as can be seen elsewhere. Instead, we use the kernel and OS systems designed to isolate accounts. This practice allows
-us to give you an increased level of performance with no compromise on security. Of course we use virtualization in some
-parts of our platform, but we use it only when it makes sense.
+Performance and security are also at the heart of our design: we don't systematically rely on a virtualization layer
+only to handle isolation—as is often the case elsewhere. Instead, we use the native features of the kernel and the OS to
+isolate accounts. This system lets us provide you with high performance without compromising on security. Of course, we
+use virtualization in some parts of the platform, but only when it's a deliberate design choice.
 
 ![](https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExY21sb2FyY3BrZ3cxamI2OG4ydzhzbm1wY3YxdHpwZTAycWRsZWtvaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o6Ztj8kicbFpujPGw/giphy.gif)
 
-I hope this post helps you better understand the key differences between the offers of hosting providers. You should
-[have a try](https://www.alwaysdata.com/en/register/) at what a modern *PaaS* solution should always be like. Giving you
-the comfiest position to run your apps has been our goal since we started!
+I hope that this article helped you better understand the differences between the hosting offers available to you. If
+you don't know us yet, you should [give us a try](https://www.alwaysdata.com/en/register/) to see what a modern *PaaS*
+offer should look like. Our goal, from the start, is still to give you the most comfortable environment possible to run
+your applications!
 
-[^1]: hoping things will be more understandable with the next release of our website
-[^2]: which are computers generally with high computational power
-[^3]: never underestimate the cables!
-[^4]: I will talk about the *server-less* paradigm in a future blog post, where we will learn that a *server-less* solution generally implies a server anyway `¯\_(ツ)_/¯`
-[^5]: I also have a blog post in my todo to talk about virtualization vs. containerization vs. isolation
-[^6]: purists will probably already put my name on their need-to-kill list when they read that, I hope you'll forgive me for this shortcut in my explanation: I try to stay concise, and the debate on virtualization vs. containers in hosting is out of the scope of this post
-[^7]: but gift boxes are cool, they're a promise of joy
+---
+
+[^1]: not the apples and oranges, I won't insult you like that—the new version of the website should be much clearer about this, but that's no reason to make you wait for the explanations
+[^2]: which are computers, most of the time with large computing capacity
+[^3]: I'll talk about the *serverless* paradigm in a future article, where we'll see that even this type of solution often involves—a server `¯\_(ツ)_/¯`
+[^4]: here again, I'm preparing an article about the differences between virtualization, containerization, and isolation
+[^5]: purists have probably already put my name on their blacklist after reading this. I hope that you forgive me for this shortcut: I try to keep my explanations short, and the difference between virtualization and containerization in a hosting context is beyond the scope of this article
+[^6]: but gift wrapping matters, it's the promise of a lot of joy

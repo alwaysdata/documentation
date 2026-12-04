@@ -1,21 +1,21 @@
 ---
-title: Duplicate a Database
+title: Duplicate a database
 eleventyNavigation:
-  key: Duplicate a Database
+  key: Duplicate a database
   parent: Databases
   order: 10
 ---
 
-It is possible to duplicate a database via **Databases > [DBMS] > Duplicate the [database] - 📄**.
+To duplicate a database, go to **Databases > [DBMS] > Duplicate [database] - 📄**.
 
 ![](images/list.png)
 
-Choose the recipient account and the name of the new database.
+Choose the target account and the name of the new database.
 
 ![](images/duplication.png)
 
-When creating this new database, no user on the account has any rights to it. You will need to choose permissions for
-each user on the account via **Databases > [DBMS] > Modify [the database] - ⚙️**.
+When the new database is created, no user of the account has permissions on it. Choose the permissions of each user of
+the account in **Databases > [DBMS] > Edit the [database] - ⚙️**.
 
 ![](images/list2.png)
 

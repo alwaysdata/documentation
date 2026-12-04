@@ -1,20 +1,21 @@
 ---
-title: Delete an Account
+title: Delete an account
 eleventyNavigation:
-  key: Delete an Account
-  parent: Accounts Management
+  key: Delete an account
+  parent: Manage your accounts
   order: 4
 ---
 
-You can delete an *account* (e.g. `my_project`) or your *profile* (e.g. `<name@example.org>`, the `my_project` account owner).
+You can delete an _account_—for example, `my_project`—or your _profile_—for example, `<name@example.org>`, which owns
+the `my_project` account.
 
-In the first case, go to the **Subscriptions** menu and click on the *trash* for the account to delete.
+To delete an account, go to the **Subscriptions** menu and click the _trash can_ of the account.
 
 ![](images/delete-account.png)
 
-This will delete all of the domains, email addresses, websites, files, databases (...) linked to this account.
+This action deletes all of the domains, email addresses, websites, files, databases, and other items of this account.
 
 > [!NOTE]
-> Only the **account owner** can perform this action. Furthermore, no refunds are provided for early deletion.
+> Only the **account owner** can perform this action. No refund is made if you delete an account before its due date.
 
-- [How to delete its profile](/en/docs/admin-billing/profile/delete-profile)
+- [Delete your profile](/en/docs/admin-billing/profile/delete-profile/)

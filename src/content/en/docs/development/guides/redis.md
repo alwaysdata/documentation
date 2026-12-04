@@ -6,52 +6,54 @@ eleventyNavigation:
   order: 1
 ---
 
-[Redis](https://redis.io/) is an in-memory data structure store.
+[Redis](https://redis.io/) is a scalable key-value database management system.
 
-> [!TIP]
-> Here is a guide to installing it on the [Public Cloud](/en/docs/admin-billing/billing/public-cloud-prices).
-> [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices) users can ask us to install *Redis* [at server level](/en/docs/web-hosting/databases/redis/).
+> [!TIP] Tip
+> This guide describes the installation on the [Public Cloud](/en/docs/admin-billing/billing/public-cloud-prices/).
+> [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices/) users can request the installation of *Redis*
+> [at the server level](/en/docs/web-hosting/databases/redis/).
 
-In our example, we use the [SSH access](/en/docs/web-hosting/remote-access/ssh) and consider the following information:
+In this example, you use [SSH access](/en/docs/web-hosting/remote-access/ssh/) with the following information:
 
 - Account name: `[account]`
 - Redis directory: `/home/[account]/redis/`
-- Port: 8300 (ports between 8300 and 8499 can be used)
+- Port: 8300 (you can use ports from 8300 to 8499)
 
 > [!NOTE]
-> Feel free to adjust according to your needs.
+> Adjust these values to your needs.
 
 ## Installation
 
-### Downloading and Compiling
+### Download and compile Redis
 
 ```sh
 [account]@ssh:~/redis$ wget -O- https://github.com/redis/redis/archive/refs/tags/8.10.0.tar.gz | tar -xz --strip-components=1
 [account]@ssh:~/redis$ make
 ```
 
-### Service launch
+### Start the service
 
-Create the following [service](/en/docs/web-hosting/services):
+Create the following [service](/en/docs/web-hosting/services/):
 
 - *Command*: `./src/redis-server redis.conf --bind :: --port 8300 --protected-mode no`
 - *Monitoring command*: `./src/redis-cli -h services-[account].alwaysdata.net -p 8300 ping`
-- *Working directory* : `/home/[account]/redis`
+- *Working directory*: `/home/[account]/redis`
 
-More options via `/home/[account]/redis/src/redis-cli -h`.
+For more options, run `/home/[account]/redis/src/redis-cli -h`.
 
-The next step is to configure the application to connect to Redis using `services-[account].alwaysdata.net` and port `8300`.
+Then configure the application. To connect to Redis, the application must use `services-[account].alwaysdata.net` and
+port `8300`.
 
-- [Install the PHP extension](/en/docs/web-hosting/databases/redis/php)
+- [Install the PHP extension](/en/docs/web-hosting/databases/redis/php/)
 
 ## Authentication
 
-By default anyone can connect to Redis; there is no security. An
-[authentication](https://redis.io/docs/management/security/acl/) can be set up.
+By default, anyone can connect to Redis; there's no security. To restrict access, set up
+[authentication](https://redis.io/docs/management/security/acl/).
 
-You will need to create the `users.acl` file and modify the `aclfile` line in the Redis configuration file `redis.conf`.
+Create the `users.acl` file, and then edit the `aclfile` line in the `redis.conf` Redis configuration file.
 
-In the following example, we will provide a password (`[password]`) to the default user.
+The following example sets a password (`[password]`) for the default user.
 
 ```sh
 [account]@ssh:~/redis$ ./src/redis-cli -h services-[account].alwaysdata.net -p 8300
@@ -73,6 +75,6 @@ services-[account].alwaysdata.net:8300> AUTH default [password]
 OK
 ```
 
-- [`ACL LIST`](https://redis.io/commands/acl-list/) lists the users and gives information about the users' rights.
-- [`ACL SETUSER`](https://redis.io/commands/acl-setuser/) creates or modifies users.
-- [`ACL SAVE`](https://redis.io/commands/acl-save/) saves users.
+- [`ACL LIST`](https://redis.io/commands/acl-list/) lists the users and gives information about their permissions.
+- [`ACL SETUSER`](https://redis.io/commands/acl-setuser/) creates or edits users.
+- [`ACL SAVE`](https://redis.io/commands/acl-save/) saves the users.

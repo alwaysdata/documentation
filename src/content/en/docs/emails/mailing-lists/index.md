@@ -1,26 +1,27 @@
 ---
 layout: layouts/indexed.njk
-title: Mailing Lists
+title: Mailing lists
 eleventyNavigation:
-  key: Mailing Lists
+  key: Mailing lists
   parent: Emails
   order: 6
 ---
 
-Mailing lists allow you to define a *pool* of email addresses to which to send a message. They are distinguished in
-their use by their broadcasting capabilities:
+Mailing lists let you define a pool of email addresses that a message is forwarded to. Mailing lists differ in who can
+send to them:
 
-- only the "administrator" addresses are able to send content to the registered recipient addresses (e.g. a newsletter).
-- all participants can send messages to the list to enable a conversation (e.g. members of a workgroup).
+- only "administrator" addresses can send content to the subscribed addresses—for example, a newsletter;
+- all of the participants can send messages to the list to hold a conversation—for example, the members of a working
+  group.
 
-**alwaysdata** allows you to define mailing lists of your choice, attached to the domain(s) of your choice. They use the
-open-source software [Mailman](https://docs.mailman3.org/projects/mailman/en/latest/) and their configuration is based
-on the [Postorius](https://docs.mailman3.org/projects/postorius/en/latest/) interface. You can refer to these
-documentations for their daily use.
+**alwaysdata** lets you define the mailing lists that you need, attached to the domains of your choice. They use the
+open source software [Mailman](https://docs.mailman3.org/projects/mailman/en/latest/), and you configure them in the
+[Postorius](https://docs.mailman3.org/projects/postorius/en/latest/) interface. For everyday use, see the documentation
+of these tools.
 
-## Connection
+## Log in
 
-The creation/modification/deletion of mailing lists is done from the administration panel: [https://admin.alwaysdata.com/mailinglist/](https://admin.alwaysdata.com/mailinglist/).
+You create, edit, and delete mailing lists in the administration interface: [https://admin.alwaysdata.com/mailinglist/](https://admin.alwaysdata.com/mailinglist/).
 
-The internal management of the mailing lists (members, permissions, etc) is done from the Postorius administration
+You manage the mailing lists themselves—members, permissions, and other settings—in the Postorius administration
 interface: [https://mailman.alwaysdata.com/](https://mailman.alwaysdata.com/).

@@ -1,37 +1,37 @@
 ---
-title: Dedicated IP Addresses
+title: Dedicated IP addresses
 eleventyNavigation:
-  key: Dedicated IP Addresses
-  parent: Web Hosting
+  key: Dedicated IP addresses
+  parent: Web hosting
   order: 9
 ---
 
-Regardless of your offer[^1], extras IPv4 addresses are available in **Advanced > IP Addresses** menu. These IPs are
-bound to your account and are charged 5€ VAT inc./mo or 60€ VAT inc./y[^2].
+Whatever your environment[^1], you can rent IPv4 addresses in the **Advanced > IP addresses** menu. These IP addresses
+aren't shared. They cost €5 per month or €60 per year, including VAT[^2].
 
 ## HTTP
 
-Once the extra IP subscribed :
+After you rent the IP address, follow these steps:
 
-- If the domain is managed on our DNS servers, you will be able to bind it to an address via **Advanced > IP  Addresses**,
-- If the domain is managed on external DNS servers, create at your DNS provider an **A DNS record** pointing to the
-  extra IP.
+- If our DNS servers manage the domain, then link the IP address to an address in **Advanced > IP addresses**.
+- If the domain uses other DNS servers, then create an **A DNS record** that points to the dedicated IP address at your
+  DNS provider.
 
 > [!NOTE]
-> Extras IPs are used for incoming requests only. Outgoing requests always go through the main IP of the HTTP server on
-> which the account is located. This IP is accessible in **Advanced > Servers status** menu.
+> This IP address handles incoming requests, but outgoing requests still use the IP address of the HTTP server of the
+> account. The **Advanced > Server status** menu shows this IP address.
 
 ## SMTP
 
-The extra IP will be used to send emails.
+This IP address sends emails.
 
-Once subscribed, you will be able to indicate which emails should go through the extra IP, according to the [score set
-by the antispam](/en/docs/emails/outgoing-emails/delivery#scoring-system):
+After you rent the IP address, you can select which emails use it, based on the
+[score that the antispam gives them](/en/docs/emails/outgoing-emails/delivery/#scoring-system):
 
 ![](images/dedicated-ip-smtp.png)
 
 > [!NOTE]
-> The lower the score, the better the email will be rated.
+> The lower the score, the better the email is rated.
 
-[^1]: Available for all plans, extras IP differ from [Private Cloud offers](/en/docs/admin-billing/billing/choose-its-paas).
-[^2]: For a annual subscription, contact the [support team](https://admin.alwaysdata.com/support/add).
+[^1]: These IP addresses are available on all of our plans. Don't confuse them with our [Private Cloud plans](/en/docs/admin-billing/billing/choose-its-paas/).
+[^2]: For an annual commitment, contact [support](https://admin.alwaysdata.com/support/add/).

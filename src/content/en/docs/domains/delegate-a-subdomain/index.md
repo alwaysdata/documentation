@@ -1,21 +1,21 @@
 ---
-title: Delegating a Domain
+title: Delegate a subdomain
 eleventyNavigation:
-  key: Delegating a Domain
+  key: Delegate a subdomain
   parent: Domains
   order: 9
 ---
 
-To allow another alwaysdata user to use a subdomain belonging to your domain, you need to grant them permission.
+To let another alwaysdata user use a subdomain of your domain, you must give them your permission.
 
-To do this, go to **Domains > Details of [example.org] - 🔎 > Delegations > Add a delegation**.
+To do so, go to **Domains > Details of [example.org] - 🔎 > Delegations > Add a delegation**.
 
 ![](images/admin-panel_subdomain-delegation-list.png)
 
 ![](images/admin-panel_subdomain-add-delegation.png)
 
 > [!NOTE]
-> Do not place the root in **Subdomain**.
-> For example, by putting `www.example.org` in this box, you will create a delegation for `www.example.org.example.org`.
+> Don't enter the root domain in **Hostname**.
+> For example, if you enter `www.example.org` in this field, then you create a delegation for `www.example.org.example.org`.
 
 ![](images/admin-panel_subdomain-delegation-result.png)

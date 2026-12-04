@@ -2,32 +2,34 @@
 title: Terminology
 eleventyNavigation:
   key: Terminology
-  parent: Administration & Billing
+  parent: Customer area
   order: 5
 ---
 
-An alwaysdata user, named **profile** is represented by an email address used to log in to the [administration interface](https://admin.alwaysdata.com).
+An alwaysdata user, called a **profile**, is identified by an email address that is used to log in to the
+[administration interface](https://admin.alwaysdata.com).
 
-This user *can* be the owner of **accounts** on our [Public Cloud](/en/docs/admin-billing/billing/public-cloud-prices)
-as well as **[servers](/en/docs/admin-billing/billing/private-cloud-prices)** on which they can create accounts. Each
-**account** is *isolated* from one another.
+A profile _can_ own **accounts** on our [Public Cloud](/en/docs/admin-billing/billing/public-cloud-prices/), and
+**[servers](/en/docs/admin-billing/billing/private-cloud-prices/)** on which it can create accounts. **Accounts** are
+_isolated_ from each other.
 
-On these **accounts**, it is possible to manage [domains](/en/docs/domains/), host [email addresses](/en/docs/emails/),
-[websites](/en/docs/web-hosting/sites), [databases](/en/docs/web-hosting/databases), or other applications.
+On these **accounts**, you can manage [domains](/en/docs/domains/), and host [email addresses](/en/docs/emails/),
+[websites](/en/docs/web-hosting/sites/), [databases](/en/docs/web-hosting/databases/), or other applications.
 
 ![](images/terminology.png)
 
-They can also have **[permissions](/en/docs/admin-billing/permissions)** on other alwaysdata profiles.
+A profile can also have **[permissions](/en/docs/admin-billing/permissions/)** on other alwaysdata profiles.
 
 ![](images/permissions.png)
 
-Hosted email addresses are linked to domains. They are *always* on the same account as the domain.
+Hosted email addresses are linked to domains. They're _always_ on the same account as the domain.
 
-[Site addresses](/en/docs/web-hosting/sites/add-a-site/#addresses) *can* also be linked to domains. If so, they can be:
+[Site addresses](/en/docs/web-hosting/sites/add-a-site/#addresses) _can_ also be linked to domains. In this case, they
+can be:
 
 - on the same account;
-- on another account of the same profile alwaysdata;
-- [delegated](/en/docs/domains/delegate-a-subdomain) to an account in another alwaysdata profile.
+- on another account of the same alwaysdata profile;
+- [delegated](/en/docs/domains/delegate-a-subdomain/) to an account of another alwaysdata profile.
 
 ![](images/delegation.png)
 

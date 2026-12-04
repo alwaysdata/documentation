@@ -1,58 +1,57 @@
 ---
-title: Configuring Thunderbird
+title: Configure Thunderbird
 eleventyNavigation:
-  key: Configuring Thunderbird
-  parent: Third-Party Software
+  key: Configure Thunderbird
+  parent: Third-party software
   order: 5
 ---
 
 ## General
 
-> [!TIP]
-> For domains using our DNS servers, Thunderbird *autoconfiguration* is usable. You just need to provide your username
-> (email address) and password. The other settings are automatically generated.
+> [!TIP] Tip
+> For domains that use our DNS servers, you can use Thunderbird *autoconfiguration*. Enter your username, which is your
+> email address, and your password. Thunderbird generates the other settings automatically.
 
 |Server|Service|Information||
 |---|---|---|---|
 |Incoming|IMAP|Hostname|imap-*[account]*.alwaysdata.net|
 |||Port|993|
-|||Connection security|Will be automatically set up|
+|||Connection security|Chosen automatically|
 |||Authentication method|Normal password|
-|||Username|Your email address - for example *contact\@example.org*|
+|||Username|Your email address—for example, *contact\@example.org*|
 |||Password|The password of your email address|
-||POP3|Host|pop-*[account]*.alwaysdata.net|
+||POP3|Hostname|pop-*[account]*.alwaysdata.net|
 |||Port|995|
-|||Connection security|Will be automatically set up|
+|||Connection security|Chosen automatically|
 |||Authentication method|Normal password|
-|||Username|Your email address - for example *contact\@example.org*|
+|||Username|Your email address—for example, *contact\@example.org*|
 |||Password|The password of your email address|
-|Outgoing|SMTP|Host|smtp-*[account]*.alwaysdata.net|
+|Outgoing|SMTP|Hostname|smtp-*[account]*.alwaysdata.net|
 |||Port|465|
-|||Connection security|Will be automatically set up|
+|||Connection security|Chosen automatically|
 |||Authentication method|Normal password|
-|||Username|Your email address - for example *contact\@example.org*|
+|||Username|Your email address—for example, *contact\@example.org*|
 |||Password|The password of your email address|
 
-> [!TIP]
-> Replace *contact\@example.org* by your email address. It is defined in the **Emails > Addresses** menu of our
+> [!TIP] Tip
+> Replace *contact\@example.org* with your email address. You define it in the **Emails > Addresses** menu of our
 > administration interface.
 
 ## Screenshots
 
-In our example we consider the following information (to be replaced by your personal login information):
+Our example uses the following information. Replace it with your own login information:
 
 - Account name: `test`
-- Mailbox: `test@alwaysdata.net`
+- Email address: `test@alwaysdata.net`
 
-Go to **Settings > Configure an account: E-mail**.
+Go to **Accounts > Set up an account: Email**.
 
 ![Thunderbird: create an account](images/thunderbird_new-account.png)
 
-To change it once created, go to **Accounts > See settings for this account** or go to the **Edit > Account settings**
-menu bar:
+To edit the account after you create it, go to **Accounts > View settings for this account**, or go to **Edit > Account
+Settings** in the menu bar:
 
-- For *incoming* mail, go to **Server settings**.
-    ![Thunderbird: incoming server settings](images/thunderbird_imap-settings.png)
-
-- For *outgoing* mail, go to **outgoing SMTP server**.
-    ![Thunderbird: outgoing server settings](images/thunderbird_smtp-settings.png)
+- For *incoming* mail, go to **Server Settings**.
+![Thunderbird: incoming server settings](images/thunderbird_imap-settings.png)
+- For *outgoing* mail, go to **Outgoing Server (SMTP)**.
+![Thunderbird: outgoing server settings](images/thunderbird_smtp-settings.png)

@@ -1,15 +1,14 @@
 ---
-title: Generating a CSR
+title: Generate a CSR
 eleventyNavigation:
-  key: Generating a CSR
+  key: Generate a CSR
   parent: SSL/TLS
   order: 3
 ---
 
-When purchasing a certificate, you will be asked for a CSR or [Certificate Signing Request](https://en.wikipedia.org/wiki/Certificate_signing_request).
+When you buy a certificate, the provider asks you for a [Certificate Signing Request
+(CSR)](https://en.wikipedia.org/wiki/Certificate_signing_request).
 
-To generate one, go to the **Advanced > SSL certificates > Generate a CSR**.
-
+To generate one, go to the **Advanced > SSL certificates > Generate a CSR** menu.
 ![SSL certificates menu](images/admin-panel_ssl-list.png)
-
 ![Generate a CSR](images/admin-panel_ssl-csr.png)

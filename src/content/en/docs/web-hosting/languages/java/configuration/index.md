@@ -1,64 +1,64 @@
 ---
-title: Configuring Java
+title: Configure Java
 eleventyNavigation:
-  key: Configuring Java
+  key: Configure Java
   parent: Java
 ---
 
 ## Supported versions
 
 | |
-| -- |
+| --- |
 | 25 |
 | 21 |
 | 17 |
 | 11 |
 | 8 |
 
-The default version can be changed from the alwaysdata administration, under **Environment > Java**. This is the version
-that is especially used when you start `java`.
+You can change the default version in the administration interface, in **Environment > Java**. For example, this
+version runs when you start `java`.
 
-Versions are not necessarily [already installed](/en/docs/web-hosting/languages/#versions).
+Versions aren't necessarily [already installed](/en/docs/web-hosting/languages/#versions).
 
 > [!NOTE]
-> Only **[LTS versions](https://www.java.com/releases/)** are made available.
+> Only **[LTS versions](https://www.java.com/releases/)** are available.
 
 ## Binary to use
 
-To use a Java version that is different from the default one:
+To use a version of Java other than the default one, do one of the following:
 
-- go on **Environment > Java**,
-- or use `JAVA_VERSION=[VERSION] java` (replacing `[VERSION]` with the desired Java version).
+- Go to **Environment > Java**.
+- Use `JAVA_VERSION=[VERSION] java`, and replace `[VERSION]` with the Java version that you want.
 
 ## Environment
 
-Your Java environment starts off empty, with no ready installed libraries.
+Your Java environment starts empty, with no preinstalled libraries.
 
 ## HTTP deployment
 
-To deploy an HTTP application with Java, create a site in the **Web > Sites** section. You can choose between two types:
+To deploy an HTTP application with Java, create a site in **Web > Sites**. You can use two site types.
 
 ### Java
 
-It uses the [Apache Tomcat](https://tomcat.apache.org/) HTTP server.
+This type uses the [Apache Tomcat](https://tomcat.apache.org/) HTTP server.
 
 ![](images/java-tomcat.png)
 
-- type: choose *Java*,
-- application path: the path to the file of your Java application.
+- Type: choose *Java*
+- Application path: the path of your Java application file
 
-You can also fill-in a number of optional fields:
+You can also fill in the following optional fields:
 
-- environment variables to define,
-- a specific version of Java to use.
+- Environment variables to set
+- A specific Java version to use
 
-### User Program
+### User program
 
-[Presentation](/en/docs/web-hosting/sites/http-servers/user-program)
+[Overview](/en/docs/web-hosting/sites/http-servers/user-program/)
 
 ![](images/user-program.png)
 
-You need to specify the command that will start your Java application, for example[^1]:
+Specify the command that starts your Java application—for example[^1]:
 
 - [Jenkins](https://www.jenkins.io/doc/book/installing/initial-settings/)
 
@@ -72,8 +72,8 @@ java -Xmx512m -jar jenkins.war --httpListenAddress=$IP --httpPort=$PORT
 java -jar app.jar --server.address=:: --server.port=$PORT
 ```
 
-> [!WARNING]
-> Your application must absolutely listen to IP `::` and the port shown in the site configuration in the *Command* field
-> or use the IP and PORT environment variables.
+> [!WARNING] Warning
+> Your application must listen on IP address `::` and the port shown under the *Command* field of the site
+> configuration, or use the IP and PORT environment variables.
 
-[^1]: The options depend on the application: it's **essential** that you refer to the app's documentation to find out which options to use if you need to specify the IP address and the port in the command. This may also be the configuration file options.
+[^1]: Options depend on the application. If you need to set the IP address and the port in the command, then **always** check the documentation of the application to find the options to use. These options can also be in a configuration file.

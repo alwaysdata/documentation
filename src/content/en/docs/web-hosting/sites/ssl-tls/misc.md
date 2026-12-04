@@ -1,15 +1,15 @@
 ---
-title: Miscellaneous Questions
+title: Miscellaneous questions
 eleventyNavigation:
-  key: SSL/TLS - Miscellaneous Questions
+  key: SSL/TLS - Miscellaneous questions
   parent: SSL/TLS
   order: 20
 ---
 
-## Cloudflare & SSL setup
+## Cloudflare and SSL management
 
-When Cloudflare is set up in front of sites hosted on our servers, it handles the SSL.
+When you set up Cloudflare in front of sites hosted on our servers, Cloudflare handles SSL.
 
-Cloudflare has several SSL encryption modes, and you must choose the [Flexible
-mode](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/flexible/) which is [compatible with our HTTP
-stack](/en/docs/web-hosting/sites/http-stack/).
+Cloudflare has several SSL encryption modes. Choose the [Flexible
+mode](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/flexible/), which is [compatible with our
+HTTP stack](/en/docs/web-hosting/sites/http-stack/).

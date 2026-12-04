@@ -6,8 +6,8 @@ eleventyNavigation:
   order: 1
 ---
 
-The way [Deno](https://deno.land/) works at alwaysdata is very standard. If you are used to using Deno on a Unix system,
-e.g. Linux, then you already know almost everything you need.
+[Deno](https://deno.land/) runs on alwaysdata in a standard way. If you're used to Deno on a Unix system, such as Linux,
+then you already know almost everything that you need.
 
 - Several [versions](/en/docs/web-hosting/languages/deno/configuration/#supported-versions) are available.
-- the [environment configuration](/en/docs/web-hosting/languages/deno/configuration/#environment) is easy to set up.
+- [Environment configuration](/en/docs/web-hosting/languages/deno/configuration/#environment) is straightforward.

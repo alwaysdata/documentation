@@ -1,22 +1,21 @@
 ---
-title: Adding a SSL Certificate
+title: Add an SSL certificate
 eleventyNavigation:
-  key: Adding a SSL Certificate
+  key: Add an SSL certificate
   parent: SSL/TLS
   order: 4
 ---
 
-Add your certificate to the **Advanced > SSL certificates > Add an SSL certificate** in your alwaysdata interface.
-
+Add your certificate in the **Advanced > SSL certificates > Add an SSL certificate** section of your alwaysdata
+interface.
 ![SSL certificates menu](images/admin-panel_ssl-list.png)
-
 ![Add a certificate](images/admin-panel_ssl-add.png)
 
-Private key, certificate and intermediate certificates must be in PEM format.
+The private key, the certificate, and the intermediate certificates must be in PEM format.
 
 You can add certificates for a specific address, [SAN](https://en.wikipedia.org/wiki/Subject_Alternative_Name)
-(multi-domain) certificates or [wildcard](https://en.wikipedia.org/wiki/Wildcard_certificate) certificates.
+(multi-domain) certificates, or [wildcard](https://en.wikipedia.org/wiki/Wildcard_certificate) certificates.
 
-If you do not have an SSL certificate, you can use our [Let's Encrypt
-certificates](/en/docs/web-hosting/sites/ssl-tls/lets-encrypt) or buy them from an SSL certificate vendor after
-providing them with the [previously created CSR](/en/docs/web-hosting/sites/ssl-tls/csr).
+If you don't have an SSL certificate, then you can use our [Let's Encrypt
+certificates](/en/docs/web-hosting/sites/ssl-tls/lets-encrypt/), or buy one from an SSL certificate provider. To buy
+one, give the provider the [CSR that you created](/en/docs/web-hosting/sites/ssl-tls/csr/).

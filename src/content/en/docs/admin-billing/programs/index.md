@@ -2,11 +2,11 @@
 title: Programs
 eleventyNavigation:
   key: Programs
-  parent: Administration & Billing
+  parent: Customer area
   order: 6
 ---
 
-- [Student/Job seeker program](/en/docs/admin-billing/programs/students-and-job-seekers-program/): 50% off Public Cloud
-  plans,
-- [Alwaysdata Academic Cloud](/en/docs/admin-billing/programs/academic-cloud/): a program to any teacher, providing
-  certain advantages.
+- [Students and job seekers program](/en/docs/admin-billing/programs/students-and-job-seekers-program/): 50% discount
+  on Public Cloud plans;
+- [Alwaysdata Academic Cloud](/en/docs/admin-billing/programs/academic-cloud/): a program that gives trainers some
+  benefits.

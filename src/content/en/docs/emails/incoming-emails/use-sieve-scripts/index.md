@@ -1,52 +1,52 @@
 ---
-title: Using Sieve Scripts
+title: Use Sieve scripts
 eleventyNavigation:
-  key: Using Sieve Scripts
-  parent: Incoming Emails
+  key: Use Sieve scripts
+  parent: Incoming emails
   order: 4
 ---
 
-[Sieve](http://sieve.info/) is a language for filtering emails. It is used to add complex rules that cannot be added via
-the [filtering rules](/en/docs/emails/incoming-emails/add-a-filter-rule).
+[Sieve](http://sieve.info/) is a language that filters emails. Use it to add complex rules that you can't add with
+[filtering rules](/en/docs/emails/incoming-emails/add-a-filter-rule/).
 
 ![](images/admin-panel_mailbox_sieve.png)
 
-The final script is stored in the `/home/[account]/admin/mail/[domain]/[box]/filter_user.sieve` file in your account.
-You can read it to help debug your script, but you cannot edit it.
+The final script is stored in the `/home/[account]/admin/mail/[domain]/[mailbox]/filter_user.sieve` file of your
+account. You can read this file to debug your script, but you can't edit it.
 
-## Extensions supported
+## Supported extensions
 
 |Extension|Description|
 |---|---|
-|body|Checks the presence of one or more character strings in the email message body|
-|comparator-i;ascii-numeric|Extracts numbers from the text and compares them to see if it matches|
-|copy|Specifies that a copy should be used to perform the action|
-|date|Performs actions based on the date/time when an email is sent/received|
-|duplicate|Detects whether it is a duplicate|
-|editheader|Adds or deletes text in the headers|
-|encoded-character|Allows encoding special characters|
+|body|Checks whether the body of an email contains one or more strings|
+|comparator-i;ascii-numeric|Extracts numbers from text and compares them|
+|copy|Specifies that a copy must be used to perform the action|
+|date|Performs actions based on the date and time an email was sent or received|
+|duplicate|Detects duplicates|
+|editheader|Adds or removes text in headers|
+|encoded-character|Allows numeric encoding of special characters|
 |enotify|Sends notifications|
-|envelope|Assesses the envelope ("from", "to", etc.)|
-|environment|Tests different labeled values in the execution environment|
+|envelope|Evaluates the envelope ("from", "to", and others)|
+|environment|Tests labeled values of the execution environment|
 |fileinto|Delivers the email to the specified folder|
-|foreverypart|Allows commands to be run in all MIME parts of the email|
-|ihave|Tests whether a Sieve extension is available and, if so, executes its action|
-|imap4flags|Adds IMAP indicators and key words to messages|
-|include|Used to include a Sieve script in another one|
-|index|Used to match specific header fields by index|
-|mailbox|Checks whether a specific directory exists|
-|mime|Tests the specific MIME parts in the message|
+|foreverypart|Runs commands on all of the MIME parts of the email|
+|ihave|Tests whether a Sieve extension is available and, if it is, runs its action|
+|imap4flags|Adds IMAP flags and keywords to messages|
+|include|Includes a Sieve script in another one|
+|index|Matches specific header fields by index|
+|mailbox|Checks whether a specific folder exists|
+|mime|Tests specific MIME parts of the message|
 |extracttext|Extracts text from MIME parts|
 |regex|Uses regular expressions|
-|reject|Refuses message delivery|
+|reject|Rejects the delivery of the message|
 |relational|Allows relational comparisons|
-|subaddress|Tests bounded elements in the location part of the addresses|
-|vacation|Automatic answering|
-|variables|Used to add variables|
+|subaddress|Tests delimited elements of the local part of addresses|
+|vacation|Sends automatic replies|
+|variables|Adds variables|
 
 ## Examples
 
-### Add a `<SPAM>` prefix to the subject of an email comprising a key word to define (whether in the subject or in the body text)
+### Add a `<SPAM>` prefix to the subject of an email that contains a keyword in its subject or body
 
 ```sieve
 require ["editheader", "variables", "body"] ;
@@ -68,26 +68,26 @@ addheader "Subject" "<SPAM> ${1}";
 }
 ```
 
-### Use headers in variables for automatic responses
+### Extract message headers in automatic replies
 
 ```sieve
 require ["variables", "vacation"];
 
-# Store subject header in variable
+# Store the subject in a variable
 if header :matches "Subject" "*" {
         set "subj" "**${1}**";
 }
 
-# Auto-reply
+# Autoresponder
 vacation
   :days 1
-  :subject "Out-of-office [Was: ${subj}]"
+  :subject "Out of office [Was: ${subj}]"
 "Hello,
-We've received your last message:
+we received your message:
 
 ${subj}
 
-We're currently out-of-office and will reply soon.";
+We're currently away and will reply when we return.";
 ```
 
 ---

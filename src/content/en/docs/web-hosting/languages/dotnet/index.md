@@ -6,13 +6,13 @@ eleventyNavigation:
   order: 1
 ---
 
-The way [.NET](https://dotnet.microsoft.com/) works at alwaysdata is very standard. If you are used to using .NET on a
-Unix system, e.g. Linux, then you already know almost everything you need.
+[.NET](https://dotnet.microsoft.com/) runs on alwaysdata in a standard way. If you're used to .NET on a Unix system,
+such as Linux, then you already know almost everything that you need.
 
-- the [provisioned versions](/en/docs/web-hosting/languages/dotnet/configuration/#supported-versions) 5.0, 6.0, 8.0 and
-  10.0 are available,
-- the [environment configuration](/en/docs/web-hosting/languages/dotnet/configuration/#environment) is easy to set up.
+- [Versions](/en/docs/web-hosting/languages/dotnet/configuration/#supported-versions) 5.0, 6.0, 8.0, and 10.0 are
+  available.
+- [Environment configuration](/en/docs/web-hosting/languages/dotnet/configuration/#environment) is straightforward.
 
 <!-- -->
 
-- [Hello World Tutorial](https://learn.microsoft.com/en-us/aspnet/core/getting-started/?view=aspnetcore-6.0&tabs=linux)
+- [Hello World tutorial](https://learn.microsoft.com/en-us/aspnet/core/getting-started/?view=aspnetcore-6.0&tabs=linux)

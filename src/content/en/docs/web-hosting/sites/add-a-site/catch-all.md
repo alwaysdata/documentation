@@ -1,12 +1,12 @@
 ---
-title: Catch-all
+title: Catch-all address
 eleventyNavigation:
   key: Catch-all
-  parent: Adding a Site
+  parent: Add a site
   order: 1
 ---
 
-To collect everything that is sent to HTTP addresses that do not exist in your domain, you can create a
+To collect all of the requests sent to HTTP addresses of your domain that don't exist, create a
 [catch-all](https://en.wikipedia.org/wiki/Wildcard_DNS_record) address.
 
-Illustration: `*.example.org`
+Format: `*.example.org`

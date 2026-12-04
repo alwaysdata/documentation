@@ -1,122 +1,119 @@
 ---
-title: "Devops React : We can be Heroes, just for one app"
-description: "Deploy a Create React App"
+title: 'DevOps React: "We can be heroes, just for one app"'
+description: "Deploy a Create React App application"
 date: 2023-02-01
 authors: ["Matthias Dugué"]
 ---
 
-In an increasingly advanced front-end ecosystem, with an ever-richer selection of frameworks and increasingly demanding
-tooling, one can sometimes find oneself in a not so comical situation: how to handle a reliable and effective
-deployment? A case study with **Create React App**, let's go!
+In a front-end ecosystem that keeps getting more advanced, with more and more *frameworks* and ever more demanding
+*tooling*, you can sometimes end up in an awkward situation: how do you manage a reliable and efficient deployment? Here
+is a textbook case with **Create React App**. Let's go!
 
 ![](https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExeHJsN2c4ZWs2YXB5MDFuYnpvNjB1NmJrMXQ2OWcyYzN1dnd3d2F6biZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o6MbsFDtuAOwPdBxC/giphy.gif)
 
-> [!NOTE] Lexical Note
-> This guide will take place in two environments:
+> [!NOTE] Terminology
+> This guide uses two environments:
 >
-> - *Local*: run these commands on your local development environment (likely: your laptop).
-> - *Server*: on your hosting account. With **alwaysdata**, you can connect over *SSH* to run these commands.
+> - *Local*: run these commands in your local development environment (probably your laptop).
+> - *Server*: run these commands in your hosting account. At **alwaysdata**, you can log in with *SSH* to run them.
 >
-> For an account on **alwaysdata**, mentions of `<account>` in paths/URLs/etc. refer to your account name (i.e. if your
-> account name is `superman`, replace `<account>` with `superman`).
+> If you host at **alwaysdata**, `<account>` in paths and URLs refers to your account name. For example, if your
+> account name is `superman`, replace `<account>` with `superman`.
 
-## *Create React App*, what's that?
+## What is *Create React App*?
 
-Whether you missed the last few years of front-end development or you're a bit lost in your first steps with React, a
-quick reminder: **React** is a *JS/TypeScript* framework that provides a development environment for your websites and
-applications. I want to emphasize the front-end aspect of this topic: even though it's possible to use *React* with
-server-side rendering, its primary use case is to generate front-end assets: *HTML*, *CSS*, and *JavaScript*. Nothing
-more.
+Maybe you missed the last few years of front-end development, or maybe you feel a bit lost in your first steps with
+*React*. Here is a quick reminder: **React** is a *JS/TypeScript* framework that gives you a development environment for
+your websites and web applications. I insist on the front-end part: even though you can use *React* with some
+server-side rendering, its main use case is to generate front-end *assets*: *HTML, CSS, JavaScript*. Nothing more.
 
-Since a *React* app is just a set of static files, there's no need for a complex back-end architecture to serve your
-front end. No *Node.js* server or anything. A simple HTTP web server is enough. As stated in the [Create React App
-deployment documentation](https://create-react-app.dev/docs/deployment/):
+Because a *React* app is only a set of static files, you don't need a complex back-end architecture to serve your
+front end. No *Node.js* server, nothing. A simple HTTP web server is enough. As the [*Create React App* deployment
+documentation](https://create-react-app.dev/docs/deployment/) says:
 
 > Set up your favorite HTTP server so that a visitor to your site is served `index.html`, and requests to static paths
 > like `/static/js/main.<hash>.js` are served with the contents of the `/static/js/main.<hash>.js` file.
 
-I'll take this opportunity to mention *Create React App*. If *React* is a framework dedicated to designing Web
-applications, setting up all of its toolings can be complex. Tools that encapsulate all of this logic have appeared to
-make things easier for you.
+A word about *Create React App*. *React* is a framework for building web applications, but setting up all of its
+tooling can be complex. So tools that wrap all of this logic appeared to make things easier for you.
 
-## Development vs. Production
+## Dev vs. prod
 
-Let's start our tutorial by creating a new React-based application using *Create React App*. In your local environment,
-run the command:
+Start this tutorial by creating a new *React* application with *Create React App*. In your local environment, run the
+following commands:
 
 ```shell
 npx create-react-app my-app
 cd my-app
 ```
 
-Congratulations! Here is your first functional *React* application (without having coded anything!). *Create React App*
-has generated the basic files and installed the various modules necessary for the development and compilation of your
-project.
+Congratulations, here is your first working *React* application (and you didn't write any code!). *Create React App*
+generated the base files, and installed the modules that you need to develop and build your project.
 
-Compilation? Yes! Your front-end application will not be served directly to your clients but will have to be transpiled
-into *JavaScript*. *Create React App* has equipped your project with two commands:
+Build? Yes! Your front-end application isn't served directly to your customers: it must be transpiled to JavaScript.
+*Create React App* gave your project two commands:
 
-- `npm start` : this is your development mode command; it will launch a web server on your machine to allow you to work
-  on your application comfortably (with hot-reloading, etc.)
-- `npm run build` : this is the command dedicated to *transpiling*, the one that will produce the static assets that you
-  will then need to deploy on the server side.
+- `npm start`: this is your development command. It starts a web server on your machine, so that you can work on your
+  application comfortably (with *hot reloading* and more).
+- `npm run build`: this is the *transpilation* command. It produces the static *assets* that you then deploy on the
+  server.
 
-On the server side now: in your *alwaysdata* administration interface, create a new site of type **Static files**, with
-the following information:
+Now on the server side: in your *alwaysdata* administration interface, create a new site of the **Static files** type,
+with the following information:
 
-- address : `<account>.alwaysdata.net/my-app`
-- root directory: `/www/my-app/build`
+- address: `<account>.alwaysdata.net/my-app`
+- working directory: `www/my-app/build`
 
-![Creating the "Static Files" website](images/en_create-static-files.png)
+![Create the "Static files" site](images/en_create-static-files.png)
 
-As this directory does not exist yet, create it from your local environment over *SSH*:
+Because this directory doesn't exist yet, create it from your local environment with *SSH*:
 
 ```shell
 ssh <account>@ssh-<account>.alwaysdata.net mkdir -p www/my-app/build
 ```
 
-## Manual Deployment: The Simple and Quick Option
+## Manual deployment: the quick and simple option
 
-Everything is ready on the server side to receive your *React* site! Let's move on to deployment.
+The server side is ready to receive your *React* site! Now deploy it.
 
-You first need to indicate the final *URL* of your project in the `package.json` file to allow the build task to
-generate the assets with the correct file paths. Add the following entry:
+First, set the final *URL* of your project in the `package.json` file, so that the *build* task generates the *assets*
+with the correct file paths. Add the following entry:
 
 ```json
 "homepage": "//<account>.alwaysdata.net/my-app"
 ```
 
-Still from your local environment, launch the *build* task:
+From your local environment, run the *build* task:
 
 ```shell
 npm run build
 ```
 
-You get a `build` directory that contains your static assets. To deploy them, use rsync via *SSH*:
+You get a `build` directory that contains your static assets. To deploy them, use *rsync* over *SSH*:
 
 ```shell
 rsync -rz build <account>@ssh-<account>.alwaysdata.net:www/my-app
 ```
 
-You can go to your site's address and admire the first production release of your application!
+Go to the address of your site, and admire the first production release of your application!
 
-## Automated Deployment from Github: Be Professional
+## Automated deployment from GitHub: the pro solution
 
-This manual deployment works perfectly, but it puts a burden on your shoulders. Each time you want to deploy your
-project, you will have to launch the *build* task and then deploy the files via *rsync/SSH*.
+This manual deployment works perfectly, but the burden is on you. Every time that you want to deploy your project, you
+must run the *build* task, and then deploy the files with *rsync* over *SSH*.
 
-Let's move on to the DevOps part by automating the process using *GitHub Webhooks*!
+Time for *DevOps*: automate the process with *GitHub webhooks*!
 
 ![](https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWNzenpscW4ybTlydGo5NnR2azdoZXUzOWZseDZtbmk1Nm1zb2w1cyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xT9DPCU60mRbtGw7Ys/giphy.gif)
 
-### *Webhooks*, the magic bond
+### *Webhooks*, the automagic link
 
-With *Webhooks*, *GitHub* will be on duty to notify your site that a new version is available every time you push new
-commits to the `main` branch.
+With *webhooks*, *GitHub* notifies your site that a new version is available each time that you push new *commits* to
+the `main` branch.
 
-To do so, you will need to equip your *alwaysdata* account with a webhook service that will execute the deployment task
-for you. The [adnanh/webhook](https://github.com/adnanh/webhook/) project will do the trick. Connect to your account
-with *SSH* and install it:
+To do so, your *alwaysdata* account needs a *webhook* service that runs the deployment task for you. The
+[adnanh/webhook](https://github.com/adnanh/webhook/) project does the job very well. Log in to your account with *SSH*,
+and install it:
 
 ```shell
 $ mkdir webhook
@@ -124,40 +121,39 @@ $ wget -O- https://github.com/adnanh/webhook/releases/download/2.8.0/webhook-lin
   | tar -xz --strip-components=1 -C webhook
 ```
 
-Create a new site in your alwaysdata admin interface of type **User Program** with the following information:
+Then, in your *alwaysdata* administration interface, create a new site of the **User program** type with the following
+information:
 
 - address: `<account>.alwaysdata.net/webhook`
-- root directory: `webhook`
+- working directory: `webhook`
 - command: `./webhook -port $PORT -hooks ./hooks.yaml -logfile webhook.log`
-- remember to also check the *Force HTTPS usage* and *Trim path* checkboxes
+- also select the *Force HTTPS* and *Exclude the path* checkboxes.
 
-![Creating the "User program" site](images/en_create-user-program.png)
+![Create the "User program" site](images/en_create-user-program.png)
+![Force HTTPS](images/en_force-ssl-site.png)
+![Exclude the path](images/en_trim-path-site.png)
 
-![Forcing SSL/HTTPS](images/en_force-ssl-site.png)
+### *GitHub*, the Central Perk
 
-![Trim Path option](images/en_trim-path-site.png)
+Now on the *GitHub* side, set up a new repository for your project. [Create it as
+usual](https://github.com/new), with the name of your project.
 
-### *GitHub*, The Central Perk
+![Create a "my-app" GitHub repository](images/en_github-create-repo.png)
 
-On the *GitHub* side now, we're going to set up a new repository for our project. [Create it as
-usual](https://github.com/new) by giving it the name of your project.
-
-![Creating a "my-app" GitHub repository](images/en_github-create-repo.png)
-
-Then go to the *Settings* section to add a new *Webhook* to your server:
+Then go to *Settings* to add a new *webhook* to your server:
 
 - payload URL: `https://<account>.alwaysdata.net/webhook/hooks/deploy`
-- secret : *a random password*
-- content-type : `application/json`
+- secret: *a random password*
+- content-type: `application/json`
 
-![Adding a Webhook in the repository settings](images/en_github-add-webhook.png)
+![Add a webhook in the GitHub repository](images/en_github-add-webhook.png)
 
-### Call me WALL·E
+### Our little robot
 
-Our *GitHub* repository is configured, it will now trigger requests to your webhook server for new events, such as
-`git push`. All that's left is to automate the deployment.
+Your *GitHub* repository is set up. It now sends requests to your *webhook* server on new events, such as `git push`.
+The only thing left is to automate the deployment.
 
-Connect with *SSH* and create the webhook configuration file by editing the `webhook/hooks.yaml`:
+Log in with SSH, and create the `webhook/hooks.yaml` file to configure your *webhooks*:
 
 ```yaml
 - id: deploy
@@ -186,21 +182,21 @@ Connect with *SSH* and create the webhook configuration file by editing the `web
             name: ref
 ```
 
-Remember to replace the values of `<account>` and `<github_webhook_secret>` in this configuration, and [restart the
-webhook site](https://admin.alwaysdata.com/site/) in the administration interface once done.
+*Note*: replace the values of `<account>` and `<github_webhook_secret>` in this configuration. When you're done,
+[restart the *webhook* site](https://admin.alwaysdata.com/site/) in the administration interface.
 
-This `deploy` *webhook* defines the action to run when a *GitHub* notification is received. It will call the script
-`webhook/deploy.sh` with several parameters, but only when the event is a *push* to the `main` branch.
+This `deploy` *webhook* defines the action to run on a *GitHub* notification. It calls the `webhook/deploy.sh` script
+with several parameters, only for a *push* to the `main` branch.
 
-All that remains is the deployment script itself, which will be executed by the *webhook* server when a notification is
-received. It will be responsible of the following tasks:
+The only missing part is the deployment script itself, which the *webhook* server runs on notification. This script
+performs the following tasks:
 
 1. Clone the repository in a temporary directory.
-2. Retrieve the latest version specified by *GitHub* in its payload.
-3. Perform the *build* task.
-4. Clean up after itself.
+2. Fetch the latest version that *GitHub* sent in its notification.
+3. Run the *build* task.
+4. Clean up everything afterward.
 
-Still, using *SSH*, add the script `webhook/deploy.sh` to your server account:
+With *SSH*, add the `webhook/deploy.sh` script to your server account:
 
 ```shell
 #!/bin/bash
@@ -221,35 +217,35 @@ npm --prefix=${DEST_DIR} run build
 rm -rf ${CLONE_DIR}
 ```
 
-Remember to make the file executable with the command `chmod +x webhook/deploy.sh`.
+*Note*: make the file executable with the `chmod +x webhook/deploy.sh` command.
 
-You're all set! Now just let everything run its course. Go back to your local environment and add the *GitHub*
-repository to your project before pushing the `main` branch:
+You're there! Now let everything run. Go back to your local environment, and add the *GitHub* repository to your project
+before you push the main branch:
 
 ```shell
 git remote add origin https://github.com/<gh_name>/my-app.git
 git push -u origin main
 ```
 
-This push will trigger the notification through the *Webhooks*. Once notified, the *alwaysdata* side server will run the
-deployment script, and your site will be updated. You can check the progress by consulting the `webhook/webhook.log`
-file on the server side.
+This push triggers the notification through the *webhooks*. After the server on the *alwaysdata* side receives it, the
+server runs the deployment script, and your site is updated. To check that everything went well, read the
+`webhook/webhook.log` file on the server.
 
 ![](https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExOXNtcnMwNXVkZW9xNWp1MDB0NTk5aTZjOThodjY4cmh1a3liOHppcyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/6HOkD1pSCne4E/giphy.gif)
 
-Make changes to your site, push to *GitHub*, reload your site at `http://<account>.alwaysdata.net/my-app`, and admire!
-You no longer have anything to do to manage your deployments.
+Make changes to your site, push them to *GitHub*, reload your site at `http://<account>.alwaysdata.net/my-app`, and
+admire the result! You have nothing left to do to manage your deployments.
 
-## The best PaaS is the one that suits you
+## The right *PaaS* is the one that suits you
 
-You don't need solutions like *Netlify*, *Heroku*, or others to manage the **DevOps** part of your deployments. Even
-though these platforms offer many practical tools to make your deployments easier (like atomic deployments, etc.),
-they're not mandatory.
+You don't need solutions such as *Netlify* or *Heroku* to manage the **DevOps** part of your deployments. These
+platforms offer many handy tools for your production releases, such as atomic deployments, but nothing forces you to use
+them.
 
-We have set up a simple solution here to automate the deployment of static front-end applications on your *alwaysdata*
-account without using third-party tools. Our deployment tool is independent of the application itself, so you can now
-use it to deploy other projects: in another *GitHub* repository, configure a webhook pointing to the same endpoint with
-the same *secret*, and watch your deployments happening on their own in your `www` directory.
+Here, we set up a simple solution to automate the deployment of static front-end applications to your *alwaysdata*
+account, without third-party tools. Because our deployment tool is independent of the application itself, you can use
+it right now to deploy other projects: in another *GitHub* repository, configure a *webhook* that points to the same
+*endpoint* with the same `secret`, and watch your deployments happen on their own in your `www` directory.
 
-It is now up to you to adapt the solution to more complex cases, integrating migration tasks, updating databases, and
-atomic builds to prevent service interruptions during redeployment… the list is far from its end. Happy deployment 🤓 !
+You're now free to adapt the solution to more complex cases: migration tasks, database updates, atomic *builds* to
+prevent service interruptions during redeployment. The list is long. Get typing 🤓!

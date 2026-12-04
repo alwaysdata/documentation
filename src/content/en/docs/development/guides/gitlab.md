@@ -6,31 +6,33 @@ eleventyNavigation:
   order: 1
 ---
 
-[GitLab](https://about.gitlab.com/) is a software development platform with wiki, issue tracking, code review,
-continuous integration and deployment...
+[GitLab](https://about.gitlab.com/) is a software development platform with a wiki, issue tracking, code review, and
+continuous integration and deployment.
 
-It is possible to install it in **[Private Cloud - dedicated and Gold
-servers](/en/docs/admin-billing/billing/private-cloud-prices)**, here are the steps to follow.
+You can install it on the **[Private Cloud: dedicated and Gold
+servers](/en/docs/admin-billing/billing/private-cloud-prices/)**. The steps are as follows.
 
-**[PostgreSQL](/en/docs/web-hosting/databases/postgresql) and [Redis](/en/docs/web-hosting/databases/redis/) must be
-installed on the server.** If it's not the case, [contact the support](https://admin.alwaysdata.com/support/add).
+**The [PostgreSQL](/en/docs/web-hosting/databases/postgresql/) and [Redis](/en/docs/web-hosting/databases/redis/)
+database management systems must be installed on the server.** If they aren't, [contact
+support](https://admin.alwaysdata.com/support/add/).
 
-The installation must be done on an **empty account**. We consider the following information for our example:
+You must install GitLab on an **empty account**. This example uses the following information:
 
 - Account name: `[account]`
 - Ruby version: `2.7`
 - Node.js version: `14.17`
 
-GitLab needs these versions which must be defined in the **Environment** menu.
+GitLab requires these versions. Set them in the **Environment** menu.
 
 ## Installation
 
-1. Create the PostgreSQL database in the menu **Databases > PostgreSQL** and enable `pg_trgm` and `btree_gist` extensions.
+1. In the **Databases > PostgreSQL** menu, create the PostgreSQL database and enable the `pg_trgm` and `btree_gist`
+   extensions.
 
-2. If you are using a [RAM limit](/en/docs/technical-specifications/system-resources-alerts-and-limitations) of less
-   than 10 GB, increase it in the **Advanced > Resources** menu.
+2. If you use a [RAM limit](/en/docs/technical-specifications/system-resources-alerts-and-limitations/) lower than
+   10 GB, increase it in the **Advanced > Resources** menu.
 
-3. Launch the following commands in [SSH](/en/docs/web-hosting/remote-access/ssh) at the root of the account:
+3. Over [SSH](/en/docs/web-hosting/remote-access/ssh/), run the following commands at the root of the account:
 
 ```sh
 npm install --global yarn
@@ -53,17 +55,17 @@ sed -i "s,bin_path: /usr/bin/git,bin_path: /home/$(whoami)/local/bin/git," confi
 ```
 
 ---
-**File modification - `config/gitlab.yml`**
+**Edit the `config/gitlab.yml` file**
 
 ```sh
 nano config/gitlab.yml
 ```
 
-In the *production > gitlab* section change:
+In the *production > gitlab* section, change the following:
 
-- the `host: localhost` string to fill in the desired address of the GitLab site. This can be for example the account
-  address: `[account].alwaysdata.net`.
-- the `email` paragraph with the desired email information. For example:
+- the `host: localhost` line: enter the address that you want for the GitLab site—for example, the address of the
+  account: `[account].alwaysdata.net`.
+- the `email` paragraph: enter the email information that you want. For example:
 
 ```yml
 email_from: [account]@alwaysdata.net
@@ -92,23 +94,23 @@ cp config/database.yml.postgresql config/database.yml
 ```
 
 ---
-**File modification - `config/database.yml`**
+**Edit the `config/database.yml` file**
 
 ```sh
 nano config/database.yml
 ```
 
-Replace the `database`, `username` , `host` and `password` keys and the first section (production) with those of your
-account. Example:
+In the first section (production), replace the values of the `database`, `username`, `host`, and `password` keys with
+those of your account. For example:
 
 ```yml
 database: [account]_gitlab
 username: [account]
-password: "its password"
+password: "your password"
 host: postgresql-[account].alwaysdata.net
 ```
 
-The database is the one created earlier in this guide.
+The database is the one that you created at the start of this guide.
 
 ---
 
@@ -146,28 +148,28 @@ yarn install --production --pure-lockfile
 bundle exec rake gitlab:assets:compile RAILS_ENV=production NODE_ENV=production
 ```
 
-It is this last command that requires a significant amount of RAM. The amount needed depends on the number of cores and
-it may be necessary to increase it if you encounter errors at this stage.
+The last command requires a large amount of RAM. The amount depends on the number of cores. If you get errors at this
+step, you might need to increase it.
 
-## Service creation
+## Create the service
 
-Create a [service](/en/docs/web-hosting/services) with the following details:
+Create a [service](/en/docs/web-hosting/services/) with the following details:
 
 - *Name*: GitLab
 - *Command*: `~/init restart -f`
 
-## Website creation
+## Create the site
 
-Create a [website](/en/docs/web-hosting/sites/add-a-site) with the following details:
+Create a [site](/en/docs/web-hosting/sites/add-a-site/) with the following details:
 
 - *Name*: GitLab
 - *Type*: User program
-- *Addresses*: the address specified in the config.yml file - In our example `[account].alwaysdata.net`
+- *Addresses*: the address that you entered in the config.yml file—in this example, `[account].alwaysdata.net`
 - *Command*: `true`
 
-This site must listen on port `8100`, check in the explanatory text of the *Command* field. This is normally the case,
-since it is the only site.
+This site must listen on port `8100`. To check the port, see the help text of the *Command* field. This is usually the
+case, because it's the only site.
 
 > [!NOTE]
-> The default account's username is *root*. You will choose its password at the first website connection and will be
-> able to change the username afterwards.
+> The username of the default account is *root*. You choose its password the first time that you log in to the site,
+> and you can change its username later.

@@ -1,46 +1,46 @@
 ---
-title: Reacting to Spam
+title: React to spam sending
 eleventyNavigation:
-  key: Reacting to Spam
-  parent: Outgoing Emails
+  key: React to spam sending
+  parent: Outgoing emails
   order: 99
 ---
 
-There are three main reasons for sending spam:
+Spam is sent for three main reasons:
 
-- [a website infection](/en/docs/web-hosting/sites/troubleshooting/clean-up-a-site),
-- a form attack on website,
-- a password theft.
+- [an infected website](/en/docs/web-hosting/sites/troubleshooting/clean-up-a-site/);
+- an attack on a website form;
+- a stolen password.
 
-We will present the latter two cases here.
+This page covers the last two reasons.
 
-## Form attack
+## Attack on a form
 
-When the alwaysdata team encounters spam sent due to a form attack, they will:
+When the alwaysdata team detects spam sent through an attack on a form, the team does the following:
 
-- stop sending by disabling `POST` requests on the website in question,
-- delete all related emails awaiting sending,
-- warn the user.
+- stops the sending by disabling `POST` requests on the site;
+- deletes all of the related emails that are waiting to be sent;
+- notifies the user.
 
-The user will have to put a more efficient protection on the form, through the use of a
-[CAPTCHA](https://en.wikipedia.org/wiki/CAPTCHA) for example.
+The user must then improve the protection of the form—for example, with a
+[CAPTCHA](https://en.wikipedia.org/wiki/CAPTCHA).
 
-The [WAF](/en/docs/web-hosting/sites/customizing/waf) can be useful to block some attacks.
+The [WAF](/en/docs/web-hosting/sites/customizing/waf/) can block some attacks.
 
-## Password theft
+## Stolen password
 
-In this case, they will:
+In this case, the alwaysdata team does the following:
 
-- stop sending by changing the password for the affected email address,
-- delete all related emails awaiting sending,
-- warn the user.
+- stops the sending by changing the password of the email address;
+- deletes all of the related emails that are waiting to be sent;
+- notifies the user.
 
-Then the user can provide a new, **more secure**, password to again allow access to their address.
+The user can then set a new, **more secure** password to access the address again.
 
-> [!CAUTION]
-> In repeat cases, the alwaysdata team can always *suspend* the account until the user returns.
+> [!CAUTION] Caution
+> If the problem happens again, the alwaysdata team can _suspend_ the account until the user responds.
 
 <!-- -->
 
-> [!TIP]
-> Test if your email address [has been breached](https://haveibeenpwned.com/).
+> [!TIP] Tip
+> Check whether your email address [was compromised](https://haveibeenpwned.com/).

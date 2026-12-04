@@ -1,7 +1,7 @@
 ---
-title: Configuring PHP
+title: Configure PHP
 eleventyNavigation:
-  key: Configuring PHP
+  key: Configure PHP
   parent: PHP
   order: 1
 ---
@@ -15,16 +15,15 @@ eleventyNavigation:
 | 5.6 \| 5.5 \| 5.4 \| 5.3 \| 5.2 |
 | 4.4 |
 
-The default version can be changed from the alwaysdata administration, under **Environment > PHP**. This is the version
-that is especially used when you start `php`.
+You can change the default version in the administration interface, in **Environment > PHP**. For example, this version
+runs when you start `php`.
 
-Versions are not necessarily [already installed](/en/docs/web-hosting/languages#versions).
+Versions aren't necessarily [already installed](/en/docs/web-hosting/languages/#versions).
 
-## Parameters (php.ini)
+## Settings (php.ini)
 
-By default, the `php.ini` file activates a number of essential extensions and defines some basic parameters. This file
-is accessible in read from the following location `/home/[account]/admin/config/php/php.ini`. Here is its content (for
-an account configured on PHP version 8.2):
+The default `php.ini` file enables several essential extensions and sets some basic parameters. This file is readable
+at `/home/[account]/admin/config/php/php.ini`. For an account that uses PHP 8.2, the file contains the following:
 
 ```ini
 ; Core settings
@@ -86,25 +85,25 @@ zend_extension = /usr/alwaysdata/php/8.2/lib/php/extensions/no-debug-non-zts-202
 opcache.lockfile_path = /home/test/admin/tmp
 ```
 
-To change this `php.ini`, go to the **Environment > PHP** section (or if you want to manage it at the website level in
-**Web > Sites**). All of the directives that you define will be added to the initial `php.ini` file and can therefore
-overwrite the default values. There is no limit to what you can define, every PHP option is accessible.
+To change this `php.ini` file, go to **Environment > PHP**, or to the site in **Web > Sites**. The directives that you
+set are added to the initial `php.ini` file, so they can override the default values. There's no limit on what you can
+set: all PHP options are available.
 
-You can also create `.user.ini` files to only apply parameters to some directories.
+You can also create `.user.ini` files to apply settings to specific directories only.
 
 ## HTTP deployment
 
-For a PHP application to be accessible via the web, create a site in the **Web > Sites** section of the alwaysdata
-administration by selecting the **PHP** type.
+To make a PHP application available on the web, create a site of the **PHP** type in **Web > Sites** in the
+administration interface.
 
 ![](images/php-type.png)
 
-### Versions management
+### Manage versions
 
-Managing PHP versions per site results in a higher RAM consumption per account. Websites cannot then share PHP
-processes. It is therefore recommended :
+If you manage PHP versions per site, then RAM usage increases, because the sites can't share PHP processes. So we
+recommend that you do the following:
 
-- to prioritize the management of PHP at the account level (Environment section),
-- to use few different versions per account,
-- if you have to use several and a certain number of sites use the same version, to group their php.ini via the global
-  php.ini and to switch them on the PHP default version.
+- Manage PHP at the account level, in **Environment**.
+- Use few different versions per account.
+- If you need several versions and many sites use the same version, then group their php.ini settings in the global
+  php.ini file, and switch these sites to the default PHP version.

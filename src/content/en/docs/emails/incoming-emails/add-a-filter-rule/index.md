@@ -1,29 +1,27 @@
 ---
-title: Adding a Filter Rule
+title: Add a filtering rule
 eleventyNavigation:
-  key: Adding a Filter Rule
-  parent: Incoming Emails
+  key: Add a filtering rule
+  parent: Incoming emails
   order: 1
 ---
 
-To better manage emails and sort them automatically, filtering rules are available. These rules can be created at the
-email client or server level.
+To manage your emails and sort them automatically, use filtering rules. You can create these rules in the email client
+or on the email server.
 
-To create them on the latter, go to **Emails > Addresses > Change** the desired address **> Filter rules**.
-
+To create them on the email server, go to **Emails > Addresses > Edit** the address **> Filtering rules**.
 ![](images/filter-rule1.png)
 
-You will find a list of your rules that you can add to.
+This page lists your rules and lets you add new ones.
 
 ![](images/filter-rule2.png)
+![Add a filtering rule](images/filter-rule3.png)
 
-![Add a filter rule](images/filter-rule3.png)
+Filtering rules are converted to the [Sieve](http://sieve.info/) format. You can find them in the
+`/home/[account]/admin/mail/[domain]/[local-part]/filter.sieve` file of your file space.
 
-Filtering rules are translated into [Sieve](http://sieve.info/) format and you can find it in the
-`/home/[account]/admin/mail/[domain]/[local-part]/filter.sieve` file in your file space.
-
-> [!TIP]
-> To create more complex rules, you will need to use [Sieve rules](/en/docs/emails/incoming-emails/use-sieve-scripts).
+> [!TIP] Tip
+> To create more complex rules, use [Sieve rules](/en/docs/emails/incoming-emails/use-sieve-scripts/).
 
 ---
 

@@ -1,56 +1,55 @@
 ---
-title: "Hold On to Your Socks: High-Speed Data Stream Hosting with Websockets"
+title: "Hold on to your socks: high-speed data stream hosting with WebSockets"
 description: "Host a WebSocket server application"
 date: 2023-03-14
 authors: ["Matthias Dugué"]
 ---
 
-Created by [WHATWG](https://websockets.spec.whatwg.org/) in 2011 and standardized by
-[IETF](https://datatracker.ietf.org/doc/html/rfc6455) in the same year, the
-[WebSocket](https://en.wikipedia.org/wiki/WebSocket) protocol has been providing web application developers with the
-ability to break free from the traditional TCP Client/Server model for real-time data transfer for over 10 years.
+Created by the [WHATWG](https://websockets.spec.whatwg.org) in 2011 and standardized by the
+[IETF](https://datatracker.ietf.org/doc/html/rfc6455) the same year, the [WebSocket](https://en.wikipedia.org/wiki/WebSocket)
+protocol has let web application developers break free from the traditional TCP client-server model for real-time data
+transfer for more than 10 years.
 
-In the initial model, the client requests a resource from the server, the server returns it, and the communication ends.
-It is not possible for the server to easily “push” messages to the client (such as notifications).
+In this original model, the client requests a resource from the server, the server returns it, and the communication
+ends. In particular, the server can't easily "push" messages to the client, such as notifications.
 
-WebSocket provides support for bidirectional communication (known as *full-duplex*) in which the server can now
-spontaneously “push” data to the client, and where the client can subscribe to messages that interest them and react to
-them later. Application interactivity, directly in the browser!
+WebSocket brings support for two-way communication (called *full-duplex*). The server can now spontaneously "push" data
+to the client, and the client can subscribe to the messages that it's interested in, and then react to them. Application
+interactivity, right in the browser!
 
-In 2023, how does hosting a WebSocket server application work?
+In 2023, how do you host a WebSocket server application?
 
 ![](https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHN0ZjVpaDl5dmpzajlrMHhtMjdmNjdsZmE1dDZkdDJjcGxsMmI0dCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3orifaveUBlsnIAdPO/giphy.gif)
 
-## When A Stanger Calls
+## Back to basics
 
-Let's get back to basics: WebSocket is a network protocol in the application layer (in the famous [OSI
-model](https://en.wikipedia.org/wiki/OSI_model)). You don't need to be a networking expert to use it, so everything will
-happen at the code level. It uses a traditional TCP connection between the client and server and the HTTP architecture.
+Let's go back to the fundamentals: WebSocket is a network protocol in the application layer (of the famous [OSI
+model](https://en.wikipedia.org/wiki/OSI_model)). So you don't need to be a network expert to use it: everything happens
+in the code. It uses a traditional TCP connection between the client and the server, and the HTTP architecture.
 
-To put it simply:
+To keep it simple:
 
-1. The client will request the initial application resource (HTML + JS) from the server.
-2. This resource will be responsible for establishing communication with the WebSocket server to receive notifications.
-3. The WebSocket server will register the client as a recipient and push relevant data to them when necessary.
-4. The client, which was previously waiting, will receive data streams from the server and can process this data.
+1. The client loads a first application resource (HTML + JS) from the server.
+2. This resource opens a connection to the WebSocket server to receive its notifications.
+3. The WebSocket server registers the client as a recipient, and pushes the relevant data to it when needed.
+4. The client, which was waiting until then, receives the data streams from the server and can process this data.
 
-Note that in WebSocket, there is *Web*: the architecture is no different from traditional web applications. We still use
-HTTP/TCP, we just use a different application protocol. This means that we will need to use dedicated libraries.
+Note that WebSocket contains *Web*: the architecture isn't different from traditional web applications. It still uses
+HTTP/TCP, only with another application protocol. This means that you need dedicated libraries.
 
-## The Service That Does “Pong”
+## A service that goes "pong"
 
-There are plenty of libraries that can provide WebSocket support in almost all available web languages. For the purpose
-of this demonstration[^1], we will implement a small WebSocket server in Node.js and then in Python. You are free to
-implement it in PHP, Ruby, Java, Perl, etc.
+Many libraries offer WebSocket support, in almost every available web language. For this demonstration[^1], we
+implement a small WebSocket server in Node.js, and then in Python. You're free to write it in PHP, Ruby, Java, or Perl.
 
-Our example is very simple: once connected, our client will be able to send the `ping` message to the server, which will
-then send `pong` back to all connected clients one second later. This simple example demonstrates the interactivity
-between all connected elements (i.e. *broadcasting*) of our application.
+Our example is very simple: after it connects, the client can send the `ping` message to the server. One second later,
+the server sends `pong` back to all of the connected clients. This simple example shows the interactivity between all of
+the connected parts of the application (that is, *broadcasting*).
 
-### With Node.js…
+### In Node.js
 
-Currently, the most reputable library for creating a WebSocket server application in Node.js is
-[websockets/ws](https://github.com/websockets/ws). Add the `ws` package to your project using `npm`[^2], and create a
+Currently, the best-known library to build a WebSocket server application in Node.js is
+[websockets/ws](https://github.com/websockets/ws). Add the `ws` package to your project with `npm`[^2], and create a
 `wss.js` file for your WebSocket server:
 
 ```javascript
@@ -62,11 +61,10 @@ const wss = new WebSocketServer({
 });
 ```
 
-We can attach the WebSocket server to the `IP`/`PORT` pair exposed in the environment variables for more flexibility,
-with a fallback to port `8080` for ease of development.
+For more flexibility, we bind the WebSocket server to the `IP` and `PORT` pair from the environment variables, with a
+fallback to port `8080` to make development easier.
 
-Our server is ready, now it needs to be equipped with its functionalities. First and foremost, it should be able to
-receive client connections.
+The server is ready. Now give it its features. First, it must accept connections from clients:
 
 ```javascript
 wss.on('connection', (ws) => {
@@ -75,7 +73,7 @@ wss.on('connection', (ws) => {
 });
 ```
 
-Next, when a client sends the `ping` message, the server should respond with `pong` to all active clients.
+Then, when a client sends the `ping` message, the server must send `pong` back to all of the active clients:
 
 ```javascript
 wss.on('connection', (ws) => {
@@ -92,17 +90,17 @@ wss.on('connection', (ws) => {
 });
 ```
 
-That's all. To launch the WebSocket server, simply run the `wss.js` file with Node.js:
+That's all. To start the WebSocket server, run the `wss.js` file with Node.js:
 
-```    shell
+```shell
 node wss.js
 ```
 
-### … or with Python!
+### Or in Python!
 
-To change things up from the usual examples, let's create the same WebSocket server in Python using *asyncio* and
-[websockets](https://pypi.org/project/websockets/). Start by installing the `websockets` package using `pip` in your
-venv, and then create a `wss.py` file:
+For a change from the usual examples, let's build the same WebSocket server in Python, with *asyncio* and
+[websockets](https://pypi.org/project/websockets/). First, install the `websockets` package with `pip` in your venv, and
+then create a `wss.py` file.
 
 ```python
 #!/usr/bin/env python
@@ -130,8 +128,8 @@ if name == "__main__":
     asyncio.run(main())
 ```
 
-Now let's define our functionalities: registering clients, and broadcasting the message when a `ping` is received. Add
-to the `handler` method which contains the logic for our server:
+Now define the features: client registration, and message broadcast on `ping`. Expand the `handler` method, which
+contains the logic of the server:
 
 ```python
 connected = set()
@@ -146,10 +144,10 @@ async def handler(websocket):
             websockets.broadcast(connected, 'pong')
 ```
 
-### The Web Client Side
+### The web client
 
-Our client will be simple: a web page with JavaScript that connects to the WebSocket server, sends a `ping` on
-connection, and has a method to manually send a new `ping`.
+The client stays simple: a webpage that directly embeds the JavaScript code that connects to the WebSocket server and
+sends a `ping` on connection. It also has a method to send a new `ping` manually.
 
 Create an `index.html` file for your client:
 
@@ -180,78 +178,77 @@ Create an `index.html` file for your client:
 <p>Open the developer console and run the <code>ping()</code> function</p>
 ```
 
-Start your WebSocket server (Python or Node.js), and open this HTML page with the developer tools open. You should see
-`ping`/`pong` messages appear in the console. Try manually executing the `ping()` function in the developer tools.
+Start your WebSocket server (Python or Node.js), and open this HTML page with the devtools open. The `ping` and `pong`
+messages appear in the console. Try it: run the `ping()` function manually in the devtools.
 
-Now open this HTML page again in another tab, with the developer tools open. Execute the `ping()` function in either
-tab. Both will receive the pong from the server.
+Now open this HTML page a second time in another tab, with the devtools open. Run the `ping()` function in either tab.
+Both tabs receive the `pong` from the server.
 
-Congratulations, you have achieved a basic level of bidirectional broadcast communication between the client and server
-in *full-duplex* via WebSocket!
+Congratulations, you have a first level of two-way, *full-duplex*, client-server broadcast communication with
+WebSocket!
 
 ![](https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3pkcmJzbWh4NmdnZ2tmeWdvZmo2bTIxcGc4MndqYngxYm5zNDhqaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/psv1zrhPZM6WI/giphy.gif)
 
-## Noot Noot: WebSite or WebService ?
+## Noot noot: website or web service?
 
-We now need to deploy this WebSocket server and client in a production environment.
+The last step is to deploy this WebSocket server and the client to a production environment.
 
-At **alwaysdata**, we offer several solutions for deploying tools that need to be executed for long periods of time and
-accessed by clients in the future: *Sites* and *Services*.
+At **alwaysdata**, we offer several solutions to deploy tools that run for a long time, that is, that a client can reach
+later: *Sites* and *Services*.
 
-For *Sites*, it's straightforward: deploying a web server (Apache, WSGI, Node, etc.) that will be requested later by a
-client to obtain various resources via HTTP. This is the traditional historical web.
+*Sites* need no explanation: you deploy a web server (Apache, WSGI, Node, and more) that a client later requests to get
+resources over HTTP. The traditional, historical web.
 
-*Services*, on the other hand, are designed to run long processes that can potentially be accessed other than via HTTP,
-within the environment of your account (such as a Git repository server over SSH with
-[soft-serve](https://github.com/charmbracelet/soft-serve), or a monitoring/filtering system for messaging.)
+*Services* run long-running processes in the environment of your account. These processes can be reachable by other
+means than HTTP. For example, a Git-over-SSH repository server with [soft-serve](https://github.com/charmbracelet/soft-serve),
+or an email monitoring or filtering system.
 
-So, for a WebSocket server, should you use *Sites* or *Services*?
+So, for a WebSocket server: *Sites* or *Services*?
 
-While one might imagine that Services are the right place — *for a long-running process that can be accessed from
-outside* — I will repeat this here: WebSocket includes *Web*! The WebSocket protocol is software that uses HTTP/TCP,
-just like any *Site*.
+You might think that Services are the right place—*a long-running process that can be reachable from outside*—but I
+repeat it here: WebSocket contains *Web*! The WebSocket protocol is a software protocol that uses HTTP/TCP, like any
+*Site*.
 
-### A plan that comes together
+### A flawless plan
 
-Our application consists of two parts: a client and a WebSocket server. The WebSocket server cannot serve as a resource
-like a traditional web server (that's not its role), so you will need two sites:
+Your application has two building blocks: a client, and a WebSocket server. The WebSocket server can't serve resources
+like a traditional web server (that isn't its role), so you need two sites:
 
-1. A *Static files* type site that will serve your `index.html` client.
-2. A second site adapted to the language of your WebSocket server to execute it.
+1. A *Static files* site that serves your `index.html` client.
+2. A second site, which matches the language of your WebSocket server, to run this server.
 
-For the WebSocket server, use an address of the type: `[my-account].alwaysdata.net/wss`. Your WebSocket client must
-connect to this address. Make sure the *Trim path* option is enabled as the server is hosted behind a `pathUrl`. You may
-need to set the value of the *idle time* to `0` to ensure that it will never be stopped by the system, and to keep the
-connections to the clients active, even in case of prolonged inactivity.
+For the WebSocket server, use an address such as `[my-account].alwaysdata.net/wss`. Your WebSocket client must connect
+to this address. Because the server is behind a `pathUrl` (and not at the root), select the *Exclude the path* checkbox.
+Also set the *Idle time* to `0`, so that the system never stops the server, and so that connections to clients stay
+active, even during long periods without activity.
 
-![WebSocket Site (Python)](images/wss-server-site-1_en.png)
-![WebSocket site, advanced settings: idle time to 0, and trim path checked](images/wss-server-site-2_en.png)
+![WebSocket site (Python)](images/wss-server-site-1_en.png)
+![WebSocket site, advanced settings: idle time set to 0, and Exclude the path selected](images/wss-server-site-2_en.png)
 
-Update the `index.html` file to specify the WebSocket server URL in the `WS_SERVER` variable. Then create a *Static
-files* site with the address `[my-account].alwaysdata.net` to serve this file.
+Then edit the `index.html` file to set the URL of the WebSocket server in the `WS_SERVER` variable. Then create a
+*Static files* site with the `[my-account].alwaysdata.net` address to serve this file.
 
-![Static files Client Site](images/wss-static-site_en.png)
+![Static client site](images/wss-static-site_en.png)
 
-Head to this address: your WebSocket communication is up and running!
+Now go to this address: your WebSocket communication works!
 
 ![](https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExdzc1a2ZhaXFhc202ejg0ZDZybWw5aDZ0N2hsbjd6dDR0ZGZyaTY1aCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3ohryvw2Kca5ggPAAg/giphy.gif)
 
-This article is, of course, only an introduction to the concepts of WebSocket, but it highlights several fundamental elements:
+This article is only an introduction to WebSocket concepts, but it highlights several fundamentals:
 
-1. WebSocket enables bi-directional and simultaneous multi-client communication.
-2. A WebSocket server runs in parallel with the application's Web server. The latter is responsible for distributing the
-   application to the browser, which will then start it; but it is the former that is responsible for the transit of
-   business data flows.
-3. Even though it seems to be a different protocol, WebSocket exploits the fundamentals of the Web, its underlying
-   building blocks, and its robust protocols.
+1. WebSocket allows simultaneous two-way communication with multiple clients.
+2. A WebSocket server runs alongside the web server of the application. The web server delivers the application to the
+   browser, which starts it, but the WebSocket server is responsible for carrying the business data streams.
+3. Even though it seems to be a different protocol, WebSocket uses the fundamentals of the web, its underlying building
+   blocks, and its robust protocols.
 
-You don't need to be a network expert to develop with WebSocket. You will use what you already know well from the *Web*,
+You don't need to be a network expert to develop with WebSocket. You use what you already know well about the *Web*,
 with its event model.
 
-It's up to you to find the right uses that suit your needs; to add data processing; to transit JSON or binary formats;
-to support authentication… Everything you already know how to do on the Web is applicable.
+Now you're free to find the right uses for your needs: add data processing, carry JSON or binary formats, support
+authentication, and more. Everything that you already know how to do on the web applies.
 
-Happy coding!
+Get typing, and happy coding!
 
 [^1]: and to avoid always doing the same thing
-[^2]: or pnpm or yarn
+[^2]: or `pnpm`, or `yarn`

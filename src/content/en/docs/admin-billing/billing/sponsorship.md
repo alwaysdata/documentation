@@ -1,21 +1,21 @@
 ---
-title: How to offer a sponsorship
+title: Refer new users
 eleventyNavigation:
-  key: Sponsorship
+  key: Referral
   parent: Billing
   order: 4
 ---
 
-The referral system lets you earn commissions on payments made by your referrals.
+The referral program lets you earn commissions on the payments that your referees make.
 
-## Signing up a referral
+## Recruit a referee
 
-- Communicate your referral link (**Billing > Referral** section) to the world,
-- Anyone who registers for our service thanks to your referral link gets a **10% discount** for *6 months* and becomes
-  your referral.
+- share your referral link, which is in the **Billing > Referral** section;
+- anyone who signs up to our service with your referral link gets a **10% discount** for _6 months_ and becomes your
+  referee.
 
-## Earning a commission
+## Earn a commission
 
-- A commission is paid to you for any payment made by your referral during the *6 months* that follow their registration,
-- the commission corresponds to **10%** of the amount excl. VAT,
-- the commission is available *30 days after payment*.
+- you receive a commission for any payment that your referee makes within _6 months_ after signing up;
+- the commission is **10%** of the amount excluding VAT;
+- the commission is available _30 days after the payment_.

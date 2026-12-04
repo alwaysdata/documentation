@@ -1,7 +1,7 @@
 ---
-title: Configuring Elixir
+title: Configure Elixir
 eleventyNavigation:
-  key: Configuring Elixir
+  key: Configure Elixir
   parent: Elixir
 ---
 
@@ -11,20 +11,20 @@ eleventyNavigation:
 | --- |
 | 1.13 \| 1.14 \| 1.15 \| 1.16 \| 1.17 \| 1.18 |
 
-The default version can be changed from the administration section, under **Environment > Elixir**. This is the version
-that is especially used when you start `mix`.
+You can change the default version in the administration interface, in **Environment > Elixir**. For example, this
+version runs when you start `mix`.
 
-Versions are not necessarily [already installed](/en/docs/web-hosting/languages#versions).
+Versions aren't necessarily [already installed](/en/docs/web-hosting/languages/#versions).
 
 ## Binary to use
 
-To force the use of a different version of Elixir other than the default one, define the environment variable `ELIXIR_VERSION`:
+To use a version of Elixir other than the default one, set the `ELIXIR_VERSION` environment variable:
 
 ```sh
 ELIXIR_VERSION=1.14 elixir
 ```
 
-In your scripts, use `/usr/bin/elixir` as *shebang*:
+In your scripts, use `/usr/bin/elixir` as the *shebang*:
 
 ```elixir
 #!/usr/bin/elixir
@@ -32,20 +32,20 @@ In your scripts, use `/usr/bin/elixir` as *shebang*:
 
 ## Environment
 
-Your Elixir environment starts off empty, with no ready installed libraries.
+Your Elixir environment starts empty, with no preinstalled libraries.
 
 ## HTTP deployment
 
-To deploy an HTTP application with Elixir, create an *Elixir* type site in the **Web > Sites** section.
+To deploy an HTTP application with Elixir, create an *Elixir* site in **Web > Sites**.
 
 ![](images/elixir.png)
 
-You need to specify the command that will start your Elixir application, for example:
+Specify the command that starts your Elixir application—for example:
 
 ```sh
 mix /home/[account]/myapp/phx.server
 ```
 
-> [!WARNING]
-> Your application must absolutely listen to IP `::` and the port shown in the site configuration in the *Command* field
-> or use the IP and PORT environment variables.
+> [!WARNING] Warning
+> Your application must listen on IP address `::` and the port shown under the *Command* field of the site
+> configuration, or use the IP and PORT environment variables.

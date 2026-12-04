@@ -1,8 +1,8 @@
 ---
 layout: layouts/indexed.njk
-title: Incoming Emails
+title: Incoming emails
 eleventyNavigation:
-  key: Incoming Emails
+  key: Incoming emails
   parent: Emails
   order: 3
 ---

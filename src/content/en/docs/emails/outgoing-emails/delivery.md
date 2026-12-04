@@ -1,71 +1,71 @@
 ---
-title: Improving your Email Delivery
+title: Improve email deliverability
 eleventyNavigation:
-  key: Improving your Email Delivery
-  parent: Outgoing Emails
+  key: "Deliverability: best practices"
+  parent: Outgoing emails
   order: 1
 ---
 
-Whether your email addresses are hosted in the Public Cloud or a dedicated environment, the ability to deliver your
-messages is very important and may be optimized by the hosting provider and their users working together.
+Whether your mailboxes are hosted on the Public Cloud or in a dedicated environment, the deliverability of your messages
+is very important. Both the hosting provider and its users can work to improve it.
 
 ## Sender
 
-- Check the sender's name and email address.
-- Use [identification protocols](/en/docs/emails/outgoing-emails/set-up-spf-dkim-dmarc).
-- The *ENVELOPE FROM* setting needs to match the *FROM/HEADER FROM* in your headers.
+- Check the sender name and the sending email address.
+- Use [authentication protocols](/en/docs/emails/outgoing-emails/set-up-spf-dkim-dmarc/).
+- The _ENVELOPE FROM_ in your headers must match the _FROM_ or _HEADER FROM_.
 
-## Addresses
+## Recipients
 
-- Delete addresses that do not exist or are idle.
-- Check for spelling errors in addresses.
+- Remove nonexistent or inactive addresses.
+- Check the addresses for spelling mistakes.
 - Avoid mass sending.
-- Fill-in the email addresses in the `Cc` (or `Cci`) fields rather than one after the other in the `To` field for a mail
-  shot.
+- When you send an email to a group, enter the email addresses in the `Cc` or `Bcc` field rather than one after the
+  other in the `To` field.
 
 ## Content
 
-- Avoid:
-  - HTML,
-  - using too much punctuation in succession,
-  - writing in red,
-  - writing in block capitals,
-  - using [spam words](https://blog.hubspot.com/blog/tabid/6307/bid/30684/The-Ultimate-List-of-Email-SPAM-Trigger-Words.aspx).
-- Pay attention to the email subject.
+- Avoid the following:
+  - HTML;
+  - too many punctuation marks in a row;
+  - red text;
+  - text in capital letters;
+  - [spam words](https://www.pme-web.com/wp-content/uploads/2014/08/Emailing-Guide-Ultime-des-Mots-Interdits-PME-Web.pdf).
+- Write a clear email subject.
 
-## Emailing
+## Email marketing
 
-Check that best practices are being followed by answering “yes” to the following questions:
+To check that you follow best practices, make sure that you can answer "yes" to the following questions:
 
-- has the recipient expressly agreed to receive these emails?
-- is there an unsubscribe link that is available, works and is easily identifiable?
+- Did the recipient explicitly agree to receive these emails?
+- Is an unsubscribe link available, easy to find, and working?
 
 ## Scoring system
 
-To avoid misuse and optimize the deliverability of emails sent by its servers, alwaysdata has always implemented a
-scoring system based on various criteria like the content and frequency of the messages sent.
+To prevent abuse and improve the deliverability of the emails sent by its servers, alwaysdata uses a scoring system.
+This system is based on several criteria, such as content analysis and sending frequency.
 
-The lower the score, the better the email will be rated and the sending accepted. In the Public Cloud, any email with a
-score higher than *3* will be blocked. In [Private Clouds](/en/docs/admin-billing/billing/private-cloud-prices), the
-default value is *5* and you can change it in the **SMTP > Settings** tab of your server. It cannot be disabled.
+The lower the score, the better the email is rated and the more likely it is to be sent. On the Public Cloud, any email
+with a score higher than _3_ is blocked. On the [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices/),
+the default value is _5_, and you can change it in the **SMTP > Settings** tab of your server. You can't disable the
+scoring system.
 
 > [!NOTE]
-> This note is only used to send the email from our servers. It has no incident in the management of the mail on the
-> recipient server side.
+> This score applies only to sending from our servers. It has no effect on how the recipient server handles the
+> message.
 
-Based on this scoring, the message will be sent via an IP address with a more or less good reputation. This way, by
-optimizing the quality of your emails and their content, you will have a better chance of avoiding your message being
-considered undesirable.
+Depending on this score, the message is sent from an IP address with a better or worse reputation. If you improve the
+quality of your emails and how you send them, your messages are less likely to be considered spam.
 
 This system uses [Rspamd](https://rspamd.com/) and a set of rules specific to alwaysdata.
 
-In order not to be dependent on abuse from other users being the same email server you can rent a [dedicated
-IP](/en/docs/web-hosting/dedicated-ip-addresses) in the **Advanced > IP Addresses** tab of the account. You will be
-asked to specify emails sent by this IP according to the rating they will have received by the antispam.
+To avoid depending on abuse by other users of the same email server, rent a [dedicated
+IP address](/en/docs/web-hosting/dedicated-ip-addresses/) in the **Advanced > IP addresses** tab of the account. You can
+then choose which emails this IP address sends, based on the score that the antispam gives them.
 
 ## Notes
 
-- The maximum size of emails sent is set at **50 Mbytes**.
+- The size limit of sent emails is **50 MB**.
 
 ---
-Test its delivrability: [Mail tester](https://www.mail-tester.com/?lang=en), [Experte.com](https://www.experte.com/spam-checker)
+Test your deliverability: [Mail tester](https://www.mail-tester.com/), [Experte.com](https://www.experte.com/spam-checker)

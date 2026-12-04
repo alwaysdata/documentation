@@ -1,24 +1,23 @@
 ---
-title: Improve its Web Performances
+title: Improve web performance
 eleventyNavigation:
-  key: Improve its Web Performances
-  parent: Customizing
+  key: Web performance
+  parent: Customization
   order: 2
 ---
 
-To optimize your applications and improve their accessibility, you can follow the advice of the [OPquast Checklist](https://checklists.opquast.com/en/qualiteweb/).
+To optimize your applications and improve access to them, you can follow the recommendations of
+[OPquast](https://checklists.opquast.com/en/qualiteweb/). We add the following recommendations:
 
-For backend optimizations, have a look at:
-
-- setting up indexes in database tables,
-- protecting its forms and cleaning up "trash" contents,
-- using a [HTTP cache](/en/docs/web-hosting/sites/customizing/http-cache).
+- Add indexes to database tables.
+- Protect your forms and clean up junk content.
+- Use an [HTTP cache](/en/docs/web-hosting/sites/customizing/http-cache/).
 
 External website analysis services:
 
 - [Pingdom](https://tools.pingdom.com/)
 
-External profiling services:
+External performance services:
 
-- [Blackfire](https://blackfire.io/) - [install guide on our servers](/en/docs/development/guides/blackfire)
-- [Tideways](https://tideways.com/) (PHP) - [install guide on our servers](/en/docs/development/guides/tideways)
+- [Blackfire](https://blackfire.io/): [installation guide on our servers](/en/docs/development/guides/blackfire/)
+- [Tideways](https://tideways.com/) (PHP): [installation guide on our servers](/en/docs/development/guides/tideways/)

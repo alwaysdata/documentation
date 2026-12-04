@@ -1,86 +1,83 @@
 ---
-title: Moving a Website
+title: Move a website
 eleventyNavigation:
-  key: Moving a Website
-  parent: Websites
+  key: Move a website
+  parent: Sites
   order: 12
 ---
 
 This article explains how to move a site to another alwaysdata account.
 
-To do this we will use the [SSH access](/en/docs/web-hosting/remote-access/ssh) rather than FTP which requires bringing
-the files back locally and then transferring them to the destination account.
+This procedure uses [SSH access](/en/docs/web-hosting/remote-access/ssh/) rather than FTP, because FTP requires you to
+download the files locally and then upload them to the target account.
 
-In our example, we will consider the following information:
+This example uses the following information:
 
-- Original account name: `foo`
-- Destination account name: `bar`
-- Original database name: `foo_base`
-- Destination database name: `bar_base`
-- The site is located in directory `$HOME/www/`
-- We will use the default SSH users and databases, i.e. the ones created when the accounts are opened (e.g. `foo` for
-  the *foo* account and `bar` for the *bar* account).
+- Source account name: `foo`
+- Target account name: `bar`
+- Source database name: `foo_base`
+- Target database name: `bar_base`
+- Site directory: `$HOME/www/`
+- You use the default SSH and database users, that is, the users created when the accounts were opened—for example,
+  `foo` for the _foo_ account and `bar` for the _bar_ account.
 
-## 1. Copying files
+## 1. Copy the files
 
-We will use the [scp](https://linux.die.net/man/1/scp) command after connecting in SSH mode to the **destination** account.
+Connect with SSH to the **target** account, and then use the [scp](https://linux.die.net/man/1/scp) command:
 
 ```sh
 bar@ssh:~$ scp -r foo@ssh-foo.alwaysdata.net:/home/foo/www/* ~/www/
 ```
 
-## 2. Importing the database
+## 2. Import the database
 
-This step is only necessary if your site is connected to a database.
+This step is necessary only if your site connects to a database.
 
-If both accounts use the same version of DBMS and belong to the same profile, you can use our [database
-duplication](/en/docs/web-hosting/databases/duplicate-database) functionality.
+If both accounts use the same DBMS version and belong to the same profile, then you can use our [database
+duplication](/en/docs/web-hosting/databases/duplicate-database/) feature.
 
-Otherwise, you can do it manually by creating the database on the *destination* account and then running the following commands:
+Otherwise, create the database on the _target_ account, and then run the following commands:
 
 - MySQL:
 
-    ```sh
-    bar@ssh:~$ mysqldump -u foo -p -h mysql-foo.alwaysdata.net foo_base > foo_base.sql
-    bar@ssh:~$ mysql -h mysql-bar.alwaysdata.net -u bar -p bar_base < foo_base.sql
-    bar@ssh:~$ rm foo_base.sql
-    ```
+```sh
+bar@ssh:~$ mysqldump -u foo -p -h mysql-foo.alwaysdata.net foo_base > foo_base.sql
+bar@ssh:~$ mysql -h mysql-bar.alwaysdata.net -u bar -p bar_base < foo_base.sql
+bar@ssh:~$ rm foo_base.sql
+```
 
 - PostgreSQL:
 
-    ```sh
-    bar@ssh:~$ pg_dump -U foo -W -h postgresql-foo.alwaysdata.net foo_base > foo_base.sql
-    bar@ssh:~$ psql -h postgresql-bar.alwaysdata.net -U bar -W -d bar_base < foo_base.sql
-    bar@ssh:~$ rm foo_base.sql
-    ```
+```sh
+bar@ssh:~$ pg_dump -U foo -W -h postgresql-foo.alwaysdata.net foo_base > foo_base.sql
+bar@ssh:~$ psql -h postgresql-bar.alwaysdata.net -U bar -W -d bar_base < foo_base.sql
+bar@ssh:~$ rm foo_base.sql
+```
 
 > [!NOTE]
-> In both cases, you will need to modify the configuration file of the previously copied site to point to the newly
-> imported database.
+> In both cases, edit the configuration file of the copied site so that it points to the newly imported database.
 
-## 3. Moving addresses
-
-> [!NOTE]
-> Only the *account owner* can initiate a transfer.
-
-Now what remains is to move the addresses that link the site and the automatically generated SSL certificate.
-
-1. Go to the **Web > Sites** section in the original account,
-
-2. Choose the **Transfer to another account** action,
-    ![](images/admin-panel_move-website-1.png)
-
-3. And follow the steps.
-    ![](images/admin-panel_move-website-2.png)
-
-WARNING: For websites using a command[^1], the transferred website MAY have its port changed.
+## 3. Move the addresses
 
 > [!NOTE]
-> A `.alwaysdata.net` address can not be transferred as it is linked to the account name.
+> Only the _account owner_ can start the transfer.
+
+Finally, move the addresses of the site and their auto-generated SSL certificate.
+
+1. Go to the **Web > Sites** section of the source account.
+2. Choose the **Transfer to another account** action.
+![](images/admin-panel_move-website-1.png)
+3. Follow the steps.
+![](images/admin-panel_move-website-2.png)
+
+**Warning**: for sites that use a command[^1], the port of the transferred site can change.
+
+> [!NOTE]
+> You can't transfer a `.alwaysdata.net` address, because it's linked to the account name.
 
 <!-- -->
 
-> [!TIP]
-> To move it to another of *their* accounts, simply provide their own email address.
+> [!TIP] Tip
+> To move the site to another one of _your_ accounts, enter your own email address.
 
-[^1]: Node.js, User program, Elixir and Deno types.
+[^1]: Node.js, User program, Elixir, and Deno sites.

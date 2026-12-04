@@ -6,19 +6,19 @@ eleventyNavigation:
   order: 1
 ---
 
- [CouchDB](https://couchdb.apache.org/) is a document-oriented noSQL database program.
+[CouchDB](https://couchdb.apache.org/) is a document-oriented NoSQL database management system (DBMS).
 
-In our example, we use the [SSH access](/en/docs/web-hosting/remote-access/ssh) and consider the following information:
+In this example, we use [SSH access](/en/docs/web-hosting/remote-access/ssh/) with the following information:
 
 - Account name: `[account]`
 - CouchDB directory: `/home/[account]/couchdb/`
 
 > [!NOTE]
-> Feel free to adjust according to your needs.
+> Adjust these values to your needs.
 
 ## Installation
 
-### Downloading and Compiling
+### Download and compile
 
 ```sh
 [account]@ssh:~$ mkdir couchdb
@@ -28,11 +28,11 @@ In our example, we use the [SSH access](/en/docs/web-hosting/remote-access/ssh) 
 [account]@ssh:~/couchdb$ make release
 ```
 
-Choose the *tar.gz* package of the latest version available from the [official CouchDB site](https://dlcdn.apache.org/couchdb/source/).
+Choose the *tar.gz* package of the latest version available on [the official CouchDB website](https://dlcdn.apache.org/couchdb/source/).
 
-### Configuring
+### Configuration
 
-Create a `local.ini` file in the `/home/[account]/couchdb` directory with the following directives:
+In the `/home/[account]/couchdb` directory, create a `local.ini` file with the following directives:
 
 ```ini
 [admins]
@@ -49,17 +49,17 @@ port = 5984
 > [!NOTE]
 > Replace `mysuperpassword` with the password of your choice.
 
-[Public Cloud](/en/docs/admin-billing/billing/public-cloud-prices) users will need to point the service to a port
-between 8300 and 8499 and modify this value in the configuration file.
+[Public Cloud](/en/docs/admin-billing/billing/public-cloud-prices/) users must make the service listen on a port
+between 8300 and 8499, and then change this value in the configuration file.
 
-### Service launch
+### Start the service
 
-Create a [service](/en/docs/web-hosting/services) with following details:
+Create a [service](/en/docs/web-hosting/services/) with the following details:
 
 - *Command*: `./bin/couchdb -couch_ini /home/[account]/couchdb/local.ini`
 - *Working directory*: `/home/[account]/couchdb/rel/couchdb`
 
-The address to connect to the CouchDB instance will be `services-[account].alwaysdata.net:[port]`. For example, to list
+The address to connect to the CouchDB instance is `services-[account].alwaysdata.net:[port]`. For example, to list
 the databases:
 
 ```sh
@@ -67,19 +67,18 @@ curl -X GET http://admin:mysuperpassword@services-[account].alwaysdata.net:[port
 ```
 
 > [!NOTE]
-> Replace `[port]` with the port indicated in the `local.ini` file.
+> Replace `[port]` with the port set in the `local.ini` file.
 
-### Firewall rule creation
+### Create the firewall rule
 
-[Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices) users will need to open the port by creating a
-[firewall rule](/en/docs/technical-specifications/configure-firewall) if they want to access it from the external
-network:
+To access the instance from outside, [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices/) users must
+open the port. To do so, create a rule on the [firewall](/en/docs/technical-specifications/configure-firewall/):
 
-|Title|Value|
-|---|---|
-|Protocol|UDP/TCP|
-|Type|ACCEPT|
-|Direction|Input|
-|Hosts|\<specify nothing>|
-|Ports|5984|
-|IP version|IPv4/IPv6|
+| Label | Value |
+| --- | --- |
+| Protocol | UDP/TCP |
+| Type | ACCEPT |
+| Direction | Inbound |
+| Hosts | \<leave empty> |
+| Ports | 5984 |
+| IP version | IPv4/IPv6 |

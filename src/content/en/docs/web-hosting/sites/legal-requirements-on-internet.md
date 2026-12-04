@@ -1,76 +1,74 @@
 ---
-title: Legal Requirements on Internet
+title: Legal requirements on the internet
 eleventyNavigation:
-  key: Legal Requirements on Internet
-  parent: Websites
+  key: Legal requirements on the internet
+  parent: Sites
   order: 97
 ---
 
-Website publishers in France, whether they are private individuals or companies entities acting in a personal or
-professional capacity, are required to comply with a number of precise legal requirements.
+In France, every website publisher, whether a natural or legal person and whether acting personally or professionally,
+must meet some specific legal requirements.
 
-## Legal statements
+## Legal notice
 
-The legal statements must appear clearly on any website. They protect web surfers, allowing them to identify and contact
-the one or more publishers of any website to ensure that their rights are respected.
+A website must display its legal notice clearly. The legal notice protects internet users and lets them identify and
+contact the publishers of any website to enforce their rights.
 
-### Companies
+### Legal person
 
-- corporate entity,
-- head office address,
-- phone number,
-- name of the director of publication.
+- Its company name
+- The address of its head office
+- A phone number
+- The name of the publication director
 
-**Private individuals** need only provide information on the host. This information is generally already accessible via
-the `whois` system.
+**Natural** persons only need to provide information about the hosting provider. This information is usually already
+available through the `whois` system.
 
-France's [Law for Trust in the Digital Economy of June
-2004](https://www.legifrance.gouv.fr/loda/id/LEGITEXT000005789847) (LCEN) plans to make available to web surfers an
-easily identifiable and accessible page comprising this legal information.
+The [French law for confidence in the digital economy of June
+2004](https://www.legifrance.gouv.fr/loda/id/LEGITEXT000005789847) (LCEN) requires that this legal information is
+available to internet users on an easy-to-find and accessible page.
 
-Publishers are liable for everything that is accessible on their website (including comments of all kinds that the
-publisher is required to control and moderate). They are required to implement some way (email address, contact form,
-etc.) for visitors to report any shocking or illegal content.
+Publishers are responsible for everything that is accessible on their site, including comments of all types, which the
+publisher must monitor and moderate. Publishers must provide visitors with a way to report shocking or illegal
+content—for example, an email address or a contact form.
 
-### Hosting
+### Hosting provider
 
-- corporate entity: SARL alwaysdata
-- address: 91 Rue du Faubourg Saint-Honoré, 75008 Paris, France
-- phone number: +33 1 84 16 23 49
+- Its company name: SARL alwaysdata
+- Its address: 91 Rue du Faubourg Saint-Honoré, 75008 Paris
+- Its phone number: +33 1 84 16 23 49
 
-Here is an example that can be placed on your website:
+You can add the following example to your site:
 
-> Host: this website is hosted by [alwaysdata](https://www.alwaysdata.com), a limited liability company with its head
-> office at 91 Rue du Faubourg Saint-Honoré, 75008 Paris, France (phone +33 1 84 16 23 49).
+> Hosting provider: this site is hosted by the limited liability company [alwaysdata](https://www.alwaysdata.com), whose
+> head office is at 91 rue du Faubourg Saint-Honoré, 75008 Paris (phone: +33 1 84 16 23 49).
 
 ## Personal data
 
-If a website records personal data (name, date of birth, address, social security number, etc.) on its members, it is
-required to *inform the people involved when they register* and it must state whether this data is optional or required,
-as well as how long the data is retained for. This does not generally apply to connection data (IP address, time of
-connection, etc.) so long as this data is only used for statistical purposes and retained for a reasonable period of
-time.
+If a site stores personal data about its members—for example, name, date of birth, address, or social security
+number—then it must _inform the people concerned when they register_. It must state whether this data is optional or
+mandatory, and how long the information is kept. This usually doesn't apply to connection data, such as IP addresses or
+connection times, if this data is used only for statistics and kept for a reasonable time.
 
-The website should allow people to *change information* relating to them (whether via a dedicated interface or simply by
-email) and inform them of this right.
+The site must let people _change the information_ about them, through a dedicated interface or by email, and inform
+them of this right.
 
-## CNIL declaration
+## Declaration to the CNIL
 
-A declaration to [CNIL the French National Technologies and Civil Liberties Commission](http://www.cnil.fr) when the
-website records personal data is no longer mandatory since
-[GDPR](https://www.cnil.fr/fr/reglement-europeen-protection-donnees) came into force. Depending on your project, a [data
-protection impact analysis](https://www.cnil.fr/fr/RGPD-analyse-impact-protection-des-donnees-pia) may be necessary.
+Since the [GDPR](https://www.cnil.fr/fr/reglement-europeen-protection-donnees), a site that stores personal
+information about people no longer needs to declare it to the CNIL ([Commission Nationale de l'Informatique et des
+Libertés](http://www.cnil.fr)). Depending on your project, you might need a [data protection impact assessment
+(DPIA)](https://www.cnil.fr/fr/RGPD-analyse-impact-protection-des-donnees-pia).
 
-## E-commerce
+## Online commerce (e-commerce)
 
-A company involved in e-commerce (whether for goods or services) is required to state, in addition to the usual legal
-statements, whether the *prices displayed* are *exclusive of tax* or *inclusive of tax* and whether *shipping charges*
-are included.
+In addition to the usual legal notice, a company that sells goods or services online must state whether the _displayed
+prices_ _exclude_ or _include taxes_, and whether _shipping costs_ are included.
 
-If the company is subject to VAT, then their *EU VAT number* must be clearly visible. Further, it is up to the company
-to ensure that on-line payments are secure.
+If the company is subject to VAT, then it must display its _intra-community VAT number_ visibly. The company must also
+make sure that online payment is secure.
 
-E-commerce websites must make their *terms of sale* available in addition to the actual legal statements to show a
-certain amount of information specific to their e-commerce business: a display of prices, delivery lead times,
-conditions for withdrawing from a sale, compliance with France's consumer protection [Loi
-Chatel](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000017785995&dateTexte=) especially.
+E-commerce sites must provide _general terms and conditions of sale_ in addition to the legal notice itself. These
+terms contain information specific to their activity as a merchant site—for example, price display, delivery times,
+withdrawal conditions, and compliance with the [Chatel
+law](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000017785995&dateTexte=).

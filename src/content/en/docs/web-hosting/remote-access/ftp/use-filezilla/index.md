@@ -1,29 +1,29 @@
 ---
-title: Uploading Files with FileZilla
+title: Upload files with FileZilla
 eleventyNavigation:
-  key: Uploading Files with FileZilla
+  key: Upload files with FileZilla
   parent: FTP
   order: 5
 ---
 
-[Connection information reminder](/en/docs/web-hosting/remote-access/ftp#connecting-with-ftp)
+[Login details reminder](/en/docs/web-hosting/remote-access/ftp/#connect-with-ftp)
 
 [FileZilla](https://filezilla-project.org/) is a free FTP client that works on all operating systems.
 
-In our example, we are using the account `test` and its primary FTP user. Replace it with your personal login information.
+This example uses the `test` account and its main FTP user. Replace them with your own login details.
 
-- Go to **Files > Site manager > New site**
+- Go to **File > Site Manager > New site**.
 
 ![](images/site-manager.png)
 
-- Enter your login information (hostname, username, and port) and then click on **Connect**
-- Enter your password
+- Enter your login details (hostname, login, and port), and then click **Connect**.
+- Enter your password.
 
 ![](images/password.png)
 
-- The connection is established, and now you can simply drag and drop files from the **Local Site** directory to the
-  **Remote Site** directory.
+- After the connection succeeds, drag and drop files from the **Local site** directory to the **Remote site**
+  directory.
 
 ![](images/interface.png)
 
-Put the files directly into the `www` directory.
+Put the files directly in the `www` directory.

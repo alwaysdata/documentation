@@ -1,13 +1,13 @@
 ---
-title: alwaysdata IP Addresses Ranges
+title: alwaysdata IP address ranges
 eleventyNavigation:
-  key: IP Addresses Ranges
-  parent: Technical Specifications
+  key: IP ranges
+  parent: Technical specifications
   order: 5
 ---
 
 
-Here are the IP address ranges that applications can allow to run:
+Applications can allow the following IP address ranges to work:
 
 ```txt
 185.31.40.0/22

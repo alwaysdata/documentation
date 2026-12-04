@@ -1,51 +1,51 @@
 ---
-title: Admin Directory Overview
+title: "Admin directory: Overview"
 eleventyNavigation:
-  key: Admin Directory
-  parent: Remote Access
+  key: "Admin directory: Overview"
+  parent: Remote access
   order: 5
 ---
 
-Every account have a `/home/[account]/admin` directory, accessible in [FTP](/en/docs/web-hosting/remote-access/ftp),
-[SSH](/en/docs/web-hosting/remote-access/ssh), [SFTP](/en/docs/web-hosting/remote-access/sftp) or
-[WebDAV](/en/docs/web-hosting/remote-access/webdav).
+Every account contains a `/home/[account]/admin` directory at its root. You can access it with
+[FTP](/en/docs/web-hosting/remote-access/ftp/), [SSH](/en/docs/web-hosting/remote-access/ssh/),
+[SFTP](/en/docs/web-hosting/remote-access/sftp/), or [WebDAV](/en/docs/web-hosting/remote-access/webdav/).
 
-It contains:
+This directory contains the following items:
 
-- _mail_: [NFS](https://en.wikipedia.org/wiki/Network_File_System) mounting (Public Cloud) or symbolic links (Private
-  Cloud) to the account [mailboxes](/en/docs/emails/),
-- _config_,
-- _data_ : stores [WebDAV](/en/docs/web-hosting/remote-access/webdav) configuration files,
-- _logs_,
-- _tmp_: temporary storage for your apps (we _strongly_ recommend using this instead of `/tmp`),
-- _backup_: read-only NFS mounting for [backups](/en/docs/web-hosting/backups) which are NOT stored locally.
+- _mail_: [NFS](https://en.wikipedia.org/wiki/Network_File_System) mount (Public Cloud) or symbolic link (Private
+  Cloud) of the [emails](/en/docs/emails/)
+- _config_
+- _data_: stores [WebDAV](/en/docs/web-hosting/remote-access/webdav/) configuration files
+- _logs_
+- _tmp_: stores the temporary files of your applications (replaces /tmp)
+- _backup_: NFS mount of the [backups](/en/docs/web-hosting/backups/), which are NOT stored locally
 
 > [!NOTE]
-> This `admin` directory is **not** dedicated to storing your own files.
+> This directory is NOT meant to store your files.
 
 ## config
 
-This directory hosts Apache, uWSGI or languages configuration files. You can access it **read-only**. Changes are made
-directly in your alwaysdata administration interface, in the **Environment**, **Web > Configuration** or **Web > Sites**
-menus.
+This directory hosts the configuration files of Apache, uWSGI, and languages. You have **read-only** access to it. You
+make changes directly in the administration interface, in the **Environment**, **Web > Configuration**, or **Web >
+Sites** tabs.
 
 ## logs
 
-It also gathers different types of logs:
+This directory collects several types of logs:
 
-- _http_: access to your [websites](/en/docs/web-hosting/sites),
-- _sites_: launches, shutdowns and failures of "upstream" web servers,
-- _jobs_: achievements of your [scheduled tasks](/en/docs/web-hosting/tasks),
-- _services_: achievements of your [services](/en/docs/web-hosting/services),
-- _apache_: a log for all applications using this web server (PHP and Apache custom),
-- _php_: a log for all applications using the PHP scripting language,
-- _uwsgi_: a log for every application (Python WSGI, Ruby Rack and Ruby on Rails <= 2.x).
+- _http_: access to your [sites](/en/docs/web-hosting/sites/)
+- _sites_: starts, stops, and failures of the "upstream" web servers
+- _jobs_: runs of your [scheduled tasks](/en/docs/web-hosting/tasks/)
+- _services_: runs of your [services](/en/docs/web-hosting/services/)
+- _apache_: one log for all of the applications that use this web server (PHP and Custom Apache)
+- _php_: one log for all of the applications that use the PHP programming language
+- _uwsgi_: one log for each application (Python WSGI, Ruby Rack, and Ruby on Rails <= 2.x)
 
-The alwaysdata administration's interface presents an excerpt of these logs (**Logs** - 📄).
+The administration interface shows an excerpt of these logs (**Logs** - 📄).
 
 > [!NOTE]
-> A **retention period** of logs can be set up for each account via the **Advanced > Logs** menu. For Private Cloud it
-> is possible to do it at the server level in its **HTTP** menu.
-> _All logs (http, sites, jobs...) will be deleted once the desired period has passed._
+> You can set a log **retention period** for each account in the **Advanced > Logs** menu. On the Private Cloud, you
+> can also set it at the server level, in the **HTTP** menu of the server.
+> _After the retention period ends, all logs (http, sites, jobs, and others) are deleted._
 
-Only _apache_, _php_ and _uwsgi_ logs from the ongoing month are counted into the account's disk space quota.
+Only the _apache_, _php_, and _uwsgi_ logs of the current month count toward the disk space quota of an account.

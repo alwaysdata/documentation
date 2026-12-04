@@ -71,7 +71,7 @@ vite.
 Dès maintenant, en ouvrant un nouveau compte mutualisé ou serveur dédié. Pour les anciens clients, il va falloir
 patienter encore un peu : nous préparons la phase de migration qui démarrera dans les prochaines semaines, en même temps
 d'ailleurs que la migration vers [notre propre infrastructure
-matérielle](/fr/blog/2014-02-17/alwaysdata-becomes-independent) (pour les mutualisés les plus anciens). Chaque client
+matérielle](/fr/blog/2014-02-17-alwaysdata-becomes-independent/) (pour les mutualisés les plus anciens). Chaque client
 sera prévenu par email au préalable et aura à sa disposition :
 
 - une page de documentation listant les changements majeurs susceptibles de provoquer des incompatibilités ;

@@ -1,7 +1,7 @@
 ---
 title: Troubleshooting
 eleventyNavigation:
-  key: Domains - Troubleshooting
+  key: Domain troubleshooting
   parent: Domains
   order: 99
 ---
@@ -10,57 +10,58 @@ eleventyNavigation:
 
 ### "2304: Object status prohibits operation", "Transfer Prohibited from Registry Request" or "2308: Data management policy violation (domain [example.org] has invalid status (clientTransferProhibited))"
 
-Domain protected against transfers a `whois` [^1] will return:
+The domain is protected against transfers. A `whois` [^1] returns the following:
 
 ```txt
 Domain Status: clientTransferProhibited
 ```
 
-The protection needs to be eliminated with the current registrar.
+You must remove the protection at the current registrar.
 
 ### "Invalid Authorization Code"
 
-Check that no typos were made when rekeying the authorization code or generate a new authorization code.
+Check that you copied the authorization code without typos, or generate a new authorization code.
 
 > [!NOTE]
-> To generate a new one for an outgoing transfer, contact our [support](https://admin.alwaysdata.com/support/add).
+> To generate a new code for an outgoing transfer, contact our [support](https://admin.alwaysdata.com/support/add/).
 
 ### "Registry error - 2308: Data management policy violation (domain expired)"
 
-Domain expired, renew it before starting the transfer again.
+The domain expired. Renew it before you start the transfer again.
 
 ### "Transfer Refused by Registrar (Queue Message #[id])"
 
-The current registrar blocked the transfer. Contact them to determine the reason before starting the transfer again.
+The current provider of the domain blocked the transfer. Contact them to find out why before you start the transfer
+again.
 
 ## Change of owner
 
 ### "Max waiting duration for owner responses (15 days) reached"
 
-A change of owner needs to be accepted by both the former and the new owner within 15 days. Check the email addresses of
-both contacts.
+Both the old owner and the new owner must accept a change of owner within 15 days. Check the email addresses of both
+contacts.
 
-## Domain suspended by ICANN
+## Suspended domain
 
-Many registries verify domain owners' email addresses to ensure they are functioning correctly. This verification email
-is sent by `noreply@domainnameverification.net`.
+Many registries verify the email addresses of domain owners to make sure that they work. This verification email is
+sent by `noreply@domainnameverification.net`.
 
-For domains managed by [ICANN](https://www.icann.org/), in particular, owners have 15 days to validate their email address.
+For domains managed by [ICANN](https://www.icann.org/), in particular, owners have 15 days to validate the email.
 
-A `whois` will show the following message: `Domain Status: clientHold`
+A `whois` shows the following message: `Domain Status: clientHold`
 
-From the administration panel, the following message - **Domains > Details of [example.org] - 🔎 > Status** tab - lets
-you send the email:
+In the administration interface, the following message in the **Domains > Details of [example.org] - 🔎 > Status** tab
+lets you send the email again:
 
 ```txt
-This domain has been suspended by ICANN because its owner did not confirm their email address before the deadline following its creation, transfer, or change of ownership.
+ICANN suspended this domain because its owner didn't confirm their email address before the deadline after its creation, transfer, or change of owner.
 ```
 
-If you are not sure of the email address, you can change it in the owner's contact information from the **Domains >
-Details of [example.org] - 🔎 > MODIFY** (oposite **Owner**).
+If you aren't sure about the email address, then you can change it in the details of the owner contact, in the
+**Domains > Details of [example.org] - 🔎 > Edit** menu (next to **Owner**).
 
 ## Links
 
-- [Glossary of EPP status codes](https://www.icann.org/resources/pages/epp-status-codes-2014-06-16-en)
+- [EPP status codes glossary](https://www.icann.org/resources/pages/epp-status-codes-2014-06-16-en)
 
-[^1]: More information on [whois](https://en.wikipedia.org/wiki/WHOIS)
+[^1]: For more information, see [whois](https://en.wikipedia.org/wiki/WHOIS).

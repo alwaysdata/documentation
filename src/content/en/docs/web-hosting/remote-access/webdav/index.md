@@ -2,51 +2,48 @@
 title: WebDAV
 eleventyNavigation:
   key: WebDAV
-  parent: Remote Access
+  parent: Remote access
   order: 4
 ---
 
-WebDAV stands for [Web-based Distributed Authoring and Versioning](http://www.webdav.org/) and it allows users to
-collaboratively modify and manage files on remote web servers.
+WebDAV, for [Web-based Distributed Authoring and Versioning](http://www.webdav.org/), lets users edit and manage files
+on remote web servers collaboratively.
 
-- [WebDAV - API](https://api.alwaysdata.com/v1/webdav/doc/)
-- [Create a WebDAV user](/en/docs/web-hosting/remote-access/webdav/create-a-webdav-user)
+- [API - WebDAV](https://api.alwaysdata.com/v1/webdav/doc/)
+- [Create a WebDAV user](/en/docs/web-hosting/remote-access/webdav/create-a-webdav-user/)
 
-## Connecting with WebDAV
+## Connect with WebDAV
 
 |Information||
 |---|---|
 |Host|webdav-[account].alwaysdata.net|
 |Ports|80 (HTTP) or 443 (HTTPS)|
-|Identifier|assigned **user** (**[account]**) and **password**|
+|Login|**user** (**[account]**) and the associated **password**|
 
-These users can be configured in the **Remote access > WebDAV** tab in your alwaysdata administration interface.
-
+You can configure these users in the **Remote access > WebDAV** tab of the administration interface.
 ![](admin-panel_list-webdav-users.png)
 
-### With Windows
+### On Windows
 
-1. Right click on the **Workstation** or **Computer** icon,
+1. Right-click the **My Computer** or **Computer** icon.
+2. Select **Map network drive**. In the _Folder_ field, enter the following URL:
+    - on Vista and later: `https://webdav-[account].alwaysdata.net/`
+3. Select _Connect using different credentials_, and then enter the credentials of the WebDAV user. Confirm, and then
+   click _Finish_.
 
-2. Choose **Connect a network drive**. From the *Folder* field, specify:
-    - in Vista and higher: `https://webdav-[account].alwaysdata.net/`
+### On macOS
 
-3. Click on *Connect* under a different user name, then enter your identifiers. Validate and click on *Finish*.
+1. In the **Finder**, select _Go > Connect to Server_.
+2. In the _Server Address_ field, enter `https://webdav-[account].alwaysdata.net/`.
+3. Click _Connect_, and then click _Connect_ in the second dialog to continue. As "Registered User", enter the name and
+   password of the WebDAV user, and then click _Connect_.
 
-### With macOS
+### With rclone (Linux or macOS)
 
-1. From the **Finder**, choose *Go > Connect to server*,
+[**rclone**](https://rclone.org/) is a tool that syncs and manages files on cloud storage services and network shares,
+including WebDAV.
 
-2. From the *Server address* field, enter `https://webdav-[account].alwaysdata.net/` ;
-
-3. Click on *Connect*.
-
-### With rclone (Linux / macOS)
-
-[**rclone**](https://rclone.org/) is a powerful tool for synchronizing and managing files on cloud storage services and
-network shares, including WebDAV.
-
-#### Installation
+#### Install rclone
 
 Download and install rclone:
 
@@ -67,7 +64,7 @@ $ sudo dnf install rclone
 $ brew install rclone
 ```
 
-#### Configuration
+#### Configure rclone
 
 Create an interactive rclone configuration:
 
@@ -75,17 +72,17 @@ Create an interactive rclone configuration:
 rclone config
 ```
 
-Select the option to create a new remote and choose the **webdav** type. Then:
+Select the option to create a new remote, and then select the **webdav** type. Then, follow these steps:
 
-1. Name your remote (e.g., `alwaysdata`);
-2. Enter your WebDAV server URL: `https://webdav-[account].alwaysdata.net/`;
-3. Enter your WebDAV identifier (format: `[account](…)`);
-4. Enter your WebDAV password;
-5. Confirm the settings and save the configuration.
+1. Name your remote—for example, `alwaysdata`.
+2. Enter the URL of your WebDAV server: `https://webdav-[account].alwaysdata.net/`.
+3. Enter your WebDAV login, in the `[account](_…)` format.
+4. Enter your WebDAV password.
+5. Confirm the settings, and then save the configuration.
 
-#### Usage
+#### Use rclone
 
-Once configured, you can:
+After you configure rclone, you can do the following actions:
 
 **List files:**
 
@@ -100,12 +97,12 @@ mkdir -p ~/alwaysdata
 rclone mount [--daemon] --vfs-cache-mode writes alwaysdata: ~/alwaysdata
 ```
 
-The `--daemon` option runs the process as a daemon and returns the shell.
-If you encounter the error
-`Fatal error: failed to mount FUSE fs: fusermount: exec: "fusermount": executable file not found in $PATH`, install the
-`fuse3` package.
+The `--daemon` option runs the process as a daemon and returns control to the terminal.
+If you get the
+`Fatal error: failed to mount FUSE fs: fusermount: exec: "fusermount": executable file not found in $PATH` error, then
+install the `fuse3` package.
 
-**Synchronize files:**
+**Sync files:**
 
 ```sh
 # Download from alwaysdata
@@ -116,4 +113,5 @@ $ rclone sync ~/Documents/ alwaysdata:/
 ```
 
 > [!NOTE]
-> Replace `webdav-[account].alwaysdata.net` with your WebDAV hostname available from **Remote access > WebDAV**.
+> Replace `webdav-[account].alwaysdata.net` with your WebDAV hostname, which is available in **Remote access >
+> WebDAV**.

@@ -1,22 +1,23 @@
 ---
-title: SMTP Relay
+title: SMTP relay
 eleventyNavigation:
-  key: SMTP Relay
-  parent: Outgoing Emails
+  key: SMTP relay
+  parent: Outgoing emails
   order: 10
 ---
 
-The SMTP relay service makes it possible to use an external third-party server to send emails. This may be used, for instance:
+An SMTP relay lets you use an external third-party server to send emails. For example, an SMTP relay is useful to do
+the following:
 
-- to not affect the reputation of your alwaysdata server;
-- benefit from specialist services.
+- protect the reputation of your alwaysdata server;
+- use specialized services.
 
-This option is available on alwaysdata's [Private Cloud offers](/en/docs/admin-billing/billing/private-cloud-prices).
+This option is available on the alwaysdata [Private Cloud plans](/en/docs/admin-billing/billing/private-cloud-prices/).
 
-## Installation
+## Set up an SMTP relay
 
-In the **SMTP > Parameters** menu of your server, fill in the login information of the SMTP relay you have chosen.
+Go to the **SMTP > Settings** menu of your server, and then enter the authentication information of the SMTP relay.
 
 ![](images/smtp-parameters.png)
 
-All the emails that are supposed to be sent from the server will now be sent from the relay server.
+All of the emails sent by the server then go through the relay server.

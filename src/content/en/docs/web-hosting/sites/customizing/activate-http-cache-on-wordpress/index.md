@@ -1,29 +1,30 @@
 ---
-title: Activate the HTTP cache on WordPress
+title: Enable the HTTP cache on WordPress
 eleventyNavigation:
   key: WordPress and HTTP cache
-  parent: Customizing
+  parent: Customization
   order: 6
 ---
 
-1. Install the [WP Super Cache](https://wordpress.org/plugins/wp-super-cache/) plugin in the WordPress administration
-   interface. Activate it, then the cache in its settings:
+1. In the WordPress administration interface, install the
+   [WP Super Cache](https://wordpress.org/plugins/wp-super-cache/) plugin. Activate the plugin, and then enable caching
+   in its settings:
 
    ![](images/activate-wp-cache.png)
 
-   Numerous settings can be modified later.
+   You can change several settings later.
 
-2. Activate the [HTTP cache](/en/docs/web-hosting/sites/customizing/http-cache) on the website in **Web > Sites > Modify
-   the [site] - ⚙️ > Cache**.
+2. Enable the [HTTP cache](/en/docs/web-hosting/sites/customizing/http-cache/) on the site in **Web > Sites > Edit the
+   [site] - ⚙️ > Cache**.
 
-3. Check whether the cache is activated:
+3. Check that the cache is enabled:
 
-- once on the WordPress home page, open the developer panel on your browser, under the *Network* menu. Search for the
+- On the WordPress home page, open the developer tools of your browser, and then open the *Network* tab. Search for the
   `Age` header.
 
 ![](images/result.png)
 
-- or by using `curl -I`:
+- Or use `curl -I`:
 
 ```sh
 $ curl -I https://httpcache.alwaysdata.net
@@ -38,4 +39,4 @@ content-type: text/html; charset=UTF-8
 via: 2.0 alproxy
 ```
 
-If your site returns the header `cache-control: max-age=0`, it is not cached.
+If your site returns the `cache-control: max-age=0` header, then the site isn't cached.

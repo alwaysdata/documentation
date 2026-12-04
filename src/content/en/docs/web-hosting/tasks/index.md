@@ -1,30 +1,30 @@
 ---
-title: Scheduled Tasks
+title: Scheduled tasks
 eleventyNavigation:
-  key: Scheduled Tasks
-  parent: Web Hosting
+  key: Scheduled tasks
+  parent: Web hosting
   order: 6
 ---
 
-Web apps or services sometimes need to periodically run tasks, commands or call up URLs with no user interaction. To
-manage them you should create a scheduled task.
+Web apps or services sometimes need to run tasks periodically, such as commands or URL calls, without any user
+interaction. To do this, create a scheduled task.
 
-Our platform is based on [Debian](https://www.debian.org/) and its [crontab](https://en.wikipedia.org/wiki/Cron) but
-allows them to be directly managed from our administration panel - menu **Advanced > Scheduled tasks** - making their
-use easier.
+Our platform relies on [Debian](https://www.debian.org/) and its [crontab](https://en.wikipedia.org/wiki/Cron), but it
+lets you manage scheduled tasks directly in the **Advanced > Scheduled tasks** tab of the administration interface,
+which makes them easier to use.
 
-Several kinds of information need to be provided:
+Provide the following information:
 
-- the one or more commands that you wish to run or the URLs you wish to request. Email addresses can also be provided to
-  receive error reports[^1] (separated by a space).
+- The commands that you want to run, or the URLs that you want to request. You can also enter email addresses,
+  separated by a space, to receive error reports[^1].
 
 ![](images/admin-panel_create-task_type.png)
 
-- the SSH environment
+- The SSH environment
 
 ![](images/admin-panel_create-task_environment.png)
 
-- the task frequency: you can specify a fixed time or an interval
+- The frequency of your task: you can specify a fixed time or an interval
 
 ![](images/admin-panel_create-task_frequency.png)
 
@@ -32,50 +32,51 @@ Several kinds of information need to be provided:
 
 ## Use scheduled tasks
 
-- The minimum interval is one minute,
-- There is no maximum execution duration,
-- If the task is scheduled at a certain frequency but the execution of the previous task is not finished, the current
-  one will be ignored,
-- Tasks are started during the set minute. In other words a task scheduled to start every day at 6:30 will start between
-  6:30:00 and 6:30:59.
-- A log is created automatically and is available from the `/home/[account]/admin/logs/jobs/` directory. It gives you
-  the start and end of the task.
-  - An extract of these logs is presented in the administration panel (**Logs** - 📄).
-  - email addresses provided to receive error reports do not replace these logs.
-- Current processes are accessible via the **Advanced > Processes > Scheduled Tasks** menu.
-- For *Command* type tasks, the language versions used by default are those specified in the **Environment** menu of the
-  administration panel. It is possible to choose another version using the *Environment variables*.
+- The minimum interval is one minute.
+- There is no maximum run time.
+- If the previous run of a task isn't finished when the next run is due, then the next run is skipped.
+- Tasks start within the set minute. For example, a task scheduled every day at 6:30 starts between 6:30:00 and
+  6:30:59.
+- A log is created automatically in the `/home/[account]/admin/logs/jobs/` directory. It records the starts and stops
+  of the task.
+  - The administration interface shows an excerpt of these logs (**Logs** - 📄).
+  - The email addresses set to receive error reports don't replace these logs.
+- To see the running processes, go to the **Advanced > Processes > Scheduled tasks** menu.
+- For tasks of the *Command* type, the default language versions are the ones set in the **Environment** menu of the
+  administration interface. To select another version, use the *Environment variables*.
 
 > [!NOTE]
-> If your script needs to allow some IPs, allow these [IP adresses ranges](/en/docs/technical-specifications/ip-ranges).
+> If your script needs to allow some IP addresses, then allow these
+> [IP address ranges](/en/docs/technical-specifications/ip-ranges/).
 
-[Public Cloud](/en/docs/admin-billing/billing/public-cloud-prices) users:
+[Public Cloud](/en/docs/admin-billing/billing/public-cloud-prices/) users:
 
-- The consumption should remain reasonable. If the scheduled task is major processing, then reduce its frequency.
+- Resource usage must stay reasonable. If the scheduled task is a heavy process, then reduce its frequency.
 
-[Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices) users:
+[Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices/) users:
 
-- Even if it is not advisable, they have also access to the `crontab -e` command. The two systems are separate.
+- The `crontab -e` command is also available, although we don't recommend it. The two systems are separate.
 
 ## Troubleshooting
 
-- `source venv/bin/activate && python` is specific to [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) and can't
-  function. To replace by `venv/bin/python`,
-- Shortcuts with an **@** - examples *@hourly* or *@reboot* - are not accepted (non-standard syntax),
-- They use the default language versions of the accounts (defined in **Environment**). To use others, specify them in
-  the *Environment variables* field.
+- `source venv/bin/activate && python` is specific to [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) and
+  can't work. Replace it with `venv/bin/python`.
+- Shortcuts that start with **@**, such as *@hourly* or *@reboot*, aren't accepted, because their syntax isn't
+  standard.
+- Scheduled tasks use the default language versions of the account, set in **Environment**. To use other versions, set
+  them in the *Environment variables* field.
 
 ## Examples
 
 ### WordPress
 
-Every ten minutes, the [WordPress](https://developer.wordpress.org/cli/commands/cron/event/run/) tool starts to run the
-scheduled tasks:
+Run the [WordPress](https://developer.wordpress.org/cli/commands/cron/event/run/) tool every ten minutes to run the
+WordPress scheduled tasks:
 
-alwaysdata administration panel:
+alwaysdata administration interface:
 
-- *value*: `php /home/[account]/wordpress/htdocs/wp cron event run --due-now`
-- *frequency*: second choice - Every 10 minutes
+- *Value*: `php /home/[account]/wordpress/htdocs/wp cron event run --due-now`
+- *Frequency*: Every 10 minutes (second option)
 
 Equivalent crontab syntax:
 
@@ -85,13 +86,13 @@ Equivalent crontab syntax:
 
 ### tt-rss
 
-[Refreshing an RSS backend](https://git.tt-rss.org/fox/tt-rss.wiki.git/tree/UpdatingFeeds.md#n58) with TT-rss, every day
+[Refresh an RSS backend](https://git.tt-rss.org/fox/tt-rss.wiki.git/tree/UpdatingFeeds.md#n58) with tt-rss, every day
 at 10:30:
 
-alwaysdata administration panel:
+alwaysdata administration interface:
 
-- *value*: `php /home/[account]/tt-rss/update.php --feeds --quiet`
-- *frequency*: first choice - Every day at 10:30
+- *Value*: `php /home/[account]/tt-rss/update.php --feeds --quiet`
+- *Frequency*: Every day at 10:30 (first option)
 
 Equivalent crontab syntax:
 
@@ -99,4 +100,4 @@ Equivalent crontab syntax:
 30 10 * * * php /home/[account]/tt-rss/update.php --feeds --quiet
 ```
 
-[^1]: A report is sent when the return code is different from 0. If the task is not executed, no email is sent.
+[^1]: A report is sent when the exit code isn't 0. If the task doesn't run, then no email is sent.

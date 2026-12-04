@@ -1,119 +1,119 @@
 ---
-title: "Private Cloud: Required Migrations Procedure"
+title: "Private Cloud: mandatory migration process"
 eleventyNavigation:
-  key: Required Migrations Procedure
-  parent: Migrate on Private Cloud
+  key: Mandatory migration process
+  parent: Private Cloud migration process
 ---
 
-These migrations are done in four hands with the [support](https://admin.alwaysdata.com/support/).
+You perform these migrations together with our [support](https://admin.alwaysdata.com/support/).
 
-## Encouraged
+## Recommended
 
-### Step 1 - Accounts preparation
+### Step 1: Make the required changes
 
-The user prepares the migrations for all accounts following the recommendations of the documentation page (like in
-Public Cloud). It is possible to go back to correct problematic behaviors.
+The user prepares all of the accounts on the server by following the recommendations of the documentation page (as on
+the Public Cloud). The user can roll back to fix problematic behavior.
 
-This step is used to test the migration of databases, verify the connection settings of your software...
+This step lets the user test moving the databases, check the connection settings of their software, and so on.
 
-> Tests servers are available for databases.
+> Test servers are available for databases.
 
-Once the migration of an account to the transit server is completed, it will also be possible to perform a rollback and
-temporarily switch it back to the old infrastructure in case of an issue.
+After an account is migrated to the transit server, the user can also roll back and *temporarily* move the account
+back to the old infrastructure if there's an issue.
 
 ![](images/migration-1.png)
 
 ## Mandatory
 
-### Step 2 - Transit server request
+### Step 2: Request the transit server
 
-**All accounts are ready.** The user has to contact the support to prepare the transit server.
+**All accounts are ready.** The user must contact support so that support prepares a transit server.
 
 ![](images/migration-2.png)
 
-### Step 3 - Transit server installation
+### Step 3: Install the transit server
 
-The support team prepares the transit server with a configuration equivalent to the client's server. This installation
-can take several hours and precopy files and mails in the transit server.
+Support prepares a transit server with a configuration equivalent to the customer server. The installation can take
+several hours, and it precopies files and emails to the transit server.
 
-> This step depends on the availability of transit servers matching the client server configuration at the of the
-> request. **Users may therefore have to wait until a server is released.**
+> This step depends on the availability of transit servers that match the configuration of the customer server on the
+> day of the request. **There can be a wait.**
 
 ![](images/migration-3.png)
 
-### Step 4 - Accounts migration to the new architecture
+### Step 4: Migrate the accounts to the new infrastructure
 
-The transit server is ready. The user can migrate the accounts - one by one - in the transit server, via the
-**Migrations** menu of the server's panel or the **Advanced > Migrations** menu of the account's panel.
+The transit server is ready. The user can migrate their accounts, one by one, to the transit server, in the
+**Migrations** menu of the server interface or in the **Advanced > Migrations** menu of the account interface.
 
-> The user is **independent** in this step. He can perform his migrations whenever he wants.
+> The user is **autonomous** during this step and can perform the migrations whenever they want.
 
-The migration entails a downtime per account of a few seconds to a few hours; depending on the size of each account
-(especially databases). Usually there is one minute of downtime per gigabyte of databases.
+The migration causes downtime for each account, from a few seconds to a few hours, depending on the size of each
+account (especially its databases). Expect about one minute of downtime per gigabyte of databases.
 
 ![](images/migration-4.png)
 
-> [!TIP]
-> No need to change the IP - *A and AAAA records* - for domains that do not use alwaysdata's DNS. The client server will
-> do the redirection transparently.
+> [!TIP] Tip
+> For domains that don't use alwaysdata DNS servers, you don't need to change the IP address (*A and AAAA records*).
+> The customer server transparently redirects traffic.
 
-### Step 5 - After migration verifications
+### Step 5: Check after the migration
 
-The user can make application changes once an account is migrated if necessary.
+After an account is migrated, the user can make application changes if needed.
 
-> It is also possible to perform a rollback and *temporarily* switch back to the old infrastructure in case of an issue.
+> The user can also roll back and *temporarily* move back to the old infrastructure if there's an issue.
 
-Once all the accounts have been migrated, he contacts support so that they can reinstall the client server.
+After all of the accounts are migrated, the user contacts support so that support reinstalls the server.
 
 ![](images/migration-5.png)
 
-### Step 6 - Client server reinstallation
+### Step 6: Reinstall the customer server
 
-**All accounts are migrated in the new software architecture and are in the transit server.**
+**All accounts are migrated to the new software infrastructure and are on the transit server.**
 
-The support reinstalls the client server to run it on the new architecture. This can take several hours and precopy
-files and emails.
+Support reinstalls the customer server so that it runs on the new infrastructure. This can take several hours, and it
+precopies files and emails.
 
-> The temporary rollback is no longer possible.
+> Temporary rollback is no longer possible after this step.
 
 ![](images/migration-6.png)
 
 > [!NOTE]
-> Reinstalling the server takes several hours. During this operation, the server's IP addresses will be rerouted to the
-> transit server to keep the services available. A short downtime for these IPs (lasting around a minute) will however
-> need to be allowed for. *If the user exploits our DNS servers, the traffic will always be redirected in no-time to the
-> transit server's IP addresses to prevent any down time.*
+> During this operation, the IP addresses of the customer server are rerouted to the transit server, so that the
+> services stay accessible. However, expect a short downtime of these IP addresses (about one minute). *If the user
+> uses the alwaysdata DNS servers, then traffic was already redirected to the IP addresses of the transit server when
+> the accounts were migrated, so there's no downtime.*
 
-### Step 7 - Finalization: accounts relocation to the client server
+### Step 7: Finalization: move the accounts back to the customer server
 
-**The client server is reinstalled.** Support contacts the user to move back accounts. *This finalization step can be
-performed by the support in working hours and days or by the user.*
+**The customer server is reinstalled.** Support contacts the user to move the accounts back. *Support can perform this
+finalization step during business hours and days, or the user can perform it.*
 
-This final relocation of accounts causes a disruption per account equivalent to the unavailability at the time of the
-first migration.
+This final move causes downtime for each account, equivalent to the downtime of the first migration.
 
 ![](images/migration-7.png)
 
-### Step 8 - Migration officially over
+### Step 8: Migration officially complete
 
-All accounts had been moved back to the reinstalled client server.
+All accounts are moved back to the reinstalled customer server.
 
 ![](images/migration-8.png)
 
 ## Notes
 
-- The transit server is made available for migration without additional cost for a **maximum period of two weeks**. If
-  the user has not completed the migration of all their accounts by the end of this period, the transit server will be
-  billed at the same cost as the client server (prorated, day by day) - in addition to the original server, which
-  remains billed normally.
-- If the user wishes to test the migration on some accounts before launching the actual migration or wants access to a
-  transit server for a longer period (*without paying*), they can use our shared transit server available to all
-  dedicated and VPS clients. However:
-  - this server may not match the client server configuration,
-  - no pre-copying of files and emails is performed: the migration time may therefore be extended,
-  - users do not have access to server customizations and the firewall they have configured,
-  - the provision of this shared transit server is validated on a case-by-case basis by support depending on the
-    characteristics of the client server and its accounts.
-- If the user is responsible for the finalization step, they have **one week** to move all accounts without additional cost.
+- The transit server is available for the migration at no extra cost for **two weeks maximum**. If the user hasn't
+  finished migrating all of their accounts at the end of this period, then we bill the transit server at the same cost
+  as the customer server (prorated daily), in addition to the original server, which is still billed normally.
+
+- If the user wants to test the migration on some accounts before running the actual migration, or wants access to a
+  transit server for longer (*at no cost*), then they can use our transit server that's shared between all dedicated
+  server and VPS customers. However, note the following:
+  - This server might not match the configuration of the customer server.
+  - Files and emails aren't precopied, so the migration can take longer.
+  - Users don't have access to the server customizations and the firewall that they configured.
+  - Support approves access to this shared transit server case by case, based on the characteristics of the customer
+    server and its accounts.
+
+- If the user handles the finalization step, then they have **one week** to move all of the accounts at no extra cost.
 
 > Icons: The Noun Project

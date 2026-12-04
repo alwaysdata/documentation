@@ -1,63 +1,63 @@
 ---
-title: Using an Email Address
+title: Read emails
 eleventyNavigation:
-  key: Using an Email Address
+  key: Read emails
   parent: Emails
   order: 2
 ---
 
-You can access your emails in a number of ways. Here are the two most common ones.
+You can read your emails in several ways. The two most common ways are described below.
 
 ## Email client
 
-If you wish to configure a mail program on your computer or any other device, here is the information you will need to provide.
+To configure email software on your computer or any other device, enter the following information.
 
 |Server|Service|Information|
 |---|---|---|
 |Incoming|[IMAP](https://en.wikipedia.org/wiki/Internet_Message_Access_Protocol)|Host: **imap-[account].alwaysdata.net**|
 |||Port: **993 (SSL/TLS)**|
 |||Alternative port: 143 (STARTTLS)|
-|||Identifier: **email address** and the **password** assigned to it|
+|||Login: **email address** and its **password**|
 ||[POP3](https://en.wikipedia.org/wiki/Post_Office_Protocol)|Host: **pop-[account].alwaysdata.net**|
 |||Port: **995 (SSL/TLS)**|
 |||Alternative port: 110 (STARTTLS)|
-|||Identifier: **email address** and the **password** assigned to it|
+|||Login: **email address** and its **password**|
 |Outgoing|[SMTP](https://en.wikipedia.org/wiki/Simple_Mail_Transfer_Protocol)|Host: **smtp-[account].alwaysdata.net**|
 |||Port: **465 (SSL/TLS)**|
 |||Alternative port: 587 (STARTTLS)|
-|||Identifier: **email address** and the **password** assigned to it|
+|||Login: **email address** and its **password**|
 
 > [!NOTE]
-> You need to replace `[account]` with the name of your account, the one chosen when it was created.
+> Replace [account] with the name of your account, which you chose when you created it.
 
-Password authentication is **mandatory** to use our SMTP server, fill-in the same identifiers as for the incoming server.
+Our SMTP server **requires** password authentication. Enter the same credentials as for the incoming server.
 
-It is also possible to use your internet provider's SMTP server.
+You can also use the SMTP server of your internet service provider.
 
-- [Configure Apple/iOS](/en/docs/emails/third-party-software/apple-ios)
-- [Configure Gmail](/en/docs/emails/third-party-software/gmail)
-- [Configure Mozilla Thunderbird](/en/docs/emails/third-party-software/thunderbird)
-- [Configure Outlook](/en/docs/emails/third-party-software/outlook)
+* [Configure Apple/iOS](/en/docs/emails/third-party-software/apple-ios/)
+* [Configure Gmail](/en/docs/emails/third-party-software/gmail/)
+* [Configure Mozilla Thunderbird](/en/docs/emails/third-party-software/thunderbird/)
+* [Configure Outlook](/en/docs/emails/third-party-software/outlook/)
 
 ## Webmail
 
-If you wish to access your email address from a browser, we make available [our webmail,
-Roundcube](https://webmail.alwaysdata.com). Connect with the email address you wish to view and its password.
+To read your mailbox in a browser, use [our webmail, Roundcube](https://webmail.alwaysdata.com). Log in with the email
+address that you want to read and its password.
 
-By default, the webmail is using the user's web browser language (the one of its first connection). To change the
-language, click on **Settings** in the top right corner, then **User Interface > Language**.
+By default, the webmail uses the language of the user's web browser at the first login. To change the language, click
+**Settings** in the upper-right corner, and then click **User Interface > Language**.
 
 ![](images/roundcube_change-parameter-1.png)
 
 ![](images/roundcube_change-parameter-2.png)
 
-> [!TIP]
-> When you change your password via the webmail, you will need to log out and log back in.
+> [!TIP] Tip
+> If you change your password in the webmail, log out and then log in again.
 
 ## Notes
 
-- The emails are saved in [Maildir](https://en.wikipedia.org/wiki/Maildir) format in directory `/home/[account]/admin/mail`,
-- If the destination MX server is not available, the email will be kept for a maximum of five days, with regular
-  attempts made to resend it,
-- The maximum size of emails sent is set at **50 MB**,
-- SMTP authentication is not required when the service is hosted on alwaysdata servers (e.g. website or scheduled task).
+* Emails are stored in the [Maildir](https://en.wikipedia.org/wiki/Maildir) format in the `/home/[account]/admin/mail`
+  directory.
+* If the recipient MX server isn't available, the email is kept for up to 5 days, and sending is retried regularly.
+* The size limit of sent emails is **50 MB**.
+* Services hosted on the alwaysdata servers, such as a website or a scheduled task, don't need SMTP authentication.

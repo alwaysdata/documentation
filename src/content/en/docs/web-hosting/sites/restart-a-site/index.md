@@ -1,39 +1,38 @@
 ---
-title: Restarting a Website
+title: Restart a site
 eleventyNavigation:
-  key: Restarting a Website
-  parent: Websites
+  key: Restart a site
+  parent: Sites
   order: 10
 ---
 
-To activate certain modifications, it is necessary to restart the program. This is done as follows:
+Some changes take effect only after the program restarts. The program restarts in the following cases:
 
-- when you click on the **Restart** button;
-- when making changes to the site form in **Web > Sites**:
-  - when an address is added / modified / deleted;
-  - when a site option is modified;
-- when making changes in the **Environment** menu.
+- When you click the **Restart** button
+- When you make changes in the site form in **Web > Sites**:
+  - When you add, edit, or delete an address
+  - When you change an option of the site
+- When you make changes in the **Environment** menu
 
 ![Restart button](images/site-restart.png)
 
-These actions are also accessible via our [API](/en/docs/development/api).
+These actions are also available through our [API](/en/docs/development/api/).
 
 > [!NOTE]
-> Only one Apache server exists per account. By restarting a site using this web server (PHP, Redirect, Static Files,
-> and Custom Apache), all Apache sites in the account will be restarted.
+> Each account has only one Apache server. When you restart a site that uses this web server (PHP, Redirection, Static
+> files, and Custom Apache), all of the Apache sites of the account restart.
 
 ## Hot restart
 
-There is no standard way to request a *hot restart* (during which no requests should be lost). By default, the system
-therefore sends a `SIGTERM`, which will then stop the process and restart it. In this case, requests may then
-potentially be lost.
+There's no universal method to request a *hot restart*, during which no request is lost. So, by default, the system
+sends a `SIGTERM`, which stops the process and starts it again. In this case, some requests can be lost.
 
-For *Apache* and *uWSGI* web servers, the signals allowing a warm restart are managed by the system.
+For the *Apache* and *uWSGI* web servers, the system handles the signals that perform a hot restart.
 
-For other programs, the **Hot restart** field allows you to specify which signal to send to the application.
+For other programs, use the **Hot restart** field to set the signal to send to the application.
 
 ![](images/hot-restart-signal.png)
 
 Examples:
 
-- [Puma](https://github.com/puma/puma/blob/master/docs/restart.md) - Ruby web server
+- Ruby web server [Puma](https://github.com/puma/puma/blob/master/docs/restart.md)

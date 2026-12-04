@@ -1,32 +1,32 @@
 ---
-title: SSH Troubleshooting
+title: Troubleshooting
 eleventyNavigation:
-  key: SSH Troubleshooting
+  key: SSH troubleshooting
   parent: SSH
   order: 9
 ---
 
 ## Connection
 
-Should connection issues arise, you can always use the `ssh -v [account]@ssh-[account].alwaysdata.net` command to get
-more information.
+If you have connection problems, then use the `ssh -v [account]@ssh-[account].alwaysdata.net` command to get more
+information.
 
-An [IP blockage](/en/docs/technical-specifications/network#intrusion-prevention) occurs after some ten failed attempts
-to connect to the server.
+After about ten failed login attempts on the server, an
+[IP block](/en/docs/technical-specifications/network/#intrusion-prevention) occurs.
 
 > [!NOTE]
-> alwaysdata has connection logs that you may exceptionally request a copy of.
+> alwaysdata keeps connection logs. In exceptional cases, you can request a copy.
 
 ### Too many authentication failures
 
-This is an SSH key issue, state the corresponding key. If you cannot find it, connect by password and update the
-`$HOME/.ssh/authorized_keys` file.
+This is an SSH key problem. Specify the matching key. If you can't find it, then log in with your password and update
+the `$HOME/.ssh/authorized_keys` file.
 
 ### WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!
 
-An account's SSH server might change from time to time. The new fingerprints are shown in **Remote access > SSH**.
+An account can move to another SSH server. **Remote access > SSH** shows the new fingerprints.
 
-You have to update the `known_hosts` file, which is possible via the following command:
+Update the `known_hosts` file with the following command:
 
 ```ssh
 ssh-keygen -R ssh-[account].alwaysdata.net
@@ -34,18 +34,17 @@ ssh-keygen -R ssh-[account].alwaysdata.net
 
 ### Input/output error
 
-Error linked to operations at our end. Please wait until these are finished, but you can also contact
-[support](https://admin.alwaysdata.com/support/add/) for more information.
+This error comes from operations on our side. Wait until they're complete. For more information, you can also contact
+[support](https://admin.alwaysdata.com/support/add/).
 
-## Rights
+## Permissions
 
-Employing several SSH users may have secondary and undesirable effects: errors when accessing certain files and when
-deleting files, etc.
+Multiple SSH users can cause unwanted side effects—for example, errors when you access some files or delete folders.
 
-In this case, you can:
+In this case, you can do one of the following:
 
-- delete the problem SSH user. This automatically reassigns the files it owned to the main user.
-- use the `chmod` command with the owner user of the files concerned in order to give the necessary rights to the group.
+- Delete the SSH user that causes the problem. Its files are then reassigned automatically to the main user.
+- Use the `chmod` command, as the user that owns the files, to give the necessary permissions to the group.
 
-> [!CAUTION]
-> The processes started up by a site (**Web > Sites**), typically *Apache* or *PHP*, run with the main user.
+> [!CAUTION] Warning
+> The processes that a site (**Web > Sites**) starts, typically *Apache* or *PHP*, run as the main user.

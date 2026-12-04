@@ -1,70 +1,67 @@
 ---
-title: Fixing Errors "Connection to upstream refused/skipped"
+title: Fix "Connection to upstream refused/skipped" errors
 eleventyNavigation:
-  key: Upstream Troubleshooting
-  parent: Websites - Troubleshooting
+  key: Upstream errors
+  parent: Site troubleshooting
   order: 1
 ---
 
 The **Connection to upstream refused** and **Connection to upstream skipped** errors indicate a problem when the
-application was started. This may be either the *HTTP server* that cannot be started or the *application* that starts
-but is not listing to the correct IP. Regardless of the reason, more information is available from the
-`/home/[account]/admin/logs/sites` logs.
+application starts. Either the _HTTP server_ fails to start, or the _application_ starts but doesn't listen on the
+correct IP. In both cases, you can find more information in the `/home/[account]/admin/logs/sites` logs.
 
-Here is a non-exhaustive list of examples:
+The following examples are a partial list:
 
 ## Apache
 
 ### Disk quota exceeded
 
 ```log
-=> Site log for a site using Apache:
+=> Sites log for a site that uses Apache:
 STDERR: (122)Disk quota exceeded: apache: could not open error log file /home/foo/admin/logs/apache/apache.log.
 
-=> Logs Apache (/home/[account]/admin/logs/apache):
+=> Apache logs (/home/[account]/admin/logs/apache):
 [error] (122)Disk quota exceeded: Couldn't bind unix domain socket /home/foo/admin/config/apache/run/cgisoc
 k.XXXXXXX
 [error] (122)Disk quota exceeded: could not create /home/foo/admin/config/apache/run/apache.pid
 [error] apache: could not log pid to file /home/foo/admin/config/apache/run/apache.pid
 ```
 
-Choose the next higher pack from the **Subscriptions** tab in your administration interface or delete files.
+Upgrade to the next pack in the **Subscriptions** tab of the administration interface, or delete files.
 
-### Cannot find Apache log
+### Apache log not found
 
 ```log
 STDERR: (2)No such file or directory: apache: could not open error log file /home/foo/admin/logs/apache/apache.log.
 STDERR: Unable to open logs
 ```
 
-Try and restart the Apache instance (**Web > Sites > Restart** a PHP type site) to regenerate it or perform a notable
-change to one of the affected sites (e.g. by adding a fictitious address).
+To regenerate the log, restart the Apache instance (**Web > Sites > Restart** a PHP site). Alternatively, make a
+significant change to one of the sites involved—for example, add a dummy address.
 
-### Spurious characters
+### Unwanted characters
 
 ```log
 STDERR: Syntax error on line XXX of /home/foo/admin/config/apache/sites.conf:
 STDERR: Invalid command 'XXX', perhaps misspelled or defined by a module not included in the server configuration
 ```
 
-Spurious characters or directives that do not use the correct syntax have been added to the **Global directives** field
-for a **custom Apache** type site at the **virtual host** field level for the relevant site or at the Apache
-configuration level (**Web > Configuration > Apache**).
-
-Correct them or delete them.
+Unwanted characters or directives with incorrect syntax were added in one of the following places: the **Global
+directives** field of a **Custom Apache** site, the **virtual host** field of the site involved, or the Apache
+configuration (**Web > Configuration > Apache**). Fix or delete them.
 
 > [!NOTE]
-> There is only one Apache server per account so prefer managing [Apache directives](https://httpd.apache.org/docs/) at
-> the virtual host or `.htaccess` level where possible.
+> There is only one Apache server for each account. So, when possible, manage [Apache
+> directives](https://httpd.apache.org/docs/) at the virtual host level or in an `.htaccess` file.
 
 ## uWSGI
 
 ```log
-=> Logs sites :
+=> Sites logs:
 STDERR: [uWSGI] getting INI configuration from /home/foo/admin/config/uwsgi/XXXXX.conf
 Upstream starting failed: /usr/alwaysdata/uwsgi/2.0.17.1/bin/uwsgi --ini /home/foo/admin/config/uwsgi/XXXXX.conf (return code: 1 | reason: -)
 
-=> Logs uWSGI (/home/[account]/admin/logs/uwsgi) :
+=> uWSGI logs (/home/[account]/admin/logs/uwsgi):
 chdir() to /home/foowww
 chdir(): No such file or directory [core/uwsgi.c line 2631]
 -----
@@ -76,18 +73,18 @@ unable to find "application" callable in file /home/foo/www/manage.py
 ModuleNotFoundError: No module named 'XXXX'
 ```
 
-Depending on the error, correct the site, the virtual environment or the script itself.
+Depending on the error, fix the site, the virtual environment, or the script itself.
 
-For instance, for a Python application (such as Django), check that the version in your virtual environment matches the
-version declared in your site (in the admin interface).
+For example, for a Python application such as Django, check that the version in the virtual environment matches the
+version set for the site in the administration interface.
 
 ## Other HTTP servers
 
-For sites that do not use Apache or uWSGI, check the program run in [SSH](/en/docs/web-hosting/remote-access/ssh).
-Especially whether it does properly listen on:
+For sites that don't use Apache or uWSGI, use [SSH](/en/docs/web-hosting/remote-access/ssh/) to check that the program
+starts. In particular, check that it listens:
 
-- IPv6,
-- on IP and the set port.
+- on IPv6
+- on the given IP and port
 
 ### Upstream not ready
 
@@ -95,7 +92,7 @@ Especially whether it does properly listen on:
 Upstream starting failed: node ~/www/app.js (return code: - | reason: No such file or directory: '/www/')
 ```
 
-The working directory specified in **Web > Sites** does not exist.
+The working directory set in **Web > Sites** doesn't exist.
 
 ### Incorrect command (path)
 
@@ -113,9 +110,9 @@ STDERR:     at bootstrapNodeJSCore (internal/bootstrap/node.js:878:3)
 Upstream starting failed: node ~/www/app.js
 ```
 
-The */home/foo/www/app.js* file does not exist.
+The _/home/foo/www/app.js_ file doesn't exist.
 
 ## Cannot parse upstream response
 
-This error means that an HTTP response returned by your server/application is incorrect (badly formulated) and therefore
-that our proxy cannot parse it (and return it).
+This error means that an HTTP response returned by your server or application is invalid (malformed). So, our proxy
+can't parse it or return it.

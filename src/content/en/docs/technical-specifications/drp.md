@@ -1,28 +1,28 @@
 ---
-title: Disaster Recovery Plan
+title: Business continuity plan
 eleventyNavigation:
-  key: Disaster Recovery Plan
-  parent: Technical Specifications
+  key: Business continuity plan
+  parent: Technical specifications
   order: 4
 ---
 
 <!-- markdownlint-disable MD001 -->
 
-Our architecture is designed to provide you with the maximum guarantees on data protection, especially in case of a
-major incident on our production units.
+We designed our architecture to give you the strongest guarantees that your data is preserved, especially if a major
+incident affects our production units.
 
-These guarantees *are not* optional: they are embedded by default in the platform and all our offers benefit from them.
+These guarantees *aren't* optional: they're built into the platform by default, and all of our offers include them.
 
-## Data & Backups
+## Data and backups
 
-#### Is there a backup of my data?
+#### Is my data backed up?
 
-Your account data is automatically backup every day, without any action on your part. [Depending on the offer
-chosen](/en/docs/web-hosting/backups), they are retained for up to 30 rolling days.
+Your user account data is backed up automatically every day, without any action on your part. [Depending on your
+offer](/en/docs/web-hosting/backups/), we keep backups for up to 30 rolling days.
 
-#### What data is concerned?
+#### Which data is backed up?
 
-All the data in your user account is covered by the backup:
+The backup includes all of your user account data:
 
 - files
 - databases
@@ -30,78 +30,78 @@ All the data in your user account is covered by the backup:
 
 #### Where are these backups located?
 
-These backups are hosted in a datacenter located several kilometers from the production units. This notion is
-[contractual](https://www.alwaysdata.com/en/terms-and-legal/) (point 4.6 of the hosting special conditions).
+These backups are hosted in a datacenter several kilometers away from the production units. This commitment is
+[contractual](https://www.alwaysdata.com/en/terms-and-legal/) (section 4.6 of the specific hosting terms and
+conditions).
 
-This datacenter is operated by [Interxion](https://www.digitalrealty.com/data-centers), while the production datacenters
-are managed by [Equinix](https://www.equinix.com/).
+[Interxion](https://www.digitalrealty.com/data-centers) operates this datacenter, and
+[Equinix](https://www.equinix.com/) operates the production datacenters.
 
-#### How can you guarantee access to backups from the user account file system?
+#### How can you guarantee access to backups from the file system of user accounts?
 
-Backups are accessible from your user account file system (via [SSH](/en/docs/web-hosting/remote-access/ssh),
-[SFTP](/en/docs/web-hosting/remote-access/sftp)...) thanks to the NFS protocol, which allows us to mount read-only
-access to your backups over the network.
+You can access backups from the file system of your user account (with
+[SSH](/en/docs/web-hosting/remote-access/ssh/) or [SFTP](/en/docs/web-hosting/remote-access/sftp/), for example)
+through the NFS protocol. NFS lets us mount your backups read-only over the network.
 
-#### How can I recover these backups?
+#### How can I retrieve these backups?
 
-You can make a copy of your backups from your user account file system (via
-[SSH](/en/docs/web-hosting/remote-access/ssh), [SFTP](/en/docs/web-hosting/remote-access/sftp)...) by copying the
-directories located in `/home/[account]/admin/backup/`.
+To copy your backups from the file system of your user account (with
+[SSH](/en/docs/web-hosting/remote-access/ssh/) or [SFTP](/en/docs/web-hosting/remote-access/sftp/), for example), copy
+the directories in `/home/[account]/admin/backup/`.
 
-The `latest` directory is a shortcut to the last available backup.
+The `latest` directory is a shortcut to the most recent backup available.
 
-#### How do I restore these backups?
+#### How can I restore these backups?
 
-To restore your backups, please have a look at the [available documentation](/en/docs/web-hosting/backups).
+To restore your backups, [see the documentation](/en/docs/web-hosting/backups/).
 
 ## Network
 
 #### How is network access guaranteed?
 
-Each server has two network connections. If the primary link fails, the secondary link is automatically activated to
-keep the connection active.
+Each server has two network uplinks. If the main link fails, then the secondary link activates automatically to keep
+the connection active.
 
-We operate our own network ourselves in the datacenters.
+We operate our own network inside the datacenters.
 
-#### How is Internet access guaranteed?
+#### How is internet access guaranteed?
 
-Our Internet access is guaranteed by four independent service providers.
+Four independent internet service providers guarantee our internet access.
 
-We are also members of RIPE, have our own [AS number (AS60362)](https://bgp.tools/as/60362), and our own IP ranges.
+We're also a RIPE member, with [our own AS number (AS60362)](https://bgp.tools/as/60362) and our own IP ranges.
 
 ## Hardware infrastructure
 
 #### How are the server racks distributed?
 
-Our production servers are spread across several datacenters, racks, and datahalls.
+Our production servers are distributed across several datacenters, racks, and rooms.
 
-#### What happens in the event of a power outage?
+#### What happens during a power outage or failure?
 
-Each server has two autonomous power supplies on different lines (2N), allowing it to remain powered in the event of a
-hardware failure.
+Each server has two power supplies, each on a fully independent circuit (2N), so it stays powered if a component fails.
 
-Our datacenters are also powered by backup generators capable of providing several days of power to the infrastructure
-in the event of a global failure.
+Our datacenters also have backup generators that can power the infrastructure for several days if the main grid
+fails.
 
-#### How is service restored in the event of hardware damage?
+#### How is service restored after hardware damage?
 
-Additional servers are available for backup, allowing us to quickly switch your services over. In the event of an
-emergency, we can also switch over to a partner hosting by redeploying a backup infrastructure with your latest data.
+Other servers are available as standby servers, so we can quickly fail over your services. If absolutely necessary, we
+can also fail over to a partner hosting provider and deploy a backup infrastructure with your latest data.
 
 #### Are the servers redundant?
 
-The data on each server is duplicated on two disks in RAID mode, to mitigate a hardware storage failure.
+The data on each server is duplicated on two disks in RAID, to handle a storage hardware failure.
 
-We also have a [Gold offer](/en/docs/admin-billing/billing/private-cloud-prices) providing synchronized redundancy of
-the servers in separate datacenters to guarantee continuity of service.
+Our [Gold offer](/en/docs/admin-billing/billing/private-cloud-prices/) provides synchronized server redundancy across
+separate datacenters to guarantee service continuity.
 
 #### Is access to the servers secure?
 
-Our datacenters are managed by partners who apply very strict standards for access to equipment, based on access
+Our datacenters are managed by partners that apply very strict standards for hardware access, based on access
 permissions and biometric authentication.
 
-#### What are the data center guarantees?
+#### What guarantees do the datacenters provide?
 
 Our production units are hosted by [Equinix](https://www.equinix.com/data-centers/colocation/), the global leader in
-International Business Exchange™ (IBX®) infrastructure colocation. These datacenters are [certified by different
-standards](https://www.equinix.com/data-centers/design/standards-compliance/) for quality and security.
+International Business Exchange™ (IBX®) colocation. These datacenters are [certified to many
+standards](https://www.equinix.com/data-centers/design/standards-compliance) for quality and security.

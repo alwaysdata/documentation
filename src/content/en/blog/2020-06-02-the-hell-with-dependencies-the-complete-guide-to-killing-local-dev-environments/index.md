@@ -1,167 +1,162 @@
 ---
-title: "The Hell With Dependencies: The Complete Guide to Killing Local Dev Environments"
-description: "Developing remotely with VSCode"
+title: "The seven circles of dependency hell: the ultimate guide to remote development"
+description: "Remote development with VSCode"
 date: 2020-06-02
 authors: ["Matthias Dugué"]
 ---
 
-Have you ever dealt with a long term project, involving the embedding of a lot of (circular) dependencies, that ends up
-taking a full day to install locally, only to debug a small feature? Of course you have! We all know the awkward
-situation when you delay starting the debugging session simply because you don't want to run it locally.
+Have you ever worked on a long-term project with many (often circular) dependencies, which ends up taking a whole day
+to install locally, only to debug a small feature? Of course you have! We all know the moment when you put off a
+debugging session just because you don't want to run the environment locally.
 
 ![](https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZTUwZ2V5YnEzNnp0OHZyM3BmYmc5ZDBldHhuMWRreDczdjM4MWtxeCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9PTaAhwri56V2/giphy.gif)
 
-Well, here's the good news: you don't have to do that. Thanks to *remote debugging*, you can run your environment on
-your staging servers[^1] and work on it from your IDE! Let's look at how.
+Good news: there's another solution. With *remote debugging*, you can run your environment on your *staging*
+servers[^1] and work on it from your IDE!
 
-Web Development ecosystems have evolved a lot over the last few years. Not only frameworks and tooling, but often whole
-environments. The most visible change over the last 4 years has been the massive adoption of
-[VSCode](https://code.visualstudio.com/) as the main IDE used by most of Web Developers. Using Electron, based on
-JavaScript, sustained by [Microsoft Open Source teams](https://github.com/Microsoft/vscode), with improved stability and
-a real performance peak, and backed by a large community providing *a lot* of extensions, it's probably the best bet for
-your day-to-day tool.
+Web development ecosystems have changed a lot in recent years. Not only the *frameworks* and the tools, but often whole
+environments. The most visible change in recent months is that most web developers adopted
+[VSCode](https://code.visualstudio.com/) as their main IDE. It's based on JavaScript and backed by
+[the Microsoft Open Source teams](https://github.com/Microsoft/vscode). It has improved stability, a real performance
+gain, and a large community that provides *a lot* of extensions. It's probably the best choice for your daily tool.
 
-A really cool tool provided by the Microsoft Dev team is a [set of extensions allowing you to work on remote
-machines](https://code.visualstudio.com/docs/remote/remote-overview) using various protocols, like the venerable SSH!
-Thanks to our platform, which gives you [SSH access by default](/en/docs/web-hosting/remote-access/ssh/), you can
-exploit these extensions easily.
+The Microsoft development team provides a
+[set of extensions that let you work on remote machines](https://code.visualstudio.com/docs/remote/remote-overview)
+over different protocols, such as the venerable SSH! Our platform gives you
+[SSH access by default](/en/docs/web-hosting/remote-access/ssh/), so you can take advantage of these extensions.
 
-Start your engines! Here's the complete guide!
+Fasten your seat belts, here is the complete guide!
 
-## Pre-requisites
+## Prerequisites
 
-First, you need [VSCode](https://code.visualstudio.com/) (of course). Please note that the Remote Extensions can only
-work with the [official release](https://code.visualstudio.com/Download), not the OSS edition as this uses non-free
-components. Install this using your regular package manager (on Linux), or download the correct version for your OS.
+First, you need [VSCode](https://code.visualstudio.com/) (obviously). Note that the *Remote Extensions* work only with
+the [official version](https://code.visualstudio.com/Download), not with the *OSS* edition, because they use non-free
+components. Install it with your usual package manager (on Linux), or download the version for your operating system.
 
-You also need to enable key-based SSH access on your alwaysdata account. You can refer to the [official documentation on
-*Using SSH Keys*](/en/docs/web-hosting/remote-access/ssh/use-keys/) if you're not comfortable with the process.
+You also need to enable key-based SSH access on your alwaysdata account. If you're not comfortable with this process,
+see the [official documentation about how to use SSH keys](/en/docs/web-hosting/remote-access/ssh/use-keys/).
 
-We recommend you rely on the SSH config file to declare your hosts, which will be easier to use inside VSCode. On your
-local machine, create a `$HOME/.ssh/config` file with the following content:
+We recommend that you declare your hosts in an SSH configuration file, which is easier to use in VSCode. On your local
+machine, create a `$HOME/.ssh/config` file with the following content:
 
-```ssh-config
+```txt
 Host alwaysdata
     User [alwaysdata-account]
     HostName ssh-[alwaysdata-account].alwaysdata.net
     IdentityFile ~/.ssh/id_ed25519
 ```
 
-Replace the `[alwaysdata-account]` with your alwaysdata's account name, and set the path to your SSH private key
-according to your local setup.
+Replace `[ad-account]` with the name of your alwaysdata account, and set the path to your SSH private key according to
+your local configuration.
 
-On Windows, you may have to [refer to this `config`
-file](https://code.visualstudio.com/docs/remote/ssh#_remember-hosts-and-advanced-settings) in the extension setup.
+On Windows, you may need to
+[reference this configuration file](https://code.visualstudio.com/docs/remote/ssh#_remember-hosts-and-advanced-settings)
+in the extension configuration.
 
-Ensure your SSH connection is ready by running `$ ssh alwaysdata` in your terminal. If you're logged onto alwaysdata's
-servers, you're ready!
+To check that your SSH connection is ready, run `$ ssh alwaysdata` in your terminal. If you're connected to the
+alwaysdata servers, you're ready!
 
 ![](https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExNzNnYml4emt0aWMyNGRvMXFwNHVld3pod25mZmp4bjE2bnQ4ZGc3diZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/LcfBYS8BKhCvK/giphy.gif)
 
-## On the Server From Your Couch
+## On the server, from your couch
 
-Launch VSCode and go to the *Extensions Panel* (`Ctrl`+`Shift`+`X`) and install the [Remote -
-SSH](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh) and [Remote - SSH: Editing
-Configuration Files](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh-edit).
+Start VSCode, go to the *Extensions* view (`Ctrl`+`Shift`+`X`), and install the
+[Remote - SSH](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh) and
+[Remote - SSH: Editing Configuration Files](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh-edit)
+extensions.
 
-Now, using the *Remote Explorer Panel*, or the *Command Palette > Remote-SSH: Connect to Host…* (`F1`), activate the
-connection to the `alwaysdata` host. After a while[^2], you will be connected to the remote alwaysdata server. You can
-see it in the *Status Bar* with the green notification `SSH: alwaysdata`. Let's do a test and try to *File > Open…* a
-file or folder: your Palette explorer should now display your remote environment! You can also see that the console
-(`Ctrl`+`` ` ``) is set to your remote environment too.
+Now, with the *Remote Explorer*, or with *Command Palette > Remote-SSH: Connect to Host* (`F1`), connect to the
+`alwaysdata` host. After a while[^2], you're connected to the alwaysdata server. A green `SSH: alwaysdata` indicator in
+the *Status Bar* tells you so. Let's test it with the *File > Open* command on a file or a folder: your explorer now
+shows your remote environment! The console (`Ctrl`+`` ` ``) also opens on your remote environment.
 
-Congratulations! You're now remotely working from your local IDE to your remote alwaysdata account, without any
-differences! Now begins the real journey on *How to Remotely Full-Stack Debugging Your App*.
+Congratulations! You now work from your local IDE on your remote alwaysdata account, without any difference! You can
+now start your *remote debugging session for your application*.
 
 ---
 
-A quick note before diving in: when you're working remotely on our servers with the *Remote - SSH Extension*, VSCode
-considers the remote folder you've opened as the current workspace (as it does with local projects). In order to do
-this, it saves its config files in the usual `.vscode` hidden directory at the root of your remote project. We really
-recommend ignoring this folder in your versioning tool (like `.gitignore`) and not removing it from your remote
-environment.
+A quick word before you start: when you work remotely on our servers with the *Remote - SSH* extension, VSCode treats
+the *remote* folder that you opened as the current workspace (as it does for local projects). To do so, it saves its
+configuration files in the usual hidden `.vscode` directory at the root of your project. We strongly recommend that you
+ignore this folder in your version control tool (for example, in `.gitignore`) and that you don't delete it from your
+remote environment.
 
-In this guide, when we refer to some settings, they're workspace related, so are saved in this remote folder. Thanks to
-VSCode internals, the *Remote Explorer Panel* memorizes your remote workspaces, allowing you to reopen them quickly when
-you wish to start a new remote debugging session.
+In this guide, the settings that we refer to are workspace settings, so VSCode saves them in this folder on the server.
+The *Remote Explorer* remembers your remote workspaces, so you can quickly reopen them when you want to start a new
+debugging session.
 
-## JavaScript: One Language to Rule Them All
+## JavaScript: one language to rule them all
 
-To illustrate this guide, we choose to focus on one language for both the backend and frontend. This is for example
-purposes only, and you can work on any kind of architecture you want. Just install the right debugger in VSCode, and
-you'll be fine. Keep in mind that alwaysdata supports [any kind of language you want](/en/docs/web-hosting/languages/),
-so feel free to pick the best choice for your needs!
+To illustrate this guide, we chose to focus on a single language for both the *backend* and the *frontend*. This is
+only an example, and you can work on any kind of architecture. Install the right debugger *plugin* in VSCode, and
+you're good to go. Keep in mind that alwaysdata supports [all the languages that you want](/en/docs/web-hosting/languages/),
+so choose the one that best fits your needs!
 
-Thanks to our [marketplace](https://www.alwaysdata.com/en/marketplace/), you can deploy a boilerplate of a large range
-of backend Web frameworks right from your account. In your administration panel, go to the *Web > Sites* section, click
-the *Install an application* button, pick up *Express.js* by clicking the gear wheel, and follow the installer
-instructions.
+With our [marketplace](https://www.alwaysdata.com/en/marketplace/), you can deploy a wide range of web *frameworks*
+directly from your account. In your administration interface, go to *Web > Sites*, click the *Install an application*
+button, choose *Express.js* with the gear icon, and follow the installer instructions.
 
-Now you have an [Express.js](https://expressjs.com/) app! Click on your URL to open a new window pointing to your brand
-new site, you should see the famous `Hello World!` welcome message! Now let's work on it from our local IDE.
+You now have an [Express.js](https://expressjs.com/) application! Click its URL to open a new window on your brand new
+site. You see the famous `Hello World!` welcome message. Now let's use our local IDE to edit this project.
 
-A first thing to notice is how the same codebase will be used in different contexts: *development* and *production*. The
-site you've just accessed is a *production* version. We will work on the same codebase but run it from the SSH access,
-in *development* mode. This means every change we'll make won't be up on the *production* version until you restart your
-site from your administration panel.
+Note how the same codebase runs in different contexts: *development* and *production*. The site that you just opened
+runs in *production*. We'll work on the same codebase, but we'll run it from the SSH access, in *development* mode. This
+means that our changes don't affect the *production* version until you restart your site from your administration
+panel.
 
-This difference *production* vs *development* is only valid for persistent process languages, like Node.js, Python,
-Ruby... Transient state languages, like PHP, are systematically re-run on every request, so your changes will be applied
-immediately, without the need to restart your site.
+This *production* versus *development* distinction applies only to languages with persistent processes, such as
+Node.js, Python, or Ruby. Languages with a transient state, such as PHP, restart on each request, so your changes apply
+immediately, and you don't need to restart your site.
 
-In VSCode, open your remote workspace by activating the `alwaysdata` connection and open the folder just created by the
-marketplace installer. You're ready to dev!
+In VSCode, open your remote workspace with the `alwaysdata` connection, and open the folder that the marketplace
+installer just created. You're ready to develop!
 
-To be able to run our app in development mode, let's first add a debug runner. Open the `package.json` file and add a
-`debug` script:
+Let's run our application in development mode: open the `package.json` file and add a `debug` script:
 
 ```json
 {
   /* ... */
-  "scripts": {
+  "scripts" : {
     "debug": "NODE_ENV=development node app.js"
   }
   /* ... */
 }
 ```
 
-As our app [expects the PORT environment variable](/en/docs/web-hosting/languages/nodejs/configuration/#environment) to
-know which port to listen to, let's try running it from the VSCode integrated terminal: `PORT=3000 npm run debug`. You
-should see a message that your app is ready. But you can't access the remote port from your local machine!
+Our application [expects a PORT environment variable](/en/docs/web-hosting/languages/nodejs/configuration/#environment),
+so let's run it from the integrated VSCode terminal: `PORT=3000 npm run debug`. A message tells you that your
+application is ready. But you can't access the remote port from your local machine!
 
-Fortunately, VSCode *Remote Extension* allows you to declare local port to forward[^3]. We at alwaysdata disable this
-for security reasons, but we've fortunately found a way to run VSCode Port Forwarding without compromising security
-issues!) to your remote environment. In the *Remote Explorer Panel*, add a new port to the *Forwarded Ports* section.
-Enter `3000`. Now, you should be able to point your browser to <http://localhost:3000>, and access your remote app in
-debug mode!
+Fortunately, the VSCode *Remote Extension* lets you declare a local port to forward[^3] to your remote environment. In
+the *Remote Explorer*, add a new port to the *Forwarded Ports* section. Enter `3000`. Now you can point your browser to
+<http://localhost:3000> and access your remote application in debug mode!
 
-To avoid entering the forwarded ports each time you start a session, in the **local users' preferences**, tick the
-*Remote: Restore Forwarded Ports* option (or enter `"remote.restoreForwardedPorts": true` into your local
+To avoid entering the forwarded ports each time that you start a session, in your **local user preferences**, select
+the *Remote: Restore Forwarded Ports* checkbox (or add `"remote.restoreForwardedPorts": true` to your local
 `User/settings.json` file).
 
-Fine, we're now able to run our app from VSCode and access it locally through forwarded ports. Now let's see how to
-really work and debug it!
+We can now run our application from VSCode and access it locally. Now let's see how to debug it!
 
-## Run, Fail, Then Run Again
+## Run, fail, and then run again
 
-### See Behind the Code
+### Go beyond the code
 
-Let's run our app attached to the VSCode debugger. It allows you to set breakpoints, and inspect your call stack, even
-remotely! Install the [Debugger for
-Chrome](https://marketplace.visualstudio.com/items?itemName=msjsdiag.debugger-for-chrome) extension. We will also edit
-our `debug` script to run it with inspect mode enabled:
+Let's run our application attached to the VSCode debugger. It lets you set breakpoints and inspect the *callstack*,
+even remotely! Install the
+[Debugger for Chrome](https://marketplace.visualstudio.com/items?itemName=msjsdiag.debugger-for-chrome) extension. Also
+edit the `debug` script to run it with inspect mode enabled:
 
 ```json
 "debug": "NODE_ENV=development node --inspect=9321 app.js"
 ```
 
-We run the inspector on an uncommon port to avoid any conflicts, especially with the final part of this guide. Feel free
-to ignore it right now however.
+We attach the inspector to a nonstandard port to avoid any conflict, especially with the last part of this guide. Don't
+worry about it for now.
 
-Now we need a debug task that will run our app and attach the debugger to it. Go to the *Run and Debug Panel*
-(`Ctrl`+`Shift`+`D`). The panel is actually empty. Click the *create a launch.json* link, and select *Node.js* in the
-opened Palette. The action will create a new `.vscode/launch.json` file in your remote environment (you can see it from
-your *Explorer Panel*). Fill it with the following configuration:
+Now we need a debug task that runs our application and attaches the debugger to it. Go to the currently empty *Run and
+Debug* view (`Ctrl`+`Shift`+`D`). Click the *create a launch.json* link, and select *Node.js* in the selection panel.
+VSCode creates a new `.vscode/launch.json` file in your remote environment (you can see it in your *Explorer*). Fill it
+with the following configuration:
 
 ```json
 {
@@ -189,51 +184,54 @@ your *Explorer Panel*). Fill it with the following configuration:
 }
 ```
 
-Here are some interesting settings:
+This configuration contains the following settings:
 
-- `runtimeExecutable`: we run the app through `npm`
-- `runtimeArgs`: here's our `debug` script; we also add the `script-prepend-node-path` to avoid warnings due to the node
-  binary path in the filesystem, which is specific to the alwaysdata architecture
-- `port`: the port we previously choose to attach our node's inspector to
-- `env`: the expected environment variables, here the port the Express.js app want to listen to
+- `runtimeExecutable`: we run the application through `npm`.
+- `runtimeArgs`: this is our `debug` script. We also add `script-prepend-node-path` to avoid warnings about the path to
+  the `node` executable in the file system, which is specific to the alwaysdata architecture.
+- `port`: the port that we chose to attach the Node inspector to.
+- `env`: the environment variables to pass, here the port that the Express.js application binds to.
 
-We're now ready to run our app with the debugger. Launch the Debugger with the green arrow in the *Run Panel* (or hit
-`F5`). Your *npm debug script* is run by VSCode, and you can still access your app in your browser.
+We're now ready to run our application with the debugger. Start the debugger with the green arrow in the *Run* view
+(or press `F5`). VSCode runs your *npm* debug script, and you can still access your application in your browser.
 
-Now open the `app.js` file, and put a breakpoint on the `res.send` line (6) by clicking the gutter (or hit `F9` when
-highlighting the line). Reload your browser. Your app should pause just before executing the `res.send` instruction and
-you can analyze and debug your app from the *Run and Debug Panel*!
+Now, open the `app.js` file, and set a breakpoint on the `res.send` line (6): click in the gutter, or press `F9` with
+your cursor on the line. Reload your browser. Your application pauses just before it runs the `res.send` statement, and
+you can analyze and debug your application from the *Run and Debug* view!
 
-### Lazy Times for Overbooked Developers
+### Handy tools for busy developers
 
-Sadly, having to re-run your app each time you edit the files is more than a bit tedious. Let's configure hot reloading
-on the server-side:
+Unfortunately, restarting your application each time that you edit files is tedious. Let's set up server-side hot
+reloading!
 
-1. Install [Nodemon](https://www.npmjs.com/package/nodemon) on your project from the integrated terminal:
-   `npm install --save-dev nodemon`
-2. Edit the `debug` script in the `package.json` file to run the app with `nodemon`:
-   `NODE_ENV=development nodemon --inspect=9321 --exitcrash app.js`
-3. Edit the debugger configuration in the `launch.json` file by adding the `"restart": true` option, allowing the
-   debugger to re-attach each time nodemon restarts the app
+1. Install [Nodemon](https://www.npmjs.com/package/nodemon) in your project from the integrated terminal:
+   `npm install --save-dev nodemon`.
+2. Edit the `debug` script in the `package.json` file to start the application with `nodemon`:
+   `NODE_ENV=development nodemon --inspect=9321 --exitcrash app.js`.
+3. Edit the debugger configuration in the `launch.json` file: add the `"restart": true` option, so that the debugger
+   reattaches each time that nodemon restarts the application.
 
 ```json
 "name": "Server Debug Mode",
 "restart": true
 ```
 
-Now run the debugger configuration again and reload your browser: you should be able to reach the app. Edit the Hello
-World! string and save the file. Your app is automatically reloaded and the debugger re-attached. Reload your browser:
-you've got the new message!
+Run the debugger configuration again and reload your browser: you can access the application. Change the
+`Hello World!` string and save the file. Your application reloads automatically, and the debugger reattaches. Reload
+your browser: you get the new message!
 
 ![](https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExdGs0bWZpNnAzanh4bDV3dXZsY2dsbGZ1NWV1N3NrZTg5cTc4cGdyZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l41lUJ1YoZB1lHVPG/giphy.gif)
 
-As developers, we're often lazy: let's configure the browser to reload itself when the server app is reloaded too:
+As developers, we're often lazy, so let's configure the browser to reload by itself when the server application
+reloads:
 
-1. Install [livereload](https://www.npmjs.com/package/livereload) in your project: `npm install --save-dev livereload connect-livereload`
-2. The livereload injector needs you to serve a valid HTML page to be able to inject the livereload script. Let's add
-   [Pug](https://www.npmjs.com/package/pug) as a template engine, and [Helmet](https://www.npmjs.com/package/helmet) to
-   manage security headers for our served pages: `npm install --save pug helmet`
-3. Configure your app to render Pug templates, and enable LiveReload in *development* mode:
+1. Install [livereload](https://www.npmjs.com/package/livereload) in your project:
+   `npm install --save-dev livereload connect-livereload`.
+2. To inject the livereload script on the server side, your application must serve a valid HTML page. Let's add
+   [Pug](https://www.npmjs.com/package/pug) as a *template* engine, and [Helmet](https://www.npmjs.com/package/helmet)
+   to manage the CORS security headers of the pages that we serve: `npm install --save pug helmet`
+3. Configure your application to use the *template* engine, and enable LiveReload when the app runs in *development*
+   mode:
 
    ```js
    const path = require('path')
@@ -259,14 +257,14 @@ As developers, we're often lazy: let's configure the browser to reload itself wh
        port: LIVERELOAD_PORT
      }))
      livereloadServer.server.once('connection', () => {
-       setTimeout( () => livereloadServer.refresh('/'), 100 )
+       setTimeout(() => livereloadServer.refresh('/'), 100)
      })
    }
    app.set('view engine', 'pug')
    app.get('/', (req, res) => {
      res.render('index', {
        title: "Hello World!",
-       message: "Hello World 😊 !"
+       message: "Hello World 😺 !"
      })
    })
    ```
@@ -282,23 +280,23 @@ As developers, we're often lazy: let's configure the browser to reload itself wh
        h1= message
    ```
 
-5. In the *Remote Explorer Panel > Forwarded Ports Section*, add a new port to forward: `35729`, allowing your browser
-   to access the livereload server.
+5. In the *Forwarded Ports* section, add a new port to forward: `35729`. This port lets your browser access the
+   livereload server.
 
-Now run the debugger configuration again. Reload your browser, it should enable the LiveReload mode (visible as a
-*WebSocket* request in the *Network Panel*). Edit the message sent to the template. At the save, the app will be
-restarted, the debugger reattached to it, and your browser reloaded without any actions from your side!
+Now, run the debugger configuration again. Reload your browser, which enables LiveReload mode (you see a *WebSocket*
+request in the *Network panel*). Change the message sent to the template. When you save, the application restarts, the
+debugger reattaches to it, and your browser reloads without any action from you!
 
-## Debugger on Every Floor
+## Debuggers everywhere
 
-### All in One
+### All in one
 
-VSCode offers a large choice of extensions, giving you a fully integrated experience. So why not run and control our
-testing browser from our IDE directly? It's time to install the [Browser
-preview](https://marketplace.visualstudio.com/items?itemName=auchenberg.vscode-browser-preview) Extension.
+VSCode offers a wide choice of extensions for a fully integrated experience. So why not run and control our test
+browser directly from our IDE? It's time to install the
+[Browser preview](https://marketplace.visualstudio.com/items?itemName=auchenberg.vscode-browser-preview) extension.
 
-Let's create a debugger configuration ready to run the *Browser Preview*. In your `launch.json` file, add a new
-configuration after the *Server Debug Mode* one:
+Let's create a debug configuration that runs the *Browser Preview*. In your `launch.json` file, add a new configuration
+after the *Server Debug Mode* one:
 
 ```json
 {
@@ -309,9 +307,9 @@ configuration after the *Server Debug Mode* one:
 }
 ```
 
-Obviously running the Browser Preview without running the app in the background is perfectly useless. So let's create a
-*Compound* that will run both from our debugger. Still in the `launch.json` file, add a `compounds` entry right after
-the `configurations` one:
+Obviously, the browser preview is useless if the application doesn't run in the background. That's why we create a
+*Compound* that starts both from our debugger. In the `launch.json` file, add a `compounds` entry right after the
+`configurations` entry:
 
 ```json
 "compounds": [
@@ -322,15 +320,16 @@ the `configurations` one:
 ]
 ```
 
-Now in your *Run and Debug Panel*, select the `Client/Server` configuration, and run it. Your app is started in
-development mode with *Nodemon* and attached to the debugger, and a *Browser Preview Panel* should open, pointing to the
-app address[^4].
+Now, in your *Run and Debug* view, select the `Client/Server` configuration, and run it. Your application starts in
+development mode with *Nodemon* and attached to the debugger, and a *Browser Preview panel* opens on the application
+address[^4]. Until a fix is available, you can update the address manually to load your application in the preview
+panel.
 
-### Run, Forest!
+### Go go gadget!
 
-We've got a Browser Preview, attached to the internal debugger. Let's see what we can do with it!
+We have a browser preview panel attached to the internal debugger. Let's see what we can do with it!
 
-1. Create a `static/js/main.js` file at your project root level, with the following content:
+1. Create a `static/js/main.js` file at the root of your project, with the following content:
 
    ```js
    window.addEventListener('DOMContentLoaded', () => {
@@ -341,7 +340,7 @@ We've got a Browser Preview, attached to the internal debugger. Let's see what w
    })
    ```
 
-2. Update our `index.pug`, load a `main.js` script into the page:
+2. Update our `index.pug` to load a `main.js` script in the page:
 
    ```pug
    html
@@ -349,17 +348,16 @@ We've got a Browser Preview, attached to the internal debugger. Let's see what w
            script(src="/js/main.js" defer)
    ```
 
-3. Now edit our `app.js` to serve static files:
+3. Now, edit our `app.js` to serve static files:
 
 ```js
 app.use(express.static(path.join(__dirname, 'static')))
 ```
 
-If you run the app right now, you should be able to click on the title and see the alert box popping in the VSCode
-notifications. But you can't access the files in the debugger, because it needs to be aware of the location of the
-files.
+If you start the application now, you can click the title and see the alert box in the VSCode notifications. But you
+can't access the files in the debugger, because it must map these *assets* to the sources on the server.
 
-Edit the `Browser Preview: Launch` Configuration in `launch.json` file and add the mapping to the files:
+Edit the `Browser Preview: Launch` entry in the `launch.json` file and add the *mapping* to the files:
 
 ```json
 {
@@ -373,40 +371,38 @@ Edit the `Browser Preview: Launch` Configuration in `launch.json` file and add t
 }
 ```
 
-Now run the debugger task again. Add a breakpoint in the `main.js` file. Click the title. Your script is paused and you
-can inspect the call stack from the integrated debugger inspector!
+Run the debug task again. Add a breakpoint in the `main.js` file. Click the title. Your script pauses, and you can
+inspect the *callstack* from the integrated debug inspector!
 
-Let's finish by enabling live reloading of frontend assets too. Update the `app.js` file by adding the LiveReload
-`watch` instruction after creating the `livereloadServer`:
+Let's finish by also enabling live reload for *frontend* assets. Update the `app.js` file: add the LiveReload `watch`
+statement after you create the `livereloadServer`:
 
 ```js
 var livereloadServer = livereload.createServer()
 livereloadServer.watch(path.join(__dirname, 'static'))
 ```
 
-You can now edit the `main.js` file and have your browser reloaded automatically!
+You can now edit the `main.js` file and see your browser reload automatically!
 
 ![](https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExa2VvMnFteXBsb2g0MmRmeDRybGVyaDVsZnBjbHNpMGtmempkc2djaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/GKrVGCgcUuKC4/giphy.gif)
 
-This was a long journey and a long article just to give you some of the basics of **Full-Stack Remote Debugging**.
-What's incredibly useful is the possibility of keeping your codebase in your alwaysdata account, freeing your local
-environment of the complex stack to maintain.
+It was a long journey and a long post, only to give you a few basics of **backend and frontend remote debugging**. It
+lets you keep your code repository in your alwaysdata account, and it frees your local environment from a technical
+layer that is hard to maintain.
 
-You can run your code remotely in *development mode*, attach the backend to the local debugger, run your Web app in a
-Browser container, and run a second debugger in parallel, attached to this preview!
+You can run your code remotely in *development mode*, attach the *backend* to the local debugger, run your web
+application in a browser container, and run a second debugger in parallel, attached to this integrated browser!
 
-This gives you the ability to test and debug in a production-like environment with all the modern tooling you may
-expect. Even more fun: when your debugging session is done, you just have to restart your *Site* from your alwaysdata
-administration panel and your changes are online!
+You can test and debug in a production-like environment with all the modern tooling that you expect. Even better: when
+your debugging session ends, restart your *Site* from your alwaysdata administration panel, and your changes are live!
 
-As previously mentioned, thanks to the VSCode ecosystem, debuggers are available for many modern backend languages like
-Python, Ruby, PHP, and more. No need to stick to JS, you can use this guide with any kind of language you host on your
-account.
+As mentioned before, the VSCode ecosystem provides debuggers for many modern languages, such as Python, Ruby, PHP, and
+many others. You don't need to stick to JS: you can use this guide with any language that you host on your account.
 
-We hope this will help you to improve your daily workflow. Want to know more about advanced use-cases of your alwaysdata
-account? Let us know in comments about how we can help you reach new levels in your everyday tasks!
+We hope that this helps you improve your daily workflow. Do you want to learn more about advanced use cases for your
+alwaysdata account? Tell us in the comments how we can help you unlock new levels in your daily tasks!
 
-[^1]: Maybe provisioned by your teammates DevOps
-[^2]: During which VSCode installs the needed components remotely and starts a remote development server in the background.
-[^3]: SCode relies on Port Forwarding and needs the SSH Server to have [AllowTCPForwarding](https://github.com/microsoft/vscode-remote-release/issues/92) enabled. We at alwaysdata disable this for security reasons, but we've fortunately found a way to run VSCode Port Forwarding without compromising security issues!
-[^4]: Due to the way compounds are run, the Browser Preview may point to about:blank page instead of <http://localhost:3000>. There's a workaround related to the ability to run pre-tasks (see [the issue](https://github.com/auchenberg/vscode-browser-preview/issues/114)). While waiting for the fix, you can manually update the address to load your app in the Preview Panel.
+[^1]: Maybe provided by your DevOps teammates.
+[^2]: During which VSCode installs the required components remotely and starts a remote development server in the background.
+[^3]: VSCode relies on *SSH Port Forwarding* and needs the SSH server to have the [`AllowTCPForwarding` directive enabled](https://github.com/microsoft/vscode-remote-release/issues/92). At alwaysdata, we disable this feature for security reasons, but we found a way to make port forwarding work for VSCode without compromising security!
+[^4]: Because of how compounds run, the browser preview may point to `about:blank` instead of <http://localhost:3000>. A workaround exists, based on the ability to run pre-tasks (see [the issue](https://github.com/auchenberg/vscode-browser-preview/issues/114)). Until a fix is available, you can update the address manually to load your application in the preview panel.

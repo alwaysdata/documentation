@@ -6,12 +6,12 @@ eleventyNavigation:
   order: 5
 ---
 
-alwaysdata offers the installation of [virtual private networks
-(VPN)](https://en.wikipedia.org/wiki/Virtual_private_network) software on [dedicated and
-Gold](/en/docs/admin-billing/billing/private-cloud-prices) environments. Here is the list of available software :
+alwaysdata offers to install [virtual private networks
+(VPNs)](https://en.wikipedia.org/wiki/Virtual_private_network) on [dedicated and
+Gold](/en/docs/admin-billing/billing/private-cloud-prices/) environments. The available software is as follows:
 
 - [IPsec](https://en.wikipedia.org/wiki/IPsec)
 - [OpenVPN](https://openvpn.net/index.php/open-source.html)
 - [Wireguard](https://www.wireguard.com/)
 
-To set them up, or if you are interested by another software, contact the [support](https://admin.alwaysdata.com/support/add).
+To set them up, or if you're interested in other software, contact [support](https://admin.alwaysdata.com/support/add/).

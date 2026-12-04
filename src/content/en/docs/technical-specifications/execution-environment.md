@@ -1,8 +1,8 @@
 ---
-title: Execution Environment
+title: Execution environment
 eleventyNavigation:
-  key: Execution Environment
-  parent: Technical Specifications
+  key: Execution environment
+  parent: Technical specifications
   order: 11
 ---
 
@@ -12,20 +12,21 @@ Your programs run on a standard Linux x64 ([Debian](https://www.debian.org/)).
 
 ## Isolation
 
-Each account has its own UID/GID. It is isolated from other accounts by standard Linux mechanisms:
+Each account has its own UID and GID. Standard Linux mechanisms isolate it from other accounts:
 
-- [cgroups](https://en.wikipedia.org/wiki/Cgroups) for resources,
-- UID/GID permissions for files.
+- [cgroups](https://en.wikipedia.org/wiki/Cgroups) for resources
+- UID and GID permissions for files
 
 ## Processes
 
-- No restriction on the processes that can be run.
-- No port filtering for outgoing connections. [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices/)
-  users can add some via the [firewall](/en/docs/technical-specifications/configure-firewall/).
-- A process to be stopped receives the `SIGTERM` signal, then `SIGKILL` if it is still running 30 seconds later.
+- No restriction applies to the processes that you can run.
+- No port filtering applies to outbound connections. [Private
+  Cloud](/en/docs/admin-billing/billing/private-cloud-prices/) users can add filtering with the
+  [firewall](/en/docs/technical-specifications/configure-firewall/).
+- A process that must stop receives the `SIGTERM` signal, and then `SIGKILL` if it's still running 30 seconds later.
 
-> [!TIP]
-> Catch `SIGTERM` to stop your application gracefully (closing connections, writing pending data).
+> [!TIP] Tip
+> To stop your application cleanly, catch `SIGTERM`—for example, to close connections and write pending data.
 
 - [Limits](/en/docs/technical-specifications/limits/)
 - [Responsibilities](/en/docs/technical-specifications/responsibilities/)

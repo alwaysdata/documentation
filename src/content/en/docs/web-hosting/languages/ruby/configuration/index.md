@@ -1,11 +1,11 @@
 ---
-title: Configuring Ruby
+title: Configure Ruby
 eleventyNavigation:
-  key: Configuring Ruby
+  key: Configure Ruby
   parent: Ruby
 ---
 
-`[package]` and `[version]` have to be replaced by the name of the package and version to be installed.
+Replace `[package]` and `[version]` with the name and version of the package to install.
 
 ## Supported versions
 
@@ -16,77 +16,76 @@ eleventyNavigation:
 | 2.7 \| 2.6 \| 2.5 \| 2.4 \| 2.3 \| 2.2 \| 2.1 \| 2.0 |
 | 1.9 \| 1.8 |
 
-The default version can be changed from the administration section, under **Environment > Ruby**. This is the version
-that is especially used when you start `ruby`.
+You can change the default version in the administration interface, in **Environment > Ruby**. For example, this
+version runs when you start `ruby`.
 
-Versions are not necessarily [already installed](/en/docs/web-hosting/languages#versions).
+Versions aren't necessarily [already installed](/en/docs/web-hosting/languages/#versions).
 
 ## Error logs
 
-Ruby runs behind [uWSGI](https://uwsgi-docs.readthedocs.io/en/latest/), you can view the error logs in the
-`/home/[account]/admin/logs/uwsgi/[id].log` file where `[id]` is the identifier for your site, shown in the Web > Sites
-section.
+Ruby runs behind [uWSGI](https://uwsgi-docs.readthedocs.io/en/latest/). You can view the error logs in the
+`/home/[account]/admin/logs/uwsgi/[id].log` file, where `[id]` is the ID of your site, shown in **Web > Sites**.
 
-An extract of these logs is presented in the administration's interface (Logs - 📄).
+The administration interface shows an extract of these logs (Logs - 📄).
 
 ## Binary to use
 
-You need to always use `ruby` (or `/usr/bin/ruby`). Never use `ruby2.4` or any other command.
+Always use `ruby` (or `/usr/bin/ruby`). Never use `ruby2.4` or any other command.
 
-To force the use of a different version of Ruby other than the default one, define the environment variable `RUBY_VERSION`:
+To use a version of Ruby other than the default one, set the `RUBY_VERSION` environment variable:
 
 ```sh
 RUBY_VERSION=2.3 ruby
 ```
 
-In your scripts, use `/usr/bin/ruby` as *shebang*:
+In your scripts, use `/usr/bin/ruby` as the *shebang*:
 
 ```ruby
 #!/usr/bin/ruby
 ```
 
-To force the use of a specific version of Ruby:
+To force a specific version of Ruby, use the following *shebang*:
 
 ```ruby
 #!/usr/bin/eval RUBY_VERSION=2.3 ruby
 ```
 
-The other binaries included in Ruby (`gem`, `irb`, `ri`, etc.) work the same way.
+The other binaries included in Ruby (`gem`, `irb`, `ri`, and others) work the same way.
 
 ## Environment
 
-Your Ruby environment starts off empty, with no ready installed libraries other than the standard library.
+Your Ruby environment starts empty, with no preinstalled libraries other than the standard library.
 
-### Installing a package
+### Install a package
 
-You can use `gem` to install packages:
+To install packages, use `gem`:
 
 ```sh
 gem install [package]
 ```
 
-Packages are installed in the standard `/home/[account]/.gem` directory and they are automatically added to load path by
-Ruby.
+Packages are installed in the standard `/home/[account]/.gem` directory, and Ruby adds them to the load path
+automatically.
 
-Note that you will need to re-install the packages if you change the major Ruby version (versions 2.3 and 2.4 are two
-different major versions, whereas 2.3.1 and 2.3.0 use the same major version).
+If you change the major version of Ruby, then you must reinstall the packages. For example, 2.3 and 2.4 are two
+different major versions, but 2.3.1 and 2.3.0 have the same major version.
 
-You can specify a specific version:
+You can specify an exact version:
 
 ```sh
 gem install [package] -v [version]
 ```
 
-### Uninstalling a package
+### Uninstall a package
 
 ```sh
 gem uninstall [package]
 ```
 
-### Using Bundler
+### Use Bundler
 
-We recommend using [Bundler](http://bundler.io/) if you use a number of different Ruby applications so that each one has
-its own separate environment. Bundler installs the packages listed in a *Gemfile*.
+If you use several separate Ruby applications, then we recommend [Bundler](http://bundler.io/), so that each
+application has its own isolated environment. Bundler installs the packages listed in a *Gemfile* file.
 
 ```sh
 bundle install
@@ -94,20 +93,18 @@ bundle install
 
 ## HTTP deployment
 
-To make a Ruby application accessible over the web, you need to add a site in the **Web > Sites** section of the
-alwaysdata administration. We offer the **Ruby Rack** type which uses the
-[uWSGI](https://uwsgi-docs.readthedocs.io/en/latest/) web server.
+To make a Ruby application available on the web, add a site in **Web > Sites** in the administration interface. We
+provide the **Ruby Rack** type, which uses the [uWSGI](https://uwsgi-docs.readthedocs.io/en/latest/) web server.
 
 ![](images/ruby-rack.png)
 
-- type: choose *Ruby Rack*,
-- application path: the path to your Rack application.
+* Type: choose *Ruby Rack*
+* Application path: the path of your Rack application file
 
-You can also fill-in a number of optional fields:
+You can also fill in the following optional fields:
 
-- use Bundler,
-- environment variables to define,
-- a specific version of Ruby to use.
+* Use Bundler
+* Environment variables to set
+* A specific Ruby version to use
 
-You can use another web server by launching it as a [User Program](/en/docs/web-hosting/sites/http-servers/user-program)
-type.
+To use another web server, run it as a [User program](/en/docs/web-hosting/sites/http-servers/user-program/) site.

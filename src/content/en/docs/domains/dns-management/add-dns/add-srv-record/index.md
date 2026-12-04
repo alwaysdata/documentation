@@ -1,42 +1,42 @@
 ---
-title: Adding a SRV Record
+title: Add an SRV record
 eleventyNavigation:
-  key: Adding a SRV Record
-  parent: Adding a DNS Record
+  key: Add an SRV record
+  parent: Add a DNS record
   order: 3
 ---
 
 An [SRV record](https://en.wikipedia.org/wiki/SRV_record) defines the location of specific services.
 
-1. Go to **Domains > Details of [example.org] - 🔎 > DNS records**,
+1. Go to **Domains > Details of [example.org] - 🔎 > DNS records**.
     ![](images/admin-panel_dns-record-list.png)
 
-2. Choose **Add a DNS record**,
+2. Choose **Add a DNS record**.
 
-3. Fill-in the form.
+3. Fill in the form.
     ![](images/admin-panel_add-srv.png)
 
-> [!CAUTION]
-> Do not put the root into the **Hostname**.
-> For example, by putting `www.example.org` in this box, you will create a record for `www.example.org.example.org`.
+> [!CAUTION] Warning
+> Don't enter the root domain in **Hostname**.
+> For example, if you enter `www.example.org` in this field, then you create a record for `www.example.org.example.org`.
 
-## Some examples
+## Examples
 
-- Automatically configure a mail client with `_autodiscover._tcp`:
+- Configure an email client automatically with `_autodiscover._tcp`:
 
     ```txt
     » Hostname: _autodiscover._tcp
-    » Value: 0 443 address.server.mail
-    » Priority : 1
+    » Value: 0 443 mail.server.address
+    » Priority: 1
     » TTL: 300
     ```
 
-- Use Lync (formerly Skype) with `_sip._tls` and `_sipfederationtls._tcp` :
+- Use Lync (formerly Skype) with `_sip._tls` and `_sipfederationtls._tcp`:
 
     ```txt
     » Hostname: _sip._tls
     » Value: 1 443 sipdir.online.lync.com
-    » Priority : 100
+    » Priority: 100
     » TTL: 3600
     ```
 

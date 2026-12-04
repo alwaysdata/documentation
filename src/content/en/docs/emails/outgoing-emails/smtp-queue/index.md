@@ -1,19 +1,20 @@
 ---
-title: SMTP Waiting Queue
+title: SMTP queue
 eleventyNavigation:
-  key: SMTP Waiting Queue
-  parent: Outgoing Emails
+  key: SMTP queue
+  parent: Outgoing emails
   order: 9
 ---
 
 > [!NOTE]
-> Feature only available on [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices) environments.
+> This feature is available only in [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices/) environments.
 
-The server's **SMTP > Waiting queue** menu shows you emails waiting to be sent (incoming and outgoing emails) and allows
-you:
+The **SMTP > Queue** menu of the server shows the emails that are waiting to be sent, both incoming and outgoing. In
+this menu, you can do the following:
 
-- via the magnifying glass - 🔎 - in front of the desired email:
-  - to access the full message (including headers),
-  - to access the logs explaining the reason for the temporary blocking,
-- force the sending of certain emails,
-- to delete emails from the waiting list (which would be problematic in the event of [sending spam](/en/docs/emails/outgoing-emails/react-to-spam-mailing/)).
+- with the magnifying glass icon—🔎—next to an email:
+  - view the full message, including its headers;
+  - view the logs that explain why the email is temporarily blocked;
+- force the sending of some emails;
+- delete emails from the queue—for example, emails that cause problems during [spam
+  sending](/en/docs/emails/outgoing-emails/react-to-spam-mailing/).

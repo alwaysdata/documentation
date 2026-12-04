@@ -6,19 +6,19 @@ eleventyNavigation:
   order: 1
 ---
 
-[Blackfire](https://blackfire.io) helps to test, debug optimize applications. It offers agents in a number of languages
-and here we will present the steps needed to install the _PHP and Python agents_.
+[Blackfire](https://blackfire.io) lets you test, debug, and optimize applications. It provides agents for several
+languages. This guide describes how to install the _PHP and Python agents_.
 
-In our example, we use the [SSH access](/en/docs/web-hosting/remote-access/ssh) and consider the following information:
+In this example, we use [SSH access](/en/docs/web-hosting/remote-access/ssh/) with the following information:
 
 - Account name: `[account]`
 - Blackfire directory: `/home/[account]/blackfire/`
 
 > [!NOTE]
-> `<version>`, `[version]`, `<YOUR_SERVER_ID>` and `<YOUR_SERVER_TOKEN>` must be replaced by the accurate data. Feel
-> free to adjust according to your needs.
+> Replace `<version>`, `[version]`, `<YOUR_SERVER_ID>`, and `<YOUR_SERVER_TOKEN>` with the correct values. Adjust
+> these values to your needs.
 
-## Step 1: Agent download
+## Step 1: Download the agent
 
 ```sh
 [account]@ssh:~/blackfire$ wget https://packages.blackfire.io/debian/pool/any/main/b/blackfire-php/blackfire-agent_<version>_amd64.deb
@@ -27,9 +27,9 @@ In our example, we use the [SSH access](/en/docs/web-hosting/remote-access/ssh) 
 
 [Download
 page](https://blackfire.io/docs/up-and-running/installation?action=install&mode=full&location=local&os=manual&language=php):
-take the DEB 64 bits package.
+take the 64-bit DEB package.
 
-## Step 2: Agent configuration
+## Step 2: Configure the agent
 
 ```sh
 [account]@ssh:~/blackfire$ cat << EOF > etc/blackfire/agent-prod
@@ -58,16 +58,16 @@ memory-limit=500
 EOF
 ```
 
-More options are available on their [documentation](https://blackfire.io/docs/up-and-running/configuration/agent).
+For more options, see [the Blackfire documentation](https://blackfire.io/docs/up-and-running/configuration/agent).
 
-## Step 3: Daemon start
+## Step 3: Start the daemon
 
-Create a [service](/en/docs/web-hosting/services) with the following details:
+Create a [service](/en/docs/web-hosting/services/) with the following details:
 
 - _Command_: `/home/[account]/blackfire/usr/bin/blackfire --config=/home/[account]/blackfire/etc/blackfire/agent-prod`
 - _Working directory_: `/home/[account]/blackfire`
 
-## Step 4: Probes installation
+## Step 4: Install the probes
 
 ### PHP
 
@@ -81,16 +81,17 @@ See [Blackfire for PHP](https://blackfire.io/docs/php).
 ```
 
 [Download
-page](https://blackfire.io/docs/up-and-running/installation?action=install&mode=full&location=local&os=manual&language=php)
-\- point D: take the DEB 64 bits package.
+page](https://blackfire.io/docs/up-and-running/installation?action=install&mode=full&location=local&os=manual&language=php),
+point D: take the 64-bit DEB package.
 
-#### php.ini modification (Environment > PHP)
+#### Edit php.ini (Environment > PHP)
 
 ```ini
 extension = /home/[account]/blackfire/usr/lib/blackfire-php/amd64/blackfire-[version].so
 ```
 
-More options are available on their [documentation](https://blackfire.io/docs/php/configuration). To set up logs:
+For more options, see the [Blackfire documentation](https://blackfire.io/docs/php/configuration)—for example, to set
+up a log:
 
 ```ini
 blackfire.log_level = 1

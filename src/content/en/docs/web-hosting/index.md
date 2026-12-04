@@ -1,7 +1,7 @@
 ---
 layout: layouts/indexed.njk
-title: Web Hosting
+title: Web hosting
 eleventyNavigation:
-  key: Web Hosting
+  key: Web hosting
   order: 1
 ---

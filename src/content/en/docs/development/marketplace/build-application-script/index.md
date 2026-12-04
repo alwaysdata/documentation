@@ -1,78 +1,76 @@
 ---
-title: Creating your Own Installation Script
+title: Create your own application installation script
 eleventyNavigation:
-  key: Creating an Installation Script
+  key: Create an installation script
   parent: Marketplace
   order: 1
 ---
 
-Any user may propose a script in the *language of their choice* allowing users to install their application. This script
-will be run with the *permissions for the account where installation took place* and must start with a YAML format
-comment.
+Any user can offer a script, in the *language of their choice*, that lets users install their application. The script
+runs with the *permissions of the account where the installation takes place*, and it must start with a comment in YAML
+format.
 
 ![](images/create-script.png)
 
-Scripts comprise two parts:
+Scripts consist of two parts:
 
-- the YAML format **dataset** for configuring the site and requesting the information required by the script (the
-  `FORM_*` variables) from the user. It can be split into four:
-
-  - **site**: refer to the [API documentation](https://api.alwaysdata.com/v1/site/doc/) that restates all of the
-    possible options.
-  - **database**: mysql, postgresql, couchdb, rabbitmq.
-  - **requirements**: specify limiting requirements which blocks their installation on certain plans.
-  - **form**: all of the variables requested from the user creating the site. Example: site title, administrator ID,
-    email address, administrator's name, etc.
-- the actual **script**.
+* the **dataset** in YAML format, which configures the site and asks the user for the information that the script needs
+  (the `FORM_*` variables). It has four sections:
+  * **site**: see the [API documentation](https://api.alwaysdata.com/v1/site/doc/), which lists all of the options.
+  * **database**: mysql, postgresql, rabbitmq.
+  * **requirements**: specify the blocking conditions that can cause issues on some hosting plans or packs.
+  * **form**: all of the variables requested from the user who creates the site—for example, site title, administrator
+    username, email address, and administrator name.
+* the **script** itself.
 
 ## Environment variables
 
-|Variables|Description|Example|
-|---|---|---|
-|USER|Account name|`foo`|
-|HOME|Account root for the script|`/home/foo/example/`|
-|APPLICATION_NAME|Application name||
-|INSTALL_URL|Site address|`foo.example.net/test`|
-|INSTALL_URL_PATH|Site root (base URL)|`/test`|
-|INSTALL_URL_HOSTNAME|Site host name|`foo.example.net`|
-|INSTALL_PATH_RELATIVE|Relative path from the account root (without final slash)|`example`|
-|INSTALL_PATH|Absolute path (without final slash)|`/home/foo/example`|
-|DATABASE_USERNAME|Database connection user (managed automatically)|`foo_*`|
-|DATABASE_PASSWORD|User password for database connection (managed automatically)||
-|DATABASE_NAME|Site database (managed automatically)|`foo_*`|
-|DATABASE_HOST|Host name for database server connection|`mysql-foo.alwaysdata.net` (base MySQL)|
-|SMTP_HOST|Host name for mail sending server connection|`smtp-foo.alwaysdata.net`|
-|RESELLER_DOMAIN|Root domain used by the hosting provider|`alwaysdata.net`|
-|FORM_*|Other variables explicitly requested from the user in the "form" section in the YAML dataset||
-|PORT|Specific port for User program, Node.js, Elixir, .NET or Deno type sites||
-|`::` or IP|Specific port for User program, Node.js, Elixir, .NET or Deno type sites (prefer `::` to IP)||
+| Variables | Description | Example |
+| --- | --- | --- |
+| USER | Account name | `foo` |
+| HOME | Account root for the script | `/home/foo/example/` |
+| APPLICATION_NAME | Application name | |
+| INSTALL_URL | Site address | `foo.example.net/test` |
+| INSTALL_URL_PATH | Site root (base URL) | `/test` |
+| INSTALL_URL_HOSTNAME | Site hostname | `foo.example.net` |
+| INSTALL_PATH_RELATIVE | Relative path from the account root (without a trailing slash) | `example` |
+| INSTALL_PATH | Absolute path (without a trailing slash) | `/home/foo/example` |
+| DATABASE_USERNAME | User that connects to the database (generated automatically) | `foo_*` |
+| DATABASE_PASSWORD | Password of the user that connects to the database (generated automatically) | |
+| DATABASE_NAME | Site database (generated automatically) | `foo_*` |
+| DATABASE_HOST | Hostname of the database server | `mysql-foo.alwaysdata.net` (MySQL database) |
+| SMTP_HOST | Hostname of the email sending server | `smtp-foo.alwaysdata.net` |
+| RESELLER_DOMAIN | Root domain used by the hosting provider | `alwaysdata.net` |
+| FORM_* | Other variables explicitly requested from the user in the "form" section of the YAML dataset | |
+| PORT | Specific port for sites of the User program, Node.js, Elixir, .NET, and Deno types | |
+| `::` or IP | Specific IP for sites of the User program, Node.js, Elixir, .NET, and Deno types (prefer `::` to IP) | |
 
-If other variables are needed, open a [support ticket](https://admin.alwaysdata.com/support/add/).
+If you need other variables, open a [support ticket](https://admin.alwaysdata.com/support/add/).
 
 ### Notes and tips
 
-- The script needs to start with `set -e` to stop it when it fails,
-- Specify the **version of the language used** (PHP, Python, Ruby, Node.js and Elixir). This is recommended to avoid
-  being dependent on the default account configuration,
-- The root directory specified by the user (`INSTALL_PATH`) serves as the root for a script (an `export HOME=` is run by
-  default),
-- To make an installation script public, you must specify the `disk` condition in the `requirements`,
-- It is preferable to request a minimum amount of information to avoid making the script an exhaustive one. *Users may
-  change the configuration of their application later on.*
-- To add an **optional** form field, set the `required` option to `false`. If the user does not specify anything, the
-  field remains blank,
-- *Labels* and *regex_text* are translatables. Depending on the language chosen in its alwaysdata administration
-  interface, the user can have the form questions in the specified languages.
+* The script must start with `set -e` so that it stops when it fails.
+* We recommend that you specify the **language version** (PHP, Python, Ruby, Node.js, and Elixir). Then the script
+  doesn't depend on the default configuration of the account.
+* The root directory that the user specifies (`INSTALL_PATH`) is the root for the script. By default, the system runs
+  `export HOME=`.
+* To make an installation script public, you must specify the `disk` condition in `requirements`.
+* Request as little information as possible so that the script stays short. *Users can edit the configuration of their
+  application later.*
+* To add an **optional** form field, set the `required` option to `false`. If the user doesn't enter anything, then the
+  field stays empty.
+* You can translate the *labels* and *regex_text*. The user sees the form questions in the language selected in their
+  administration interface, if you provide that language.
 
 > [!NOTE]
-> To make a script accessible to alwaysdata platform users, check the box to make it *public*.
-> **Any script marked as public must be maintained and will at least be checked by the alwaysdata team.**
+> To make your script available to alwaysdata platform users, select the checkbox that makes it *public*.
+> **You must maintain every script marked as public. The alwaysdata team checks it, at a minimum.**
 
 <!-- -->
 
-> [!TIP]
-> A *deposit URL* may be provided to make maintenance easier. In this case, once the changes are pushed to the deposit
-> all that remains is to update the application via the button provided.
+> [!TIP] Tip
+> To make maintenance easier, you can specify a *repository URL*. In this case, after you push your changes to the
+> repository, update the application with the dedicated button.
 
 ## Examples
 
@@ -132,8 +130,8 @@ If other variables are needed, open a [support ticket](https://admin.alwaysdata.
    # Default credentials for first login: admin / admin
    ```
 
-   The `disk:1400` condition specifies that the Odoo installation requires 1400 MB of disk space. The Free plan is
-   therefore too tight.
+   The `disk:1400` condition specifies that the Odoo installation needs 1,400 MB of disk space. The free plan (Free)
+   doesn't have enough disk space.
 
 2. Backdrop installation script
 
@@ -199,4 +197,4 @@ php bee.phar download-core
 php bee.phar install --db-name=$DATABASE_NAME --db-user=$DATABASE_USERNAME --db-pass=$DATABASE_PASSWORD --db-host=$DATABASE_HOST --username=$FORM_ADMIN_USERNAME --password=$FORM_ADMIN_PASSWORD --email=$FORM_EMAIL --site-mail=$USER@$RESELLER_DOMAIN --langcode=$FORM_LANGUAGE --site-name=$FORM_SITE_NAME --auto
 ```
 
-Use the `regex_text` condition to explain the `regex` with words.
+Use the `regex_text` condition to explain each `regex` in words.

@@ -2,53 +2,53 @@
 title: DNSSEC
 eleventyNavigation:
   key: DNSSEC
-  parent: DNS Management
+  parent: DNS management
   order: 3
 ---
 
-[DNSSEC](https://en.wikipedia.org/wiki/Domain_Name_System_Security_Extensions) adds cryptographic signatures to existing
-DNS records. This allows for the authentication of the origin of the data and ensures that it has not been altered in
-transit.
+[DNSSEC](https://en.wikipedia.org/wiki/Domain_Name_System_Security_Extensions) adds cryptographic signatures to
+existing DNS records. These signatures authenticate the origin of the data and make sure that the data wasn't modified
+in transit.
 
-Setting up DNSSEC is done both on authoritative DNS servers and on a domain's registrar:
+You set up DNSSEC both on the authoritative DNS servers and at the registrar of a domain:
 
-- a private key must be configured on the authoritative DNS servers,
-- and its public key, at the registrar.
+- You configure a private key on the authoritative DNS servers.
+- You configure its public key at the registrar.
 
-## Implementation at alwaysdata
+## Set up DNSSEC at alwaysdata
 
-Go to **Domains > Details of [example.org] -  ⚙️ > DNSSEC**
+Go to **Domains > Details of [example.org] -  ⚙️ > DNSSEC**.
 
-### The domain is registered via alwaysdata and uses alwaysdata's DNS servers
+### The domain is registered with alwaysdata and uses the alwaysdata DNS servers
 
 ![](images/allad-step1.png)
 
-Click on **Activate**.
+Click **Enable**.
 
 ![](images/allad-step2.png)
 
-This will create the key pair that will be configured on our DNS servers and at the registrar.
+This creates the key pair, which is configured on our DNS servers and at the registrar.
 
-### The domain is registered via alwaysdata but uses external DNS servers
+### The domain is registered with alwaysdata but uses external DNS servers
 
 ![](images/registerad-step1.png)
 
-Create the key pair with your DNS provider and then click on **Add a public key** using the elements provided by your
-DNS provider.
+Create the key pair at your DNS provider, click **Add a KSK**, and then enter the details that your DNS provider gives
+you.
 
 ![](images/registerad-step2.png)
 
-We will then configure this public key at the registrar.
+We then configure this public key at the registrar.
 
-### The domain is not registered via alwaysdata but uses alwaysdata's DNS servers
+### The domain isn't registered with alwaysdata but uses the alwaysdata DNS servers
 
 ![](images/dnsad-step1.png)
 
-Click on **Activate**. This will create the key pair.
+Click **Enable**. This creates the key pair.
 
 ![](images/dnsad-step2.png)
 
-Copy the key and enter it with your registrar.
+Then copy the key and enter it at your registrar.
 
 ## Links
 

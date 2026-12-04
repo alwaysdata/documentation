@@ -6,20 +6,21 @@ eleventyNavigation:
   order: 8
 ---
 
-The [HTTP Strict Transport Security](https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security) policy allows to
-protect users by declaring to their web browser that they must interact with the webserver using a secure connection.
+The [HTTP Strict Transport Security](https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security) policy protects users
+by telling browsers that they must use a secure connection to interact with the web server.
 
-It is implemented by adding `headers`.
+To set it up, add `headers`.
 
 ## Apache
 
-- Add it fo all Apache websites of the account via global directives (menu **Web > Configuration > Apache**):
+- Add it for all of the Apache sites of the account with the global directives (**Web > Configuration > Apache**
+  menu):
 
 ```txt
 Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 ```
 
-- Or for each website by adding at the start of a `.htaccess` created at the root of the websites:
+- Or add it for each site at the start of the `.htaccess` file at the root of the site:
 
 ```txt
 <IfModule mod_headers.c>
@@ -31,7 +32,8 @@ Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains
 
 ## uWSGI
 
-Add in uWSGI additional settings (menu **Web > Site > Modify the [site] - ⚙️ > Advanced Settings**):
+Add the following to the additional uWSGI settings (**Web > Sites > Edit the [site] - ⚙️ > Advanced configuration**
+menu):
 
 ```txt
 plugins = router_redirect
@@ -43,7 +45,7 @@ route-if = equal:${HTTPS};on addheader:Strict-Transport-Security: max-age=315360
 
 ## Node.js
 
-To put before any other controller:
+Put this before any other controller:
 
 ```txt
 app.use(function(req, res, next) {
@@ -54,7 +56,7 @@ app.use(function(req, res, next) {
 })
 ```
 
-Other method using the `helmet` NPM package:
+Alternatively, use the `helmet` NPM package:
 
 ```txt
 var helmet = require('helmet')
@@ -68,13 +70,13 @@ var helmet = require('helmet')
 
 ## Directives
 
-- `max-age` defines the period of application of a given HSTS policy by browsers (31536000 = for one year),
-- `includeSubDomains` allows to apply HSTS to both domain and subdomains,
-- `preload` allows to add the site in the preloaded HSTS lists.
+- `max-age`: sets how long browsers apply the HSTS policy (31536000 means one year)
+- `includeSubDomains`: applies HSTS to both the domain and its subdomains
+- `preload`: allows the site to be added to HSTS preload lists
 
-`max-age` is required unlike the other ones.
+`max-age` is required. The other directives are optional.
 
 ---
 
 - [RFC 6797](https://tools.ietf.org/html/rfc6797)
-- Verify its HSTS configuration via [HSTS preload](https://hstspreload.org/)
+- Check your HSTS configuration with [HSTS preload](https://hstspreload.org/)

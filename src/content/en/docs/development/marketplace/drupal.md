@@ -6,14 +6,14 @@ eleventyNavigation:
   order: 2
 ---
 
-## Troubleshooting
+## Common issues
 
-### CSS/JS files precompression
+### Precompression of CSS and JS files
 
-If you are using a Drupal version prior to **8.9** with CSS and JS files precompression, you will have to [apply this
-patch](https://www.drupal.org/files/issues/2019-01-02/3023545-mod_brotli.patch) to fix [a bug related to Brotli
-compression](https://www.drupal.org/project/drupal/issues/2960808).
+If you use a Drupal version earlier than **8.9** with precompression of CSS and JS files, then
+[apply this patch](https://www.drupal.org/files/issues/2019-01-02/3023545-mod_brotli.patch) to fix
+[a bug related to Brotli compression](https://www.drupal.org/project/drupal/issues/2960808).
 
-## Further information
+## Other information
 
-We provide a [specific profile](/en/docs/web-hosting/sites/customizing/waf#available-profiles) on our WAF.
+Our WAF offers a [specific profile](/en/docs/web-hosting/sites/customizing/waf/#available-profiles) for Drupal.

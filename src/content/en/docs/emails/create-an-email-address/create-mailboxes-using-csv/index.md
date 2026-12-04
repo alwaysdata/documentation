@@ -1,20 +1,21 @@
 ---
-title: Creating Several Mailboxes using CSV
+title: Create multiple email addresses using CSV
 eleventyNavigation:
-  key: Creating Mailboxes with CSV
-  parent: Creating a Mailbox
+  key: Create addresses using CSV
+  parent: Create an email address
   order: 2
 ---
 
-To add several mailboxes in a single action, go to the menu **Emails > Addresses > Add several mailboxes**.
+To add multiple email addresses in a single action, go to the **Emails > Addresses > Add multiple email addresses**
+menu.
 
 ![](images/menu.png)
 
-The file for importation should be in [CSV](https://en.wikipedia.org/wiki/Comma-separated_values) format, which you can
-create with spreadsheet software - like Microsoft Excel or LibreOffice Calc. Example:
+The file to import must use the [CSV](https://en.wikipedia.org/wiki/Comma-separated_values) format. You can create it
+with spreadsheet software such as Microsoft Excel or LibreOffice Calc. Example:
 
 ![](images/csv-creation.png)
 
-The first line of the file should always contain the name of the field for each column. The [API
-documentation](https://api.alwaysdata.com/v1/mailbox/doc/) shows all possible options. The blank fields are assigned
-default values.
+The first line of the file must contain the field name of each column. The [API
+documentation](https://api.alwaysdata.com/v1/mailbox/doc/) lists all of the available options. Empty fields take the
+default value.

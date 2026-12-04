@@ -1,44 +1,40 @@
 ---
-title: Renewing a Domain
+title: Renew a domain
 eleventyNavigation:
-  key: Renewing a Domain
+  key: Renew a domain
   parent: Domains
   order: 5
 ---
 
-Go to **Domains > Details of [example.org] - 🔎 > RENEW**.
-
+Go to **Domains > Details of [example.org] - 🔎 > Renew**.
 ![](images/admin-panel_renew.png)
 
-- [Deadlines](/en/docs/domains/renew-a-domain/deadlines)
+- [Deadlines](/en/docs/domains/renew-a-domain/deadlines/)
 
 ## Automatic renewal
 
-This is set up via **Domains > Details of [example.org] - 🔎 > ACTIVATE** (opposite **Automatic renewal**).
-
+To set it up, go to **Domains > Details of [example.org] - 🔎 > Enable** (next to **Automatic renewal**).
 ![](images/admin-panel_auto-renew.png)
 
-To set up automatic renewal for all of the new domains in an account, go to **Domains > Configuration** (accessible via
-the drop down menu on the right of **Add a domain**).
-
+To set up automatic renewal for all new domains of an account, go to **Domains > Configuration** (available in the
+drop-down menu to the right of **Add a domain name**).
 ![](images/admin-panel_auto-renew-all.png)
 
-A domain with automatic renewal in place has an icon showing this:
-
+An icon shows which domains have automatic renewal enabled:
 ![](images/auto-renew.png)
 
-By default the automatic renewal will take place 30 days before expiration.
+By default, automatic renewal happens 30 days before expiration.
 
-> [!CAUTION]
-> Automatic renewal for a domain can only be completed if the **prepaid account** has the necessary credit to pay for
-> this OR a **credit card** or **bank account** is provided for automatic debits. To set up automatic payments, go to
-> the **Billing > Payment Methods** menu in your **Client Area**.
+> [!CAUTION] Warning
+> Automatic domain renewal can happen only if the **prepaid account** has enough balance to pay for it, OR if a **bank
+> card** or a **bank account** is set up for automatic payment. To set up automatic payment, go to the **Billing >
+> Payment methods** menu of your **Customer area**.
 
-### Bank account automatic debits
+### Automatic payment from a bank account
 
-Direct debits from a bank account are not immediately taken into account.
+Automatic payments from a bank account aren't processed immediately.
 
-To avoid suspension of the domain before the debit is taken into account, a period of *15 days* is therefore set up
-between the activation date of the automatic renewal and the expiration date of the domain. In other words, **if a
-domain expires within 15 days of the day that the auto-renewal is activated, then it will be necessary to renew it
-yourself**. The system will not do it itself.
+To prevent the domain from being suspended before the payment is processed, a *15-day* delay applies between the date
+when you enable automatic renewal and the expiration date of the domain. In other words, **if a domain expires within
+15 days after the day when you enable automatic renewal, then you must renew it yourself**. The system doesn't renew
+it.

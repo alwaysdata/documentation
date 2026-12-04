@@ -1,25 +1,23 @@
 ---
-title: Using Static Files Type
+title: Use the Static files type
 eleventyNavigation:
-  key: Static Files
-  parent: HTTP Servers
+  key: Static files
+  parent: HTTP servers
   order: 2
 ---
 
-Whether to manage a static site, like an HTML site or to serve site
-media using uWSGI, you can use the static file type.
+To run a static site, such as an HTML site, or to serve media for a site that uses uWSGI, use the Static files type.
 
 Go to the **Web > Sites > Add a site** menu.
-
 ![](images/admin-panel_sites-list.png)
 
-- Name: used for display purposes in the alwaysdata administration interface, it is purely for information purposes,
-- Addresses: the addresses used to reach your site (`*.example.org` for _catch-all_),
+- Name: display name in the administration interface, for information only
+- Addresses: the addresses to reach your site (`*.example.org` for _catch-all_ addresses)
 
 ![](images/admin-panel_add-site-general.png)
 
-- Type: Static files,
-- Root directory: the directory where your application is located.
+- Type: Static files
+- Root directory: the directory that contains your application
 
 ![](images/admin-panel_static-files.png)
 
@@ -27,5 +25,5 @@ Go to the **Web > Sites > Add a site** menu.
 
 ### 403 Forbidden
 
-Per default Apache will search for a file named `index.html` for the home page. Rename your file or use the
-[DirectoryIndex](https://httpd.apache.org/docs/2.4/en/mod/mod_dir.html#directoryindex) directive in an `.htaccess`.
+By default, the HTTP server looks for a file named `index.html` for the home page. Rename your file, or use the
+[DirectoryIndex](https://httpd.apache.org/docs/2.4/mod/mod_dir.html#directoryindex) directive in a `.htaccess` file.

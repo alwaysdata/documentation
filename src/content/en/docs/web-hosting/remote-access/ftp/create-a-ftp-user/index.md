@@ -1,22 +1,22 @@
 ---
-title: Creating an FTP User
+title: Create an FTP user
 eleventyNavigation:
-  key: Creating an FTP User
+  key: Create an FTP user
   parent: FTP
   order: 1
 ---
 
-To connect to your account using *FTP*, you need to have a user. By default, a user with your *account* name was created
-with the account. You can create as many FTP users as you wish and you can administer them from your administration
-interface, from the **Remote access > FTP** tab.
+To connect to your account with _FTP_, you need a user. By default, a user with the name of your _account_ is created
+with the account. You can create as many FTP users as you want, and manage them in the **Remote access > FTP** tab of
+the administration interface.
 
 ![](images/admin-panel_list-ftp-users.png)
 
-- Name: FTP user name prefixed with your account name  (`[account]`),
-- Password: the password assigned to the user,
-- Root directory: the directory where the user finds their connection.
+- Name: name of the FTP user, prefixed with the name of your account
+- Password: password of the user
+- Root directory: directory where the user lands after they log in
 
 ![](images/admin-panel_add-ftp-user.png)
 
 > [!NOTE]
-> FTP proposes isolation: the user cannot move around freely in their root directory's parent directories.
+> FTP provides isolation: the user can't browse the parent directories of their root directory.

@@ -1,94 +1,93 @@
 ---
-title: Transferring a Domain
+title: Transfer a domain
 eleventyNavigation:
-  key: Transferring a Domain
+  key: Transfer a domain
   parent: Domains
   order: 2
 ---
 
-This operation is [charged](https://www.alwaysdata.com/en/domains/#main) for. It allows transferring the
-*administrative* management of your domain to alwaysdata.
+This [paid](https://www.alwaysdata.com/en/domains/#main) operation transfers the _administrative_ management of your
+domain to alwaysdata.
 
-> [!CAUTION]
-> If you wish to transfer the domain to another alwaysdata client, please proceed with an [internal domain transfer](/en/docs/domains/move-a-domain).
+> [!CAUTION] Warning
+> To transfer the domain to another alwaysdata customer, [move the domain](/en/docs/domains/move-a-domain/) instead.
 
-## Preparation ahead of time
+## Prepare the transfer
 
-Before starting the operation the owner must :
+Before the owner starts the operation, they must do the following:
 
-- remove the protection against transfers,
-- check that the owner's information is correct and visible in the `whois` [^1],
-- get the authorization code,
-- retrieve a backup of his data (including email).
+- remove the transfer protection
+- check that the owner details are correct and visible in the `whois` [^1]
+- get the authorization code
+- back up their data (especially emails)
 
-A transfer cannot take place within 60 days of its creation or a previous transfer.
+A transfer can't happen within 60 days after the domain was created or previously transferred.
 
-> [!TIP]
-> The [technical management](/en/docs/domains/add-an-external-domain) transfer can be done before to avoid issues linked
-> to the time taken by the administrative transfer.
+> [!TIP] Tip
+> To avoid waiting for the administrative transfer, you can transfer the [technical
+> management](/en/docs/domains/add-an-external-domain/) first.
 
-## Starting the transfer
+## Start the transfer
 
-1. From your administration interface, go to **Domains > Add a domain**,
+1. In the administration interface, go to **Domains > Add a domain name**.
 
     ![](images/admin-panel_domain-list.png)
 
-    If the domain has already been [added](/en/docs/domains/add-an-external-domain) to your alwaysdata interface, you
-    can transfer it via **Domains > Details** for the relevant domain and **> Transfer**.
+    If the domain is already [added](/en/docs/domains/add-an-external-domain/) to the alwaysdata interface, then you
+    can transfer it in **Domains > Details** of the domain **> Transfer**.
 
     ![](images/admin-panel_transfer-domain.png)
 
-2. Fill-in the domain names that you wish to buy,
+2. Enter the domain names that you want to transfer.
 
     ![](images/admin-panel_add-domain-1.png)
 
-   > [!WARNING]
-   > Enter the domain only, without the subdomain.
-   > For example: `example.org` and not `www.example.org`.
+   > [!WARNING] Warning
+   > Enter only the domain, without the subdomain.
+   > For example, `example.org`, not `www.example.org`.
 
-3. Choose to **transfer** it,
-
+3. Choose to **transfer** it.
     ![](images/admin-panel_add-domain-2.png)
 
 4.
-    - Provide the *authorization code* if the extension requires it,
-    - Choose whether or not to use our DNS servers: this entails transferring the domain's technical management to
-      alwaysdata, and
-    - Enter the owner's contact information. This information depends on the extension taken.
+    - Enter the _authorization code_ if the extension requires it.
+    - Choose whether to use our DNS servers. If you use them, then the technical management of the domain is also
+      transferred to alwaysdata.
+    - Enter the details of the owner contact. These details depend on the extension.
 
     ![](images/admin-panel_add-domain-3.png)
 
-> [!CAUTION]
-> A validation email is set for a certain number of extensions. Without validation, the transfer is aborted.
+> [!CAUTION] Warning
+> For some extensions, a validation email is sent. If you don't validate it, then the transfer is canceled.
 
 <!-- -->
 
 > [!NOTE]
-> A transfer takes on average 6 to 8 days but this can be accelerated by contacting your current service provider.
+> A transfer takes 6-8 days on average. Your current provider can speed it up if you contact them.
 
-### Specific case
+### Special cases
 
-The IPS Tag asked by [Nominet](https://registrars.nominet.uk/) - registry of `.uk` - is **GANDI**.
+The IPS tag that [Nominet](https://registrars.nominet.uk/), the `.uk` registry, requires is **GANDI**.
 
-## Preparing the domain
+## Prepare the domain
 
-During this time, the domain will be added to your administration interface as an *External Domain Name* with an
-operation in progress. You can prepare our servers by:
+During the transfer, the domain appears in the administration interface as an _External domain_ with an operation in
+progress. You can prepare our servers:
 
-- updating your [DNS records](/en/docs/domains/dns-management/add-dns) if you use other servers for certain services,
-- creating the [email addresses](/en/docs/emails/create-an-email-address).
+- Update your [DNS records](/en/docs/domains/dns-management/add-dns/) if you use other servers for some services.
+- Create the [email addresses](/en/docs/emails/create-an-email-address/).
 
-Regarding the website, there are a number of possible choices:
+For the website, you have several options:
 
-- adding the addresses before they point to our servers. In this case, there may be a delay relating to the generation
-  of [SSL Let's Encrypt certificates](/en/docs/web-hosting/sites/ssl-tls/lets-encrypt),
-- prepare the site at another address and wait until the last moment to add addresses to the site. There may be a period
-  of time when the site is no longer accessible.
+- Add the addresses before they point to our servers. In this case, the generation of [Let's Encrypt SSL
+  certificates](/en/docs/web-hosting/sites/ssl-tls/lets-encrypt/) can be delayed.
+- Prepare the site on another address, and add the addresses to the site at the last moment. The site can then be
+  unavailable for a while.
 
 ---
 
 ## Links
 
-- [Transfers: error codes](/en/docs/domains/troubleshooting#transfer)
+- [Transfers: error codes](/en/docs/domains/troubleshooting/#transfer)
 
-[^1]: More information on [whois](https://en.wikipedia.org/wiki/Whois)
+[^1]: For more information, see [whois](https://en.wikipedia.org/wiki/WHOIS).

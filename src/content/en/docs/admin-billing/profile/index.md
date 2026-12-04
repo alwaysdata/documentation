@@ -1,8 +1,8 @@
 ---
 layout: layouts/indexed.njk
-title: Profile Management
+title: Manage your profile
 eleventyNavigation:
-  key: Profile Management
-  parent: Administration & Billing
+  key: Manage your profile
+  parent: Customer area
   order: 3
 ---

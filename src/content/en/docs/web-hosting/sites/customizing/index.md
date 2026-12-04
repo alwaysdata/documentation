@@ -1,8 +1,8 @@
 ---
 layout: layouts/indexed.njk
-title: Customizing
+title: Customization
 eleventyNavigation:
-  key: Customizing
-  parent: Websites
+  key: Customization
+  parent: Sites
   order: 10
 ---

@@ -1,31 +1,30 @@
 ---
-title: Using The Custom Apache Type
+title: Use the Custom Apache type
 eleventyNavigation:
   key: Custom Apache
-  parent: HTTP Servers
+  parent: HTTP servers
   order: 8
 ---
 
-The custom Apache type is used to run sites served by the Apache server that do not use PHP or HTML.
+The Custom Apache type runs sites that the Apache server serves but that don't use PHP or HTML.
 
-> [!WARNING]
-> If you only wish to add global directives to Apache, change its
-> [configuration](/en/docs/web-hosting/sites/http-servers/configure-apache) in **Web > Configuration > Apache**.
+> [!WARNING] Warning
+> If you only want to add global directives to Apache, then edit its
+> [configuration](/en/docs/web-hosting/sites/http-servers/configure-apache/) in **Web > Configuration > Apache**.
 
 Go to the **Web > Sites > Add a site** menu.
-
 ![](images/admin-panel_sites-list.png)
 
-- Name: used for display purposes in the alwaysdata administration interface, it is purely for information purposes,
-- Addresses: the addresses used to reach your site (`*.example.org` for _catch-all_),
+- Name: display name in the administration interface, for information only
+- Addresses: the addresses to reach your site (`*.example.org` for _catch-all_ addresses)
 
 ![](images/admin-panel_add-site-general.png)
 
-- Type: Custom Apache,
-- Global directives: directives that apply to all of the sites served by Apache,
-- Virtual host directives: Apache directives for the relevant site.
+- Type: Custom Apache
+- Global directives: directives global to all of the sites that Apache serves
+- Virtual host directives: Apache directives for this site
 
 ![](images/admin-panel_apache-custom.png)
 
-All of the modifications will impact the `/home/[account]/admin/config/apache/sites.conf` file. Apache error logs are
-available in file `/home/[account]/admin/logs/apache/apache.log`.
+All of the changes apply to the `/home/[account]/admin/config/apache/sites.conf` file. The Apache error logs are in
+`/home/[account]/admin/logs/apache/apache.log`.

@@ -1,116 +1,118 @@
 ---
-title: "The Eternal Sunshine of the Zero Build Pipeline"
+title: "A new hope for frontend development: goodbye, build!"
 description: "Serve frontend dependencies without an intermediate build"
 date: 2020-06-23
 authors: ["Matthias Dugué"]
 ---
 
-So, you're involved in Web Dev Frontend. We reckon you've probably gotten mad over the last few years, as well as facing
-*JavaScript Fatigue* phenomenon because of the rapidly growing frontend ecosystem.
+Over the years, frontend web development has become an obstacle course. It has become more complex in terms of both
+tools and frameworks, and you have surely faced *JavaScript fatigue* because of the fast growth of the whole ecosystem.
 
-If so, then hang on the edge of your seat: in terms of frontend development the future is already here, and it's shiny 🤩!
+So hold on: in 2020, we go back in time! The future is already here, and it looks bright 🤩!
 
 ![](https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExMTBlYjhnb2xoZnF4cHJ5OG5zdzNkaTJwbWQycWhuazAxdThvaXpxNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o6Mbn3J84dYw00DVm/giphy.gif)
 
-## In the Early Ages Came JavaScript…
+## In the beginning was JavaScript
 
-… and then everything went faster and faster. With the arrival of Node.js, JS has become the new game-changer. Being
-able to run JavaScript on both backend and frontend sides meant being able to develop many new tools, new (small)
-libraries and new environments. Supported by the *NPM Registry*, it rapidly grew and is now the *de facto* language for
-any frontend dev tools, as well as for distributing dependencies.
+Then everything sped up. With the arrival of Node.js, JS became *the* new challenger. The ability to run
+JavaScript on both the *backend* and the *frontend* greatly simplified the development of many tools, new (small)
+libraries, and new environments. Driven by the *NPM Registry*, it spread quickly, and it's now the *de facto* language
+for all *frontend* development tools and for the distribution of dependencies.
 
-Then came the reactive frontend frameworks, like *React*, *Vue.js*, or *Svelte*. With their brilliant patterns and
-separation of concerns, they constitute the fastest UI libraries available to develop complex interfaces in the browser.
+Then came reactive *frontend* frameworks, such as *React*, *Vue.js*, or *Svelte*. With their smart architectures,
+they're currently the fastest UI libraries to develop complex interfaces in the browser.
 
-Finally, the PWA Era. We now develop Web apps using Web technologies, but not necessarily related to Web sites. They are
-apps, like any other. Installable, they run in *chromeless* browsers like Electron or WebViews, and are
-indistinguishable from native examples.
+Finally, the *PWA* era. We now develop web applications with web technologies, but they aren't necessarily tied to
+websites. They're applications like any other. You can install them, they run in *chromeless* browsers such as
+Electron or WebViews, and they're as good as native versions.
 
-So now it's 2020, and we're thinking outside the browser: JavaScript runs anywhere, we develop apps using web
-technologies, and we apply the same patterns as in native developments. All with the same caveats: as the JS ecosystem
-grew, the dependencies in our apps grew as well. We're now *compiling for the Web*. Like in native developments.
+It's 2020, and we now think outside the browser: JavaScript runs everywhere, we develop applications with web
+technologies, and we apply the same patterns as for native development. All of this comes with the same caveats: as
+the JS ecosystem grows, the dependencies of our applications grow too. We now *compile for the web*, as for native
+development.
 
-But there's a small, but significant, difference: we stream our apps. When you serve a PWA, you still rely on web
-principles. Your server sends an HTML page that requests its assets (images, JS bundled chunks, fonts, CSS, and so on).
-We serve tons of *Gb* each day to our users' browsers, and it's time to stop that flow!
+However, there's a small but significant difference: we stream our applications. When you serve a web application, you
+still use the fundamentals of the web: your server sends an HTML page, which in turn requests its resources (images,
+JS, fonts, and CSS). Every day, we send tons of *GB* to the browsers of our users, and it's time to stop the bleeding,
+by tackling the problem at design time!
 
-## The Original Sin: the Packing
+## The original sin: *packing*
 
-During the first days of the Web apps we had a new pattern to distribute chunks of JavaScript across projects as small
-libs: *CommonJS*. It was so useful it became the standard for distributing modules in the Node.js environment. The main
-problem was the inability of our browser VM to understand and exploit this format.
+In the early days of web applications, we had a new model to distribute pieces of JavaScript across projects as small
+libraries: *CommonJS*. It was so modern that it became the standard for module distribution in the Node.js
+environment. The main problem was that the VM of our browsers couldn't understand or use this format.
 
-So we started to develop *loaders*, capable of loading and injecting CommonJS modules inside our main views source code.
-But this rapidly led to another flaw: we started to serve too many dependencies to the browser, bloating the connection.
+So we started to develop *loaders*, which load CommonJS modules and inject them into our main pages. But this quickly
+led to another problem: we served too many dependencies to the browser, which increased connection costs.
 
-So we created *bundlers*, like [Webpack](https://webpack.js.org/). They were in charge of collecting all your app
-dependencies and modules and outputting a single JS file your browser would be able to run. These quickly became
-packers, allowing you to apply changes and optimizations to your builds, and add mechanisms to import way more than just
-JS dependencies, including all other asset types!
+So we created *bundlers*, such as [Webpack](https://webpack.js.org/). They collect all of the dependencies and modules
+of your application and produce a single JS file that your browser can run. They quickly became *packers* too: they let
+you apply changes and optimizations to your builds, and add mechanisms to import much more than JS dependencies!
 
-Then we added pre-processors and transpilers, to write from new languages to JavaScript (like CoffeeScript, or
-TypeScript) followed by new tools for further optimizations, splitting assets into smaller chunks and serving them only
-when requested. Because performance matters a lot…
+Then we added preprocessors and transpilers, to write in new languages that compile to JavaScript (such as
+CoffeeScript or TypeScript). Then came new tools for more optimizations, which split resources into small chunks and
+serve them only on demand. Because performance took a serious hit.
 
-Our dev stack is now more complicated than it has ever been. We're in an endless race to add new tools that allow us to
-deal with the performance bucket. We did this because we needed tools, but our toolchain is now a horrible bloated
-process, which is extremely complex to understand and one that takes an eternity to start and compile each time you run
-a project or save a file.
+Our development tooling is now more complicated than ever. We're in an endless race to add new tools that help us
+deal with performance problems. We created them because we needed them, but our build chain is now a horribly bloated
+process. It's very hard to understand, and it takes forever to start and compile each time that you start a project or
+save a file.
 
-Is this situation even still legitimate?
+Is this situation still justified?
 
-## Welcome to 2020: the Zero Build Pipeline
+## Welcome to 2020: *zero build pipeline*
 
-So, let's go through the list. What do we have nowadays in our toolbox?
+So let's go through the list. What do we have in our toolbox today?
 
-1. *Native ES6 Modules*: so long to the CommonJS format, but its descendant, the *ES6 Module*, is way more efficient.
-   It's supported natively by both [Node.js](https://nodejs.org/api/esm.html) and
-   [browsers](https://caniuse.com/#feat=es6-module). No reasons to avoid it anymore.
-2. *Pre-built libs*: [TypeScript](https://www.typescriptlang.org/) is in the course now[^1], and we've got a lot of new
-   libraries that are developed with it. Even when built with VanillaJS, these modules can be optimized outside of our
-   toolchain and distributed as is. No need to handle this on our project.
-3. *A large ecosystem*: *NPM* is one of the largest and most used dependency registries. The entire
-   JavaScript/TypeScript universe is full of great tools, useful libs, and pretty helpers, ready to be used without the
-   need to embed them.
-4. *HTTP/2*: Version 2 of the protocol is widely available and supported, and it shrinks a high number of requests.
-   Indeed, it's probably more efficient to serve a bunch of small files with HTTP/2 rather than a big bundled one,
-   thanks to its optimizations. And it will improve caching policies.
-5. All our tools, from Unix to frontend dedicated utilities, offer a *CLI*, which allows the building of advanced pipelines.
+1. *Native ES6 modules*: sorry, CommonJS, but your descendant, the *ES6 module*, is much more efficient. Both
+   [Node.js](https://nodejs.org/api/esm.html) and [browsers](https://caniuse.com/#feat=es6-module) support it natively.
+   There's no longer any reason to avoid it.
+2. *Precompiled libraries*: [TypeScript](https://www.typescriptlang.org/) is more and more common[^1], and many new
+   libraries use this language. Even when developers write them in VanillaJS, these modules can be optimized outside
+   our toolchain and distributed in a production version. We don't need to handle this on our side in *our* project.
+3. *A large ecosystem*: NPM is one of the largest dependency registries in the world. The whole JavaScript and
+   TypeScript universe is full of excellent tools and useful libraries, ready to use without bundling them in our
+   final build.
+4. *HTTP/2*: version 2 of the protocol is widely available and supported, and it reduces the cost of many requests.
+   Thanks to the protocol optimizations, it's probably more efficient to serve many small files over HTTP/2 than a
+   single large file. Caching adds another benefit.
+5. All of our tools, from Unix commands to dedicated *frontend* applications, offer a *CLI*, which lets you build
+   advanced pipelines.
 
-So, this toolbox is rich in possibilities. It genuinely leads us to the **Bare Modules Devtools**. Here are the simple
+So this toolbox offers many possibilities. Intuitively, it leads us to **bare modules devtools**. Here are the simple
 ideas behind the concept:
 
-1. We use modules as they are distributed, in their ES6 Module format, without packing or bundling them anymore,
-2. We rely on HTTP/2 to serve assets efficiently to keep a high-performance rate,
-3. We keep to 0ms to start dev environment, by only serving raw files and modules and not modifying them in a
-   *development* context,
-4. We pre/post-process our source files using CLI directly (or with native tool capabilities) to avoid building complex
-   new toolchains.
+1. We use modules as they're distributed, in their ES6 module format, without packing or bundling them.
+2. We rely on HTTP/2 to serve resource files efficiently and keep performance high.
+3. We stick to 0 ms to start the development environment: we serve only raw files and modules, and we don't change them
+   in a *development* context.
+4. We preprocess and postprocess our source files directly with CLIs (or with native tools) to avoid creating new
+   complex toolchains.
 
-[Snowpack v2 just released](https://www.snowpack.dev/#get-started) in an early stage on May 5, and it's exactly what we
-needed to implement our concept! This new tool is both a dev tool, allowing you to run your apps in dev mode with no
-startup time, no bundling and fast updates, and a build tool where you can define and pipe tools to prepare your assets
-for production if needed.
+On May 5, version 2 of [Snowpack](https://www.snowpack.dev/#get-started) was released, and it's exactly what we needed
+to implement this concept! This new tool is both a development tool and a build tool. The development tool lets you run
+your applications in development mode with no startup time, no *packing*, and fast updates. The build tool lets you
+define and *pipe* tools to prepare your resources for production versions when needed.
 
-## You Know Nothing
+## You ain't seen nothing yet!
 
 ![](https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExa2Fid2ZheWNtZ290ZDE3c2dzeTk1emZpZmZpenc5bjU1Mjd5MzFjNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o6ozsTeR2bs1hjBU4/giphy.gif)
 
-Start by installing *Snowpack* as a dev dependency for your project:
+First, install *Snowpack* as a dependency of your project:
 
-```shell
-cd my-frontend-project
+```sh
+cd my-project
 npm install --save-dev snowpack@next
 ```
 
-And that's all! It's now ready to handle your development process.
+That's it! It's now ready to handle your development process.
 
-### Devtools
+### Development tools
 
-Snowpack will parse your project, looking for import statements, and then copy from the project's `node_modules`
-directory, or install them directly, to a `web_modules` directory.
+*Snowpack* scans your project for `import` statements. Then it copies the resources from the `node_modules` directory of
+the project, or installs them directly, into a `web_modules` directory.
 
-From here, you can serve your web module assets and import them into your page:
+From there, you can serve your resources as web modules and import them into your page:
 
 ```html
 <html lang="en">
@@ -118,6 +120,7 @@ From here, you can serve your web module assets and import them into your page:
     <canvas id="canvas"></canvas>
     <script type="module">
       import confetti from '/web_modules/canvas-confetti.js';
+
       confetti.create(document.getElementById('canvas'))({
         particleCount: 200,
         spread: 200
@@ -127,15 +130,15 @@ From here, you can serve your web module assets and import them into your page:
 </html>
 ```
 
-Your scripts need to be declared in the HTML with the `type=module` attribute to enable the ES6 Module mode. And your
-assets are imported from the `web_modules` directory.
+You must declare your scripts in the HTML with the `type=module` attribute to enable ES6 module mode. Your resources
+are imported from the `web_modules` directory at the root.
 
-Simply run snowpack install from your project directory, and see how your `web_modules` is populated with your
-dependencies. You can also manage them [from your package.json file](https://www.snowpack.dev/#webdependencies) and with
-the [snowpack config entries](https://www.snowpack.dev/#config-files).
+Run the snowpack installation from your project directory: the `web_modules` folder fills up with your dependencies. You
+can also manage them [from your package.json file](https://www.snowpack.dev/#webdependencies) and with the
+[snowpack configuration entries](https://www.snowpack.dev/#config-files).
 
-In *development mode*, this configuration allows you to declare useful features, like mount directives. They act like
-mountable points, allowing you to serve all your wanted assets from the built-in development server:
+In *development mode*, this configuration lets you declare useful features, such as mount directives. They act like
+Unix mount points, and let you serve any element that you want from the integrated development server:
 
 ```json
 {
@@ -148,15 +151,14 @@ mountable points, allowing you to serve all your wanted assets from the built-in
 }
 ```
 
-Then simply run snowpack dev to get a full development server up and running, serving your assets, and refreshing at
-saving. With the `snowpack dev` command, there's no need to update the paths yourself: simply rely on the common
-`import * as React from 'react'` in your JS files, and Snowpack will convert the import path for you.
+Then run `snowpack dev` to get a full development server, which serves your resources with an embedded *LiveReload*.
+With the `dev` command, you don't even need to update the paths yourself: follow the usual syntax, such as
+`import * as React from 'react'` in your JS files, and Snowpack converts the path on the fly.
 
-During the build phase, Snowpack simply copies your assets in a static format, allowing you to deploy them any way you
-want. It also adds a `--bundle` flag, allowing you to pass your source files to Parcel and optimize your production
-build using the existing toolchains.
+At *build* time, Snowpack only copies your files, so you can deploy them however you want. It also adds a `--bundle`
+option, which passes your output files to Parcel to optimize your production versions with an existing ecosystem.
 
-You can also define your own *snowpack scripts*, to customize your build pipelines, like:
+You can also define your own *snowpack* scripts to customize your build pipelines, for example:
 
 ```json
 {
@@ -171,16 +173,16 @@ You can also define your own *snowpack scripts*, to customize your build pipelin
 
 ---
 
-The old model doesn't work anymore. Thanks to our new and powerful technologies, we don't need to pack and bundle our
-apps with their dependencies. Instead, we can focus on development rather than tooling.
+The old model no longer fits our modern constraints. With the technologies available today, we no longer need to pack
+and bundle our applications with their dependencies. Instead, we can focus on development rather than tooling.
 
-This approach presents a good philosophy: it relies on existing tools to keep to a cross-compatible effort (like working
-with Parcel, Rollup, Babel… under the hood), it has zero lock-ins and you can fall back to any other build tool when you
-need, and it's fast to dev and run.
+This approach has a good philosophy: it relies on existing tools to maintain cross-compatibility (it works with Parcel,
+Rollup, and Babel under the hood), it imposes no constraints, so you can fall back on any other *build* tool if you
+need to, and it's fast.
 
-Snowpack is the first contender in this new universe, with many cool features including `import-maps`, proxying
-requests, *HMR*, etc. No doubt we will see other alternatives quickly[^2], and it's a good time to jump in the train of
-the *Bare Modules Development*!
+Snowpack is the first contender in this new universe, with many interesting features, such as `import-maps`, request
+proxying, and *HMR*. Other alternatives will surely appear soon[^2], and now is the right time to jump on the
+*bare modules development* train!
 
-[^1]: Did you know that you can run TypeScript on alwaysdata servers directly thanks to [Deno](/en/docs/web-hosting/languages/deno/)?
-[^2]: Vue.js has already started to work on their own tool for Vue.js: [Vite](https://medium.com/@wearethreebears/getting-started-with-vite-a-no-bundler-dev-environment-for-vue-js-217a6eb7c9d0).
+[^1]: Did you know that you can run TypeScript directly on alwaysdata servers with [Deno](/en/docs/web-hosting/languages/deno)?
+[^2]: Vue.js has already started to work on its own tool for Vue.js: [Vite](https://medium.com/@wearethreebears/getting-started-with-vite-a-no-bundler-dev-environment-for-vue-js-217a6eb7c9d0).

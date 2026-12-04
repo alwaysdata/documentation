@@ -1,31 +1,30 @@
 ---
-title: Rename an Account
+title: Rename an account
 eleventyNavigation:
-  key: Rename an Account
-  parent: Accounts Management
+  key: Rename an account
+  parent: Manage your accounts
   order: 3
 ---
 
-If the name of an account is no longer appropriate (name change, spelling error, etc.), you can change it.
+If the name of an account no longer fits—for example, after a name change or because of a spelling mistake—you can
+change it.
 
-> [!CAUTION]
-> This is an **advanced** feature. Renaming an account changes many elements: default addresses, hostnames to different
-> services, databases, users, root directory path…
+> [!CAUTION] Warning
+> This feature is **advanced**. Renaming an account changes many items: default addresses, hostnames of the services,
+> databases, users, and the path of the root directory.
 >
-> As a result, you'll *certainly* have to make configuration changes in your applications, and this can make services
-> *temporarily unavailable*.
+> So you _probably_ need to change the configuration of your applications, and some services can become _temporarily
+> unavailable_.
 
-Go to:
+Go to one of the following menus:
 
-- in the **Subscriptions** menu of your **Customer area** for accounts on the *Public Cloud*
-
+- for accounts on the _Public Cloud_, the **Subscriptions** menu of your **Customer area**
 ![](images/public-cloud-list.png)
 
-- in the **Accounts** menu of the **server** menu for accounts on the *Private Cloud*
-
+- for accounts on the _Private Cloud_, the **Accounts** menu of the **server** menu
 ![](images/private-cloud-list.png)
 
-The new account name will then be requested:
+Then enter the new account name:
 
 ![](images/account-rename.png)
 

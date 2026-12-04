@@ -1,39 +1,40 @@
 ---
-title: Modify Mailing List Permissions
+title: Edit the permissions of a mailing list
 eleventyNavigation:
-  key: Modify Mailing List Permissions
-  parent: Mailing Lists
+  key: Edit the permissions of a mailing list
+  parent: Mailing lists
   order: 3
 ---
 
-To modify the broadcasting permissions of a list, you must use the [Postorius management
-interface](https://mailman.alwaysdata.com/). Connect using an administration email address that you defined at the
-[creation of your mailing list](/en/docs/emails/mailing-lists/create-a-mailing-list).
+To edit the posting permissions of a list, log in to the [Postorius management
+interface](https://mailman.alwaysdata.com/). Use an administration email address that you defined when you [created
+your mailing list](/en/docs/emails/mailing-lists/create-a-mailing-list/).
 
-Once identified, go to the management section of the concerned mailing list by clicking on its name.
+After you log in, click the name of the mailing list to open its management section.
 
-## Content moderation
+## Moderate content
 
-To modify the broadcasting rules, go to **Settings → Message Acceptance**. There you can define several broadcast rules:
+To edit the posting rules, go to **Settings → Message Acceptance**. You can define the following posting rules:
 
-- *Hold for moderation*: messages must be accepted by an administrator or moderator to be broadcast to members. This is
-  an *a priori* moderation.
-- *Reject*: messages are deleted and administrators are notified of the rejection.
-- *Discard*: messages are deleted, without notification.
-- *Accept immediately*: no action is required and members will receive the message.
+- *Hold for moderation*: an administrator or a moderator must accept messages before they're sent to members. This is
+  moderation before posting.
+- *Reject*: messages are deleted, and administrators are notified of the rejection.
+- *Discard*: messages are deleted without notification.
+- *Accept immediately*: no action is required, and members receive the message.
 
-These rules can be applied to two types of senders:
+These rules apply to two types of senders:
 
-- *Members*: action to be taken when the message is sent by a list member.
-- *Non-members* : action to be taken when the message is sent from an address external to the list.
+- *members*: the action to take when a member of the list sends the message.
+- *nonmembers*: the action to take when an address outside the list sends the message.
 
 ## Examples
 
-To define an **open mailing list**, set all permissions to *Accept immediately* : anyone can send a message to the
-members (in the case of a support list for example).
+To define an **open mailing list**, set all of the permissions to *Accept immediately*. Anyone can then send a message
+to the members—for example, for a support list.
 
-To define a **newsletter**, set all permissions to *Discard* : only administrators can send a message to members.
+To define a **newsletter**, set all of the permissions to *Discard*. Only administrators can then send a message to the
+members.
 
-To define a **workgroup** address, set the members' permissions to *Accept* and the non-members' permissions to *Hold
-for moderation* : members can exchange messages without moderation, and users outside the group can request to send
-messages by having them validated *a priori*.
+To define a **working group** address, set the permissions of members to *Accept* and the permissions of nonmembers to
+*Hold for moderation*. Members can then exchange messages without moderation, and users outside the group can request to
+send messages, which a moderator approves before posting.

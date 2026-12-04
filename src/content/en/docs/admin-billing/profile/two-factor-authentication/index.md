@@ -1,40 +1,38 @@
 ---
-title: "Admin: 2 Factors Auth"
+title: "Administration interface: two-factor authentication"
 eleventyNavigation:
-  key: 2 Factors Auth
-  parent: Profile Management
+  key: Two-factor authentication
+  parent: Manage your profile
   order: 1
 ---
 
-[Two factor authentication](https://en.wikipedia.org/wiki/Multi-factor_authentication) is used to *secure access to a
-portal* by checking the identity of the person connecting by linking *two methods*.
+[Two-factor authentication](https://en.wikipedia.org/wiki/Multi-factor_authentication) _secures access to a portal_.
+It verifies the identity of the person who logs in with _two methods_ in a row.
 
-The technology chosen by alwaysdata is a [Time-based One Time
-Password](https://en.wikipedia.org/wiki/Time-based_One-time_Password_algorithm) (TOTP) algorithm: **sharing an
-individual and single use secret code** between our database and the client secure authentication applications.
+alwaysdata uses the [Time-based One-Time Password](https://en.wikipedia.org/wiki/Time-based_one-time_password) (TOTP)
+algorithm: **an individual, single-use secret code is shared** between our database and the client authentication
+applications.
 
-To use it, go to **Profile** to activate *Two factor authentication*.
+To use it, go to **Profile** and enable _Two-factor authentication_.
 ![](images/profile-security.png)
-This will allow you access to your personal secret code and QR code.
+You then get access to your personal codes: the secret code and the QR code.
 
-Then you can *configure your TOTP application* that will send you a single use security code to be specified the next
-times you connect to your administration interface. This security code is renewed every *30 seconds* (using a
-calculation based on the time or a meter).
+You can then _set up your TOTP application_. The application returns a single-use security code that you enter at your
+next logins to the administration interface. This security code changes every _30 seconds_, based on the time or a
+counter.
 
 > [!NOTE]
-> In the case of loss of two-factor authentication, send an email to *contact[at]alwaysdata.com* to deactivate it. [A
-> verification will be carried
-> out](/en/docs/admin-billing/profile/admin-access-loss#blockage-related-to-two-factor-authentication).
+> If you lose your two-factor authentication, then send an email to _contact[at]alwaysdata.com_ to disable it.
+> [We verify your identity](/en/docs/admin-billing/profile/admin-access-loss/#locked-out-by-two-factor-authentication).
 
 ## OTP applications
 
-- **[2FAS Auth](https://2fas.com/)** : [Google Play](https://play.google.com/store/apps/details?id=com.twofasapp)
+- **[2FAS Auth](https://2fas.com/)**: [Google Play](https://play.google.com/store/apps/details?id=com.twofasapp)
   and [Apple Store](https://apps.apple.com/us/app/2fas-auth/id1217793794)
-- **[EnteAuth](https://ente.io/auth/)** : [Google Play](https://play.google.com/store/apps/details?id=io.ente.auth),
-  [Apple Store](https://apps.apple.com/us/app/ente-auth/id6444121398) and
-  [F-Droid](https://f-droid.org/packages/io.ente.auth/).
+- **[EnteAuth](https://ente.io/auth/)**: [Google Play](https://play.google.com/store/apps/details?id=io.ente.auth),
+  [Apple Store](https://apps.apple.com/us/app/ente-auth/id6444121398), and
+  [F-Droid](https://f-droid.org/packages/io.ente.auth/)
 
 ---
-Two-factor authentication is also available [in
-SSH](/en/docs/web-hosting/remote-access/ssh/ssh-two-factor-authentication) for users of our alwaysdata [Private Cloud
-offers](/en/docs/admin-billing/billing/private-cloud-prices).
+Two-factor authentication is also available [for SSH](/en/docs/web-hosting/remote-access/ssh/ssh-two-factor-authentication/)
+for users of the alwaysdata [Private Cloud offers](/en/docs/admin-billing/billing/private-cloud-prices/).

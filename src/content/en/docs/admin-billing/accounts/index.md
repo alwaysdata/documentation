@@ -1,8 +1,8 @@
 ---
 layout: layouts/indexed.njk
-title: Accounts Management
+title: Manage your accounts
 eleventyNavigation:
-  key: Accounts Management
-  parent: Administration & Billing
+  key: Manage your accounts
+  parent: Customer area
   order: 2
 ---

@@ -1,35 +1,35 @@
 ---
-title: PHP Troubleshooting
+title: Troubleshooting
 eleventyNavigation:
-  key: PHP Troubleshooting
+  key: PHP troubleshooting
   parent: PHP
   order: 99
 ---
 
 ## mod_fcgid: can't apply process slot
 
-This error message returned by the Apache log (`/home/[account]/admin/logs/apache/`) indicates that the limit on the
-number of PHP processes (*dependent on the chosen package*) at a given time has been reached and that new connections
-are waiting for a PHP process to become available.
+The Apache log (`/home/[account]/admin/logs/apache/`) returns this error message when the number of PHP processes
+reaches its limit at a given time. This limit *depends on your plan*. New connections then wait for a PHP process to
+become available.
 
-To quickly restart the site you can do it in **Web > Sites**. This will however only "artificially" and temporarily fix
-the problem. You can [analyze the processes](/en/docs/web-hosting/sites/customizing/analyze-processes) or use PHP
-profiling services such as [New Relic](https://newrelic.com/products/application-monitoring),
-[Tideways](https://tideways.com/) or [Blackfire](https://blackfire.io/) to find the source.
+To restart the site quickly, restart it in **Web > Sites**. However, this fix is only "artificial" and temporary. To
+find the cause, [analyze the processes](/en/docs/web-hosting/sites/customizing/analyze-processes/) or use PHP profiling
+services such as [New Relic](https://newrelic.com/products/application-monitoring), [Tideways](https://tideways.com/),
+or [Blackfire](https://blackfire.io/).
 
-There can be many reasons: lack of optimization, unreachable external resource, session problem...
+There can be many causes: lack of optimization, an unreachable external resource, session problems, and others.
 
-### Blocked sessions
+### Locked sessions
 
-Every time a PHP session is started, a file is created (`session.save_path`) comprising all of its information and
-allocating it an ID. When a user returns, they provide this ID so that `session_start()` can retrieve the session data.
-Every time `session_start()` is started, the session file is locked using `flock`.
+Each time a PHP session starts, PHP creates a file (`session.save_path`) that holds all of the session information, and
+assigns an ID to the session. When a user comes back, they provide this ID, which lets `session_start()` retrieve their
+session data. Each time `session_start()` runs, it locks the session file with `flock`.
 
-This may cause problems when two PHP processes attempt to simultaneously access the same PHP session: the second has to
-wait until the first one ends before it can run to avoid competitive incidents. Consequently, this causes slowdowns or
-unavailabilities.
+This lock can cause problems when two PHP processes try to access the same PHP session at the same time. To avoid
+concurrency issues, the second process must wait for the first one to finish before it runs. As a result, the site can
+become slow or even unavailable.
 
-The analysis of your HTTP processes returns:
+The analysis of your HTTP processes returns the following:
 
 ```sh
 $ strace -f -p1821543 -p1822026
@@ -39,36 +39,36 @@ Process 1822026 attached
 [pid 1822026] flock(8, LOCK_EX
 ```
 
-> [!TIP]
-> This [documentation](https://ma.ttias.be/php-session-locking-prevent-sessions-blocking-in-requests/) will provide you
-> with more information and solutions for correcting these problem sessions. The best practice, to limit the period
-> during which the session is locked, is to call `session_start()` as late as possible and `session_close()` as early as
+> [!TIP] Tip
+> For more information and solutions to fix these problematic sessions, see this
+> [documentation](https://ma.ttias.be/php-session-locking-prevent-sessions-blocking-in-requests/). To limit the time
+> during which the session is locked, call `session_start()` as late as possible and `session_close()` as early as
 > possible.
 
-In case of *extreme necessity*, it is possible to set the configuration option `session.disable_locking` to `1` to
-remove any possibility of *lock*. **WARNING**, this can **corrupt sessions** and therefore lead to complications.
+If *absolutely necessary*, you can set the `session.disable_locking` configuration option to `1` to disable all *locks*.
+**WARNING**: this setting can **corrupt sessions** and cause other problems.
 
 ## Error messages
 
 ### Fatal error: Allowed memory size of 268435456 bytes exhausted
 
-You have reached the 256 Mbyte limit, the default value for `memory_limit` in PHP. You can increase this value via the
-`php.ini` in **Environment > PHP** or from the site itself in **Web > Sites > Modify the [site] - ⚙️**.
+You reached the 256 MB limit, which is the default value of `memory_limit` in PHP. To increase this value, change the
+`php.ini` settings in **Environment > PHP**, or for the site in **Web > Sites > Edit the [site] - ⚙️**.
 
-## Use several versions in SSH
+## Use different versions over SSH
 
-To use in SSH another PHP version and/or configuration than the one indicated in **Environment > PHP**, it is possible
-to use the following commands:
+To use a PHP version or a PHP configuration over SSH other than the one set in **Environment > PHP**, use the following
+commands:
 
 ```sh
 export PHP_VERSION=<version>
 export PHPRC=/path/to/php.ini
 ```
 
-or else for the `php.ini`:
+For the `php.ini` file, you can also use the following command:
 
 ```sh
 php -c /path/to/php.ini
 ```
 
-The `php.ini` files are available in read-only in the directory `/home/[account]/admin/config/php/`.
+The `php.ini` files are available as read-only files in the `/home/[account]/admin/config/php/` directory.

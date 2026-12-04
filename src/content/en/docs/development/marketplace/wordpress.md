@@ -6,49 +6,47 @@ eleventyNavigation:
   order: 2
 ---
 
-- [Activate HTTP cache on WordPress](/en/docs/web-hosting/sites/customizing/activate-http-cache-on-wordpress)
+- [Activate the HTTP cache on WordPress](/en/docs/web-hosting/sites/customizing/activate-http-cache-on-wordpress/)
 
-## Transfer from another hosting provider
+## Migrate from another hosting provider
 
-You will need to change:
+You need to edit the following items:
 
-- the *siteurl*, *home* settings in the `_options` table in the database,
-- the `/home/[account]/path/to/the/application/wp-config.php` (located at the application root).
+- the _siteurl_ and _home_ parameters in the `_options` table of the database.
+- the `/home/[account]/path/to/the/application/wp-config.php` file, at the root of the application.
 
 ## Recommendations
 
-Due to its high profile, it is a target of choice for hackers. Consequently, it is important to follow these recommendations:
+Because WordPress is popular, it's a primary target for hackers. Follow these recommendations:
 
-- regularly update *WordPress* and its plugins,
-- keep informed on reports of bugs and security breaches relating to plugins before installing them,
-- implement the [specific profile](/en/docs/web-hosting/sites/customizing/waf#available-profiles) of our WAF,
-- choose a prefix other than *wp*_ for your table names. To change this value on a WordPress application that is already
-  deployed, change the `_options` table and the `/home/[account]/path/to/the/application/wp_config.php` file path.
-- delete idle themes and plugins,
-- delete the readme.txt file at the root of your application (contains the current version of your WordPress file that
-  is useful to find security breaches that can be used),
-- edit the `/home/[account]/path/to/the/application/wp-content/themes/theme_name/functions.php` file path for your theme
-  and add:
+- Update _WordPress_ and its plugins regularly.
+- Before you install a plugin, check its bug reports and security vulnerabilities.
+- Set up the [specific profile](/en/docs/web-hosting/sites/customizing/waf/#available-profiles) of our WAF.
+- Use a prefix other than _wp__ for the names of your tables. To change this value on a WordPress site that's already
+  deployed, edit the `_options` table and the `/home/[account]/path/to/the/application/wp_config.php` file.
+- Delete inactive themes and plugins.
+- Delete the readme.txt file at the root of your application. This file contains the current version of your
+  WordPress, which helps attackers find exploitable security vulnerabilities.
+- Edit the `/home/[account]/path/to/the/application/wp-content/themes/theme_name/functions.php` file of your theme, and
+  then add:
 
     ```php
     remove_action("wp_head", "wp_generator");
     ```
 
-    This will mask the version number in the meta name generator. Add:
+    This line hides the version number in the generator meta tag. To hide login errors, add:
 
     ```php
     add_filter('login_errors',create_function('$a', "return null;"));
     ```
 
-    To mask the connection errors.
-
-- delete the "admin" account created by default,
-- [other rules](/en/docs/web-hosting/sites/troubleshooting/clean-up-a-site#3-deleting-infection-vehicles).
+- Delete the "admin" account that WordPress creates by default.
+- Apply [other rules](/en/docs/web-hosting/sites/troubleshooting/clean-up-a-site/#3-remove-the-infection-vectors).
 
 ---
 
 ## Useful links
 
 - [iThemes Security](http://wordpress.org/plugins/better-wp-security/): improves the security of your WordPress site
-- [WordFence](https://wordpress.org/plugins/wordfence/): scans your site looking for breaches, WAF and other tools for
-  securing your WordPress interface
+- [WordFence](https://wordpress.org/plugins/wordfence/): scans your site for vulnerabilities, and provides a WAF and
+  other tools to secure your WordPress interface

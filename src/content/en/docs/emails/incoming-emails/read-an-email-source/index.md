@@ -1,24 +1,25 @@
 ---
-title: Reading an Email Source
+title: Read the source of an email
 eleventyNavigation:
-  key: Reading an Email Source
-  parent: Incoming Emails
+  key: Read the source of an email
+  parent: Incoming emails
   order: 2
 ---
 
-An email source will display its true content, the raw message code prior to interpreting. Inspecting it may serve to:
+The source of an email shows its actual content: the raw code of the message before interpretation. You can inspect it
+to do the following:
 
-- analyze email deliverability,
-- gain some information on the sender and the path taken by the message.
+- analyze the deliverability of the email;
+- get information about the sender and the path of the message.
 
-You can retrieve it via any mail client. For example, via [webmail](https://webmail.alwaysdata.com), you will find it in
-**... Plus > Show source**
+You can get the source from any email client. For example, in the [webmail](https://webmail.alwaysdata.com), go to
+**More > Show source**.
 
 ![](images/roundcube-source-menu.png)
 
-The email source comprises:
+The source of the email contains the following elements:
 
-- the path taken by the message:
+- the path of the message:
 
     ```txt
     Return-Path: <test@alwaysdata.net>
@@ -56,11 +57,10 @@ The email source comprises:
      by ad-roundcube.alwaysdata.net
     ```
 
-    The mail transited a number of our servers to reach the target server *imap1.paris1.alwaysdata.com*. The DKIM public
-    key is shown.
+    The email went through several of our servers before it reached the destination server,
+    _imap1.paris1.alwaysdata.com_. The DKIM public key is included.
 
-- Various information relating to the message itself and the user
-    agent is shown.
+- information about the message itself and the user agent:
 
     ```txt
     with HTTP (HTTP/1.1 POST); Wed, 06 Nov 2019 12:43:48 +0100
@@ -77,7 +77,7 @@ The email source comprises:
     User-Agent: Roundcube Webmail/1.3.10
     ```
 
-- Elements linked to antivirus, antispam software:
+- antivirus and antispam information:
 
     ```txt
     X-alwaysdata-Spam-Report:
@@ -96,9 +96,9 @@ The email source comprises:
     X-alwaysdata-Spam-Score: -1.10
     ```
 
-    The email does not contain any virus detected by [ClamAV](https://www.clamav.net/) and [Rspamd](https://rspamd.com)
-    gives a low score allowing the message to be sent.
+    [ClamAV](https://www.clamav.net/) didn't detect a virus in the email, and [Rspamd](https://rspamd.com/) gives it a
+    low score, which allows sending the message.
 
----
+----
 
-- [email deliverability: best practices](/en/docs/emails/outgoing-emails/delivery)
+- [Email deliverability: best practices](/en/docs/emails/outgoing-emails/delivery/)

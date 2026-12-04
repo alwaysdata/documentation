@@ -1,28 +1,28 @@
 ---
-title: Add a PHP Library
+title: Add a PHP library
 eleventyNavigation:
-  key: Add a PHP Library
+  key: Add a PHP library
   parent: PHP
   order: 2
 ---
 
-Editing a file in `/etc/ld.so.conf.d` changes the overall system configuration, which is not compatible with the
-alwaysdata infrastructure.
+If you change a file in `/etc/ld.so.conf.d`, then you change the global configuration of the system. The alwaysdata
+infrastructure doesn't support this change.
 
-There are two solutions:
+You have two options:
 
-- set the environment variable `LD_LIBRARY_PATH`, which would then be set to `/home/[account]/[library]`[^1]. It can be
-  complex to ensure that it is defined in all cases.
+- Set the `LD_LIBRARY_PATH` environment variable to `/home/[account]/[library]`[^1]. Making sure that this variable is
+  set in all cases can be difficult.
 
-- modify directly in the `.so` file the path of the rpath, with the command :
+- Change the rpath directly in the `.so` file with the following command:
 
 ```sh
 chrpath -r /home/[account]/[library]/ ~/[library]/[library].so
 ```
 
-Each time this file is loaded, the `/home/[account]/[library]/` directory will be used to resolve dependencies.
+Each time this file loads, the `/home/[account]/[library]/` directory is used to resolve dependencies.
 
-It only remains to add the path to the `.so` in the `php.ini` via the **Environment** menu (or in **Web > Sites** in the
-case of a custom `php.ini`).
+Then, add the path to the `.so` file in the `php.ini` file, in the **Environment** menu. For a custom `php.ini` file, go
+to **Web > Sites** instead.
 
-[^1]: [account] and [library] to be replace by their names.
+[^1]: Replace [account] and [library] with their names.

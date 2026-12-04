@@ -1,28 +1,27 @@
 ---
-title: Transferring a Domain to Another Provider
+title: Transfer a domain to another provider
 eleventyNavigation:
-  key: Outgoing Transfer
+  key: Outgoing transfer
   parent: Domains
   order: 10
 ---
 
-To transfer a domain to another host services provider, initiate the command from the new provider.
+To transfer a domain to another provider, start the order at the new provider.
 
-## Preparation
+## Prepare the transfer
 
-Before starting the operation the owner needs to:
+Before the owner starts the operation, they must do the following:
 
-- remove the protection against transfers,
-- check that the owner's information is correct and visible in the `whois` [^1],
-- retrieve the authorization code.
+- remove the transfer protection
+- check that the owner details are correct and visible in the `whois`[^1]
+- get the authorization code
 
-This information is retrieved from the **Domains > Details of [example.org] - 🔎** tab:
-
+You can find this information in the **Domains > Details of [example.org] - 🔎** tab:
 ![](images/admin-panel_domain-details.png)
 
-He can also disable [DNSSEC](/en/docs/domains/dns-management/dnssec/) to avoid *potential* issues.
+The owner can also disable [DNSSEC](/en/docs/domains/dns-management/dnssec/) to avoid *possible* issues.
 
 >[!NOTE]
-A transfer cannot be made during the first 60 days after creation or after a previous transfer.
+A transfer can't happen within 60 days after the domain was created or previously transferred.
 
-[^1]: More information on [whois](https://en.wikipedia.org/wiki/Whois)
+[^1]: For more information, see [whois](https://en.wikipedia.org/wiki/WHOIS).

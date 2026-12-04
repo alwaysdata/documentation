@@ -1,19 +1,19 @@
 ---
-title: Renew a SSL Certificate
+title: Renew an SSL certificate
 eleventyNavigation:
-  key: Renew a SSL Certificate
+  key: Renew an SSL certificate
   parent: SSL/TLS
   order: 5
 ---
 
-When you renew the SSL certificate with your supplier, they should provide you with a file containing the new certificate.
+When you renew the SSL certificate with your provider, the provider gives you a file that contains the new certificate.
 
-On your alwaysdata interface - **Advanced tab > SSL certificates** - modify the current certificate.
+In your alwaysdata interface, in the **Advanced > SSL certificates** tab, edit the current certificate.
 
 ![](images/ssl-certificates_list.png)
 
-Change the **Certificate** field in order to include the content of the file provided by your SSL certificate supplier.
+In the **Certificate** field, paste the content of the file from your SSL certificate provider.
 
 ![](images/modify-certificate.png)
 
-The certificate is now updated and its new expiration date will be displayed.
+The certificate is now updated, and the interface shows its new expiration date.

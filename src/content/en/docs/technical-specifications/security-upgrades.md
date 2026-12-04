@@ -1,17 +1,17 @@
 ---
-title: Security Upgrades
+title: Security updates
 eleventyNavigation:
-  key: Security Upgrades
-  parent: Technical Specifications
+  key: Security updates
+  parent: Technical specifications
   order: 9
 ---
 
-Minor upgrades are regular, and even immediate (< 24 hours) when a severe security flaw is published. As all stable
-Linux distributions operate, **security patches are applied without changing the version number**.
+We update software regularly, and immediately (< 24h) when a severe security vulnerability is published. Like all
+stable Linux distributions, **we apply security patches without changing the version number**.
 
-It **cannot** then be a determining factor to know if a vulnerability is fixed or not.
+So the version number **can't** tell you whether a vulnerability is fixed.
 
-The main upgrade of our operating systems is done via an [automation tool](/en/docs/technical-specifications/migrations)
-allowing to do it in an autonomous and flexible way per account.
+We perform major updates of our operating systems with an [automation
+tool](/en/docs/technical-specifications/migrations). This tool lets each account update independently and flexibly.
 
 - [Responsibilities](/en/docs/technical-specifications/responsibilities/)
