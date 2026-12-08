@@ -44,8 +44,9 @@ This directory collects several types of logs:
 The administration interface shows an excerpt of these logs (**Logs** - 📄).
 
 > [!NOTE]
-> You can set a log **retention period** for each account in the **Advanced > Logs** menu. On the Private Cloud, you
-> can also set it at the server level, in the **HTTP** menu of the server.
+> By default, these logs are kept as long as the account exists. You can set a log **retention period** for each
+> account in the **Advanced > Logs** menu. On the Private Cloud, you can also set it at the server level, in the
+> **HTTP** menu of the server.
 > _After the retention period ends, all logs (http, sites, jobs, and others) are deleted._
 
 Only the _apache_, _php_, and _uwsgi_ logs of the current month count toward the disk space quota of an account.

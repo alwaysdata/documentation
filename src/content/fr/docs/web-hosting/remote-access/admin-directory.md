@@ -45,8 +45,9 @@ Il recueille différents types de logs :
 Un extrait de ces logs est présenté dans l'interface d'administration (**Logs** - 📄).
 
 > [!NOTE]
-> Une **période de rétention** des logs peut être mise en place pour chaque compte via le menu **Avancé > Logs**. Pour
-> le Cloud Privé, il est aussi possible de le faire au niveau du serveur dans son menu **HTTP**.
+> Par défaut, ces logs sont conservés tant que le compte existe. Une **période de rétention** des logs peut être mise en
+> place pour chaque compte via le menu **Avancé > Logs**. Pour le Cloud Privé, il est aussi possible de le faire au
+> niveau du serveur dans son menu **HTTP**.
 > _Tous les logs (http, sites, jobs...) seront supprimés une fois la période souhaitée passée._
 
 Seuls les logs _apache_, _php_ et _uwsgi_ du mois en cours entrent en compte dans le quota d'espace disque d'un compte.
