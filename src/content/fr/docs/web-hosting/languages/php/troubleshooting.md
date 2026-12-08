@@ -10,8 +10,8 @@ eleventyNavigation:
 ## mod_fcgid: can't apply process slot
 
 Ce message d'erreur renvoyé par le log Apache (`/home/[compte]/admin/logs/apache/`) indique que la limite du nombre de
-processus PHP (*dépendante du pack pris*) à un instant T a été atteinte et que les nouvelles connexions sont en attente
-qu'un processus PHP soit disponible.
+processus PHP (*dépendante du pack pris*[^1]) à un instant T a été atteinte et que les nouvelles connexions sont en
+attente qu'un processus PHP soit disponible.
 
 Pour faire repartir rapidement le site vous pouvez le redémarrer dans **Web > Sites**. Cela ne réglera cependant
 "qu'artificiellement" et temporairement le problème. Vous pouvez [analyser les
@@ -77,3 +77,5 @@ php -c /chemin/vers/php.ini
 ```
 
 Les fichiers `php.ini` sont disponibles en lecture seule dans le répertoire `/home/[compte]/admin/config/php/`.
+
+[^1]: Les limites sont les suivantes : 2 sur Free, 8 sur Small, 16 sur Medium, 32 sur Large et 64 sur X-Large.

@@ -9,7 +9,7 @@ eleventyNavigation:
 ## mod_fcgid: can't apply process slot
 
 The Apache log (`/home/[account]/admin/logs/apache/`) returns this error message when the number of PHP processes
-reaches its limit at a given time. This limit *depends on your plan*. New connections then wait for a PHP process to
+reaches its limit at a given time. This limit *depends on your plan*[^1]. New connections then wait for a PHP process to
 become available.
 
 To restart the site quickly, restart it in **Web > Sites**. However, this fix is only "artificial" and temporary. To
@@ -72,3 +72,5 @@ php -c /path/to/php.ini
 ```
 
 The `php.ini` files are available as read-only files in the `/home/[account]/admin/config/php/` directory.
+
+[^1]: The limits are as follows: 2 on Free, 8 on Small, 16 on Medium, 32 on Large, and 64 on X-Large.
