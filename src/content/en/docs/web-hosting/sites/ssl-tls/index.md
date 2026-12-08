@@ -20,7 +20,6 @@ An SSL/TLS layer secures all services: HTTP, but also remote access, databases, 
 - [API resource](https://api.alwaysdata.com/v1/ssl/doc/)
 - [Configure TLS](/en/docs/web-hosting/sites/ssl-tls/configure-tls/)
 - [Implement HSTS](/en/docs/web-hosting/sites/ssl-tls/hsts/)
-- [Miscellaneous questions](/en/docs/web-hosting/sites/ssl-tls/misc/)
 
 <!-- -->
 

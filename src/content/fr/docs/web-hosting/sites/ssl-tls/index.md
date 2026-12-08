@@ -21,7 +21,6 @@ Tous les services (HTTP, mais aussi accès distant, bases de données, emails...
 - [Ressource API](https://api.alwaysdata.com/v1/ssl/doc/)
 - [Configurer TLS](/fr/docs/hebergement-web/sites/ssl-tls/configurer-tls/)
 - [Implémenter HSTS](/fr/docs/hebergement-web/sites/ssl-tls/hsts/)
-- [Diverses questions](/fr/docs/hebergement-web/sites/ssl-tls/divers/)
 
 <!-- -->
 
