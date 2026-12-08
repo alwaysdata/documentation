@@ -103,6 +103,9 @@ a shared environment. The content of the databases is **not** accessible.
 *Untrusted* PostgreSQL languages can't be used on our servers. These languages can run arbitrary code with the
 permissions of the administrator user that runs PostgreSQL.
 
+On the Private Cloud, you can still use our [phpPgAdmin](https://phppgadmin.alwaysdata.com/) after you
+[close](/en/docs/technical-specifications/configure-firewall/) the PostgreSQL port.
+
 ---
 
 - [PostgreSQL documentation](https://www.postgresql.org/docs/)

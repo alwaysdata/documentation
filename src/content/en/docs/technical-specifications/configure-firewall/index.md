@@ -54,6 +54,10 @@ rule.
 In this menu, you can automatically open or close the ports of known features—for example, FTP, emails, SSH, or
 databases. You then don't need to create the rule yourself.
 
+> [!NOTE]
+> If you close the MySQL and PostgreSQL ports, then you can still use the tools that connect to them from our servers:
+> [phpMyAdmin](https://phpmyadmin.alwaysdata.com/) and [phpPgAdmin](https://phppgadmin.alwaysdata.com/).
+
 ## Examples
 
 ### Prevent your own IP address from being blocked on any inbound port

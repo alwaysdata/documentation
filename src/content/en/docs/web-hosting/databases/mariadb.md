@@ -86,6 +86,9 @@ On the Public Cloud, you can change `sql_mode` per [connection](https://dev.mysq
 You can add an IP restriction to a MySQL user. Only one IP address or netmask can be allowed, and other connections are
 blocked. With a netmask, only IPv4 is supported.
 
+On the Private Cloud, you can still use our [phpMyAdmin](https://phpmyadmin.alwaysdata.com/) after you
+[close](/en/docs/technical-specifications/configure-firewall/) the MySQL port.
+
 > [!NOTE]
 > [Private Cloud](/en/docs/admin-billing/billing/private-cloud-prices/) users can ask to use MySQL instead.
 

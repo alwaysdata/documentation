@@ -56,6 +56,10 @@ règle nécessaire.
 Ce menu permet d'ouvrir ou fermer automatiquement les ports des fonctionnalités connues (FTP, emails, SSH, bases de
 données...). Il n'est alors plus nécessaire de créer la règle par soi-même.
 
+> [!NOTE]
+> Fermer les ports MySQL et PostgreSQL ne bloque pas les logiciels permettant de s'y connecter depuis nos serveurs
+> ([phpMyAdmin](https://phpmyadmin.alwaysdata.com/) et [phpPgAdmin](https://phppgadmin.alwaysdata.com/)).
+
 ## Exemples
 
 ### Autoriser sa propre IP à n'être bloquée sur aucun port entrant

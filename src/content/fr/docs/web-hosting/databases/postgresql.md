@@ -109,6 +109,9 @@ accessibles.
 Les langages PostgreSQL *untrusted*, permettant d'exécuter du code arbitraire sous les droits de l'utilisateur
 administrateur (faisant tourner PostgreSQL), ne peuvent être utilisés sur nos serveurs.
 
+En Cloud Privé, notre [phpPgAdmin](https://phppgadmin.alwaysdata.com/) reste utilisable même si le port PostgreSQL a été
+[fermé](/fr/docs/caracteristiques-techniques/configurer-le-firewall/).
+
 ---
 
 - [Documentation PostgreSQL](https://www.postgresql.org/docs/)
