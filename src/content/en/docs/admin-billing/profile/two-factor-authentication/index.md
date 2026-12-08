@@ -25,6 +25,11 @@ counter.
 > If you lose your two-factor authentication, then send an email to _contact[at]alwaysdata.com_ to disable it.
 > [We verify your identity](/en/docs/admin-billing/profile/admin-access-loss/#locked-out-by-two-factor-authentication).
 
+<!-- -->
+
+> [!NOTE]
+> Two-factor authentication isn't compatible with OAuth login (with Google or Apple).
+
 ## OTP applications
 
 - **[2FAS Auth](https://2fas.com/)**: [Google Play](https://play.google.com/store/apps/details?id=com.twofasapp)

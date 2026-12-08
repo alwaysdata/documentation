@@ -28,6 +28,11 @@ secondes_ (calcul basé sur l'heure ou un compteur).
 > désactiver. [Une vérification sera
 > effectuée](/fr/docs/admin-facturation/profil/perte-dacces-admin/#blocage-lie-a-l-authentification-a-2-facteurs).
 
+<!-- -->
+
+> [!NOTE]
+> L'authentification à deux facteurs n'est pas compatible avec la connexion OAuth (via Google ou Apple).
+
 ## OTP applications
 
 - **[2FAS Auth](https://2fas.com/)** : [Google Play](https://play.google.com/store/apps/details?id=com.twofasapp)
