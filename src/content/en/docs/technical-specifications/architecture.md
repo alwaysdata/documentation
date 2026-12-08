@@ -8,9 +8,13 @@ eleventyNavigation:
 
 ## Hardware architecture
 
-Our servers are hosted in France, in the Paris region. Our main datacenters are operated by
-[Equinix](https://www.equinix.com/), which certifies an availability level of more than 99.99999% ([Equinix
-certifications](https://www.equinix.com/data-centers/design/standards-compliance)).
+Our servers are hosted in France, in the Paris region.
+
+Our main datacenters are operated by [Equinix](https://www.equinix.com/), which certifies an availability level of
+more than 99.99999% ([Equinix certifications](https://www.equinix.com/data-centers/design/standards-compliance)).
+
+Our secondary datacenters, which host servers such as backup servers and redundancy servers, are operated by [Digital
+Realty](https://www.digitalrealty.com/data-centers/emea/paris).
 
 alwaysdata owns its infrastructure: servers, storage arrays, network equipment, and everything else that supports our
 platform.

@@ -34,7 +34,7 @@ These backups are hosted in a datacenter several kilometers away from the produc
 [contractual](https://www.alwaysdata.com/en/terms-and-legal/) (section 4.6 of the specific hosting terms and
 conditions).
 
-[Interxion](https://www.digitalrealty.com/data-centers) operates this datacenter, and
+[Digital Realty](https://www.digitalrealty.com/data-centers) operates this datacenter, and
 [Equinix](https://www.equinix.com/) operates the production datacenters.
 
 #### How can you guarantee access to backups from the file system of user accounts?

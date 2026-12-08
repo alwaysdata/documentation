@@ -9,9 +9,14 @@ eleventyNavigation:
 
 ## Architecture matérielle
 
-Nos serveurs sont hébergés en France, en région parisienne. Nous nous appuyons sur l'expertise
-d'[Equinix](https://www.equinix.com/) pour nos datacenters principaux. Ils nous certifient un niveau de disponibilité de
-plus de 99.99999% ([Certifications Equinix](https://www.equinix.com/fr/fr/data-centers/design/standards-compliance)).
+Nos serveurs sont hébergés en France, en région parisienne.
+
+Nous nous appuyons sur l'expertise d'[Equinix](https://www.equinix.com/) pour nos datacenters principaux. Ils nous
+certifient un niveau de disponibilité de plus de 99.99999% ([Certifications
+Equinix](https://www.equinix.com/fr/fr/data-centers/design/standards-compliance)).
+
+Nos datacenters secondaires (serveurs de sauvegardes, serveurs de redondance...) sont, eux, hébergés par [Digital
+Realty](https://www.digitalrealty.com/fr/data-centers/emea/paris).
 
 alwaysdata est propriétaire de son infrastructure - serveurs, baies de stockage, équipement réseau et tout ce qui permet
 de soutenir notre plateforme.

@@ -36,7 +36,7 @@ Ces sauvegardes sont hébergées dans un datacenter situé à plusieurs kilomèt
 est [contractuelle](https://www.alwaysdata.com/fr/mentions-legales/) (point 4.6 des conditions particulières
 d'hébergement).
 
-Ce datacenter est opéré par [Interxion](https://www.digitalrealty.fr/data-centers), tandis que les datacenters de
+Ce datacenter est opéré par [Digital Realty](https://www.digitalrealty.fr/data-centers), tandis que les datacenters de
 production sont gérés par [Equinix](https://www.equinix.com/).
 
 #### Comment pouvez-vous garantir l'accès aux sauvegardes depuis le système de fichiers des comptes utilisateur ?
