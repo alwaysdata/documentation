@@ -18,6 +18,9 @@ Chaque compte dispose de son propre UID/GID. Il est isolé des autres comptes pa
 - [cgroups](https://fr.wikipedia.org/wiki/Cgroups) pour les ressources ;
 - permissions UID/GID pour les fichiers.
 
+Il n'existe pas d'isolation réseau au sein d'un *même* serveur : un programme connaissant les IP et ports internes d'une
+autre application peut y accéder directement.
+
 ## Processus
 
 - Aucune restriction sur les processus pouvant être exécutés.

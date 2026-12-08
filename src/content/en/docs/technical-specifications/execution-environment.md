@@ -17,6 +17,9 @@ Each account has its own UID and GID. Standard Linux mechanisms isolate it from 
 - [cgroups](https://en.wikipedia.org/wiki/Cgroups) for resources
 - UID and GID permissions for files
 
+There's no network isolation *within the same* server: a program that knows the internal IP addresses and ports of
+another application can access that application directly.
+
 ## Processes
 
 - No restriction applies to the processes that you can run.
