@@ -9,7 +9,7 @@ eleventyNavigation:
 
 ## Connexion
 
-Un [blocage d'IP](/fr/docs/caracteristiques-techniques/reseau/) a lieu après une dizaine de tentatives échouées de
+Un [blocage d'IP](/fr/docs/caracteristiques-techniques/reseau/) a lieu après un certain nombre de tentatives échouées de
 connexion au serveur.
 
 > [!NOTE]

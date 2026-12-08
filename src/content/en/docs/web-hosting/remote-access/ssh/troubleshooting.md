@@ -11,7 +11,7 @@ eleventyNavigation:
 If you have connection problems, then use the `ssh -v [account]@ssh-[account].alwaysdata.net` command to get more
 information.
 
-After about ten failed login attempts on the server, an
+After a number of failed login attempts on the server, an
 [IP block](/en/docs/technical-specifications/network/#intrusion-prevention) occurs.
 
 > [!NOTE]
