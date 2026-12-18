@@ -9,6 +9,10 @@ authors: ["Nicolas Ferrari"]
 > Our investigation continues, and we might still add to or correct this bulletin. We're publishing it now to inform
 > our users as early as possible, so that they can take any necessary steps. We'll date each update here.
 
+**Update of December 18, 2026:** in this bulletin, the phrase “in a targeted way” refers to the type of data that
+the attacker was looking for, that is, secrets (for example, passwords, API keys, and tokens). It doesn't mean that
+some customers or some profiles were targeted more than others.
+
 ## Summary
 
 On the morning of December 15, 2026, an attacker got into the alwaysdata infrastructure. Between the attacker's first

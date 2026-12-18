@@ -10,6 +10,10 @@ authors: ["Nicolas Ferrari"]
 > maintenant pour tenir informés nos utilisateurs au plus vite afin qu'ils puissent entreprendre leurs éventuelles
 > démarches. Chaque mise à jour sera datée ici.
 
+**Mise à jour du 18 décembre 2026 :** dans ce bulletin, l'expression « de façon ciblée » désigne le type de
+données que l'attaquant recherchait, à savoir les secrets (par exemple mots de passe, clés d'API, jetons, etc.). Elle
+ne signifie pas que certains clients ou certains profils ont été visés plus que d'autres.
+
 ## Résumé
 
 Le 15 décembre 2026 au matin, un attaquant s'est introduit sur l'infrastructure d'alwaysdata. Entre sa première action,
