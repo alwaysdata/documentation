@@ -5,13 +5,16 @@ date: 2026-12-18
 authors: ["Nicolas Ferrari"]
 ---
 
-> [!WARNING] Investigation in progress
-> Our investigation continues, and we might still add to or correct this bulletin. We're publishing it now to inform
-> our users as early as possible, so that they can take any necessary steps. We'll date each update here.
-
-**Update of December 18, 2026:** in this bulletin, the phrase “in a targeted way” refers to the type of data that
-the attacker was looking for, that is, secrets (for example, passwords, API keys, and tokens). It doesn't mean that
-some customers or some profiles were targeted more than others.
+> [!IMPORTANT] Updates
+> **Update of December 18, 2026:** in this bulletin, the phrase “in a targeted way” refers to the type of data that
+> the attacker was looking for, that is, secrets (for example, passwords, API keys, and tokens). It doesn't mean that
+> some customers or some profiles were targeted more than others.
+>
+> Update of December 19, 2026 (11:05 a.m. UTC+1): more details about the secrets to renew first. We store the passwords
+> that alwaysdata manages as hashes in our database, so they weren't accessible in plain text. These passwords include the
+> passwords of your account, mailboxes, database users, and SSH, FTP, or WebDAV access. The most exposed secrets are the
+> ones written in plain text in the files of your applications (configuration files, environment variables, third-party
+> service keys, and database credentials), your SSH keys, and similar secrets. Renew these secrets first.
 
 ## Summary
 
