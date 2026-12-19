@@ -8,7 +8,7 @@ authors: ["Nicolas Ferrari"]
 > [!IMPORTANT] Updates
 > **Update of December 19, 2026 (11:05 a.m. UTC+1):** more details about the secrets to renew first. We store the passwords
 > that alwaysdata manages as hashes in our database, so they weren't accessible in plain text. These passwords include the
-> passwords of your account, mailboxes, database users, and SSH, FTP, or WebDAV access. The most exposed secrets are the
+> passwords of your account, mailboxes, and SSH, FTP, or WebDAV access. The most exposed secrets are the
 > ones written in plain text in the files of your applications (configuration files, environment variables, third-party
 > service keys, and database credentials), your SSH keys, and similar secrets. Renew these secrets first.
 >

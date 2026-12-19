@@ -7,7 +7,7 @@ authors: ["Nicolas Ferrari"]
 
 > [!IMPORTANT] Mises à jour
 > **Mise à jour du 19/12/2026 (11h05 UTC+1) :** précisions sur les secrets à renouveler en priorité. Les mots de passe gérés
-> par alwaysdata (compte, accès SSH/FTP/WebDAV, boîtes e-mail, utilisateurs de bases de données, etc..) sont stockés sous
+> par alwaysdata (compte, accès SSH/FTP/WebDAV, boîtes e-mail, etc..) sont stockés sous
 > forme hachée dans notre base de données : ils n'ont pas été accessibles en clair. Les secrets les plus exposés sont ceux
 > écrits en clair dans les fichiers de vos applications (fichiers de configuration, variables d'environnement, clés de
 > services tiers, identifiants de connexion aux bases de données), les clés SSH, etc. Ce sont eux qu'il faut renouveler
