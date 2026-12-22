@@ -6,6 +6,9 @@ authors: ["Nicolas Ferrari"]
 ---
 
 > [!IMPORTANT] Updates
+> **Update of December 22, 2026 (4:11 p.m. UTC+1):** we added the number and the filing time of the notification to the
+> CNIL and CERT-FR, which we filed on December 18, 2026, at 8:00 a.m. (number FR2612180900008).
+>
 > **Update of December 22, 2026: change the passwords of your mailboxes.** We have identified successful
 > unauthorized logins, which occurred during the intrusion, to mailboxes that had an open session on our webmail
 > (Roundcube). This information supplements our update of December 19: even though we store mailbox passwords as hashes,
@@ -55,6 +58,7 @@ neutralization (December 16, about 1:30 p.m.). All times are Paris time (UTC+1).
 | Dec 16 · about 1:30 p.m. | Probable neutralization of the attacker. We have observed no malicious activity since then. |
 | Dec 17 · 12:55 p.m. | We automatically renew all customer API tokens and inform each affected customer by email. |
 | Dec 17 · 2:36 p.m. | We declare the attack neutralized. All suspended services are restored, and we close the incident on the status page. |
+| Dec 18 · 8:00 a.m. | We notify the CNIL and CERT-FR of the personal data breach (number FR2612180900008). |
 | Dec 18 | We publish this bulletin. |
 
 ## Affected data and services
@@ -103,7 +107,8 @@ and we informed you by email. Remember to update the applications that use them.
 This incident is a personal data breach under the General Data Protection Regulation (GDPR). We are taking the
 following actions in parallel:
 
-* **CNIL (French data protection authority) and CERT-FR:** notifications in progress.
+* **CNIL (French data protection authority) and CERT-FR:** breach notified on December 18, 2026, at 8:00 a.m.
+  (notification number FR2612180900008).
 * **Customers:** informed by this bulletin and by a personal email today.
 * **Criminal complaint:** filing in progress.
 

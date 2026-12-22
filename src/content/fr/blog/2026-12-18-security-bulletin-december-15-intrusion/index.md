@@ -6,6 +6,9 @@ authors: ["Nicolas Ferrari"]
 ---
 
 > [!IMPORTANT] Mises à jour
+> **Mise à jour du 22/12/2026 (16h11 UTC+1) :** ajout du numéro et de l'heure de dépôt de la notification à la CNIL et au
+> CERT-FR, effectuée le 18 décembre 2026 à 8h (n° FR2612180900008).
+>
 > **Mise à jour du 22/12/2026 : changez le mot de passe de vos boîtes e-mail.** Nous avons constaté des
 > connexions illégitimes réussies, survenues pendant la période d'intrusion, à des boîtes e-mail qui avaient une session
 > ouverte sur notre webmail (Roundcube). Ce point complète notre mise à jour du 19/12 : même si les mots de passe des
@@ -57,6 +60,7 @@ Heures de Paris (UTC+1).
 | 16/12 · ~13h30 | Neutralisation vraisemblable de l'attaquant. Plus aucune activité malveillante observée depuis. |
 | 17/12 · 12h55 | Renouvellement automatique de tous les jetons d'API clients ; chaque client concerné a été informé par e-mail. |
 | 17/12 · 14h36 | Attaque déclarée neutralisée ; tous les services suspendus sont rétablis et l'incident sur la page de statut est clos. |
+| 18/12 · 8h00 | Notification de la violation de données personnelles à la CNIL et au CERT-FR (n° FR2612180900008). |
 | 18/12 | Publication de ce bulletin. |
 
 ## Données et services concernés
@@ -105,7 +109,7 @@ décembre à 12h55, et vous en avez été informés par e-mail. Pensez à mettre
 Cet incident constitue une violation de données personnelles au sens du RGPD dans le cadre duquel les actions suivantes
 sont menées en parallèle :
 
-* **CNIL et CERT-FR :** déclarations en cours.
+* **CNIL et CERT-FR :** violation notifiée le 18 décembre 2026 à 8h (notification n° FR2612180900008).
 * **Clients :** informés par ce bulletin et par un email personnel ce jour.
 * **Dépôt de plainte :** en cours.
 
