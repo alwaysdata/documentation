@@ -6,6 +6,11 @@ authors: ["Nicolas Ferrari"]
 ---
 
 > [!IMPORTANT] Updates
+> **Update of December 22, 2026: change the passwords of your mailboxes.** We have identified successful
+> unauthorized logins, which occurred during the intrusion, to mailboxes that had an open session on our webmail
+> (Roundcube). This information supplements our update of December 19: even though we store mailbox passwords as hashes,
+> you must consider them compromised. We have closed all of the open webmail sessions.
+>
 > **Update of December 19, 2026 (11:05 a.m. UTC+1):** more details about the secrets to renew first. We store the passwords
 > that alwaysdata manages as hashes in our database, so they weren't accessible in plain text. These passwords include the
 > passwords of your account, mailboxes, and SSH, FTP, or WebDAV access. The most exposed secrets are the
@@ -23,7 +28,8 @@ action at 6:55 a.m. and their neutralization on December 16 at about 1:30 p.m., 
 our infrastructure, including our customers' data.
 
 The attacker searched customer data for secrets and extracted them in a targeted way. However, we observed no retrieval
-of customer files or databases.
+of customer files or databases. We did, however, observe successful unauthorized logins to mailboxes that had an open
+session on our webmail (Roundcube).
 
 **You must therefore renew all of your secrets immediately—for example, credentials, passwords, tokens, and API keys.**
 
@@ -55,7 +61,9 @@ neutralization (December 16, about 1:30 p.m.). All times are Paris time (UTC+1).
 
 During the intrusion, the attacker had access to all of the data hosted on the infrastructure. The attacker
 automatically scanned the files on the servers to find secrets, such as passwords, API keys, and access tokens, and
-then extracted those secrets in a targeted way. We observed no retrieval of customer files or databases.
+then extracted those secrets in a targeted way. We observed no retrieval of customer files or databases. However, the
+attacker successfully logged in to mailboxes that had an open session on our webmail (Roundcube). We have closed all of
+the webmail sessions.
 
 **Personal data:** the profile information of your account (name, email address, postal address, and phone number) was
 accessible.
@@ -69,7 +77,7 @@ through a PCI DSS-certified payment service provider.
 | --- | --- | --- |
 | Website and application files | Yes | No |
 | Customer databases | Yes | No |
-| Hosted emails | Yes | No |
+| Hosted emails | Yes | Successful unauthorized logins to mailboxes that had an open webmail session |
 | Account data (identity, contact details, and billing) | Yes | No |
 | Credentials and secrets (passwords, SSH keys, and API tokens) | Yes | Yes—targeted extraction |
 

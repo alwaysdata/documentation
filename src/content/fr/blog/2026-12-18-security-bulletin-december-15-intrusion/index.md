@@ -6,6 +6,12 @@ authors: ["Nicolas Ferrari"]
 ---
 
 > [!IMPORTANT] Mises à jour
+> **Mise à jour du 22/12/2026 : changez le mot de passe de vos boîtes e-mail.** Nous avons constaté des
+> connexions illégitimes réussies, survenues pendant la période d'intrusion, à des boîtes e-mail qui avaient une session
+> ouverte sur notre webmail (Roundcube). Ce point complète notre mise à jour du 19/12 : même si les mots de passe des
+> boîtes e-mail sont stockés sous forme hachée, ils doivent être considérés comme compromis. Toutes les sessions ouvertes
+> sur le webmail ont été fermées.
+>
 > **Mise à jour du 19/12/2026 (11h05 UTC+1) :** précisions sur les secrets à renouveler en priorité. Les mots de passe gérés
 > par alwaysdata (compte, accès SSH/FTP/WebDAV, boîtes e-mail, etc..) sont stockés sous
 > forme hachée dans notre base de données : ils n'ont pas été accessibles en clair. Les secrets les plus exposés sont ceux
@@ -24,7 +30,8 @@ Le 15 décembre 2026 au matin, un attaquant s'est introduit sur l'infrastructure
 infrastructure, y compris celles de nos clients.
 
 L'attaquant a consulté les données clients à la recherche de secrets, qu'il a extraits de façon ciblée. Nous n'avons
-cependant observé aucune récupération de fichiers ou de bases de données clients.
+cependant observé aucune récupération de fichiers ou de bases de données clients. Nous avons en revanche constaté des
+connexions illégitimes réussies à des boîtes e-mail qui avaient une session ouverte sur notre webmail (Roundcube).
 
 **Vous devez donc renouveler sans attendre tous vos secrets (par exemple identifiants, mots de passe, jetons, clés
 d'API, etc.).**
@@ -57,7 +64,8 @@ Heures de Paris (UTC+1).
 Pendant la période d'intrusion, l'attaquant a eu accès à toutes les données hébergées sur l'infrastructure. Il a
 analysé automatiquement les fichiers présents sur les serveurs afin d'y détecter la présence de secrets (comme des mots
 de passe, clés d'API, jetons d'accès) et les extraire de façon ciblée. Nous n'avons observé aucune récupération de
-fichiers ou de bases de données clients.
+fichiers ou de bases de données clients. En revanche, l'attaquant s'est connecté avec succès à des boîtes e-mail qui
+avaient une session ouverte sur notre webmail (Roundcube). Toutes les sessions du webmail ont été fermées.
 
 **Données personnelles :** les informations de profil de votre compte (nom, adresse e-mail, adresse postale,
 téléphone) ont été accessibles.
@@ -71,7 +79,7 @@ bancaire ne le sont pas : les paiements par carte passent par un prestataire de 
 | --- | --- | --- |
 | Fichiers des sites et applications | Oui | Non |
 | Bases de données clients | Oui | Non |
-| E-mails hébergés | Oui | Non |
+| E-mails hébergés | Oui | Connexions illégitimes réussies à des boîtes ayant une session webmail ouverte |
 | Données de compte (identité, coordonnées, facturation) | Oui | Non |
 | Identifiants et secrets (mots de passe, clés SSH, jetons d'API) | Oui | Oui — extraction ciblée |
 
